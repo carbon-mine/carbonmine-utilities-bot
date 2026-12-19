@@ -20,7 +20,7 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/athNdev/carbonpanel/main/assets/readme/hero.png?v=20261118" alt="Carbon Panel. Your worlds. Yours to run." width="100%" />
+  <img src="https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/assets/readme/hero.png?v=20261219" alt="Carbon Panel. Beautiful, enterprise-grade Minecraft server management. Self-hosted and open-source." width="100%" />
 
   <p><strong>A home for the worlds you make.</strong></p>
   <p>Build your modpacks, look after your servers, and keep every block on your own terms.<br />
@@ -30,21 +30,21 @@ one at https://mozilla.org/MPL/2.0/.
     <a href="#quick-start"><strong>Get started ↗</strong></a> &nbsp; · &nbsp;
     <a href="https://carbonpanel.dev/">Explore the website</a> &nbsp; · &nbsp;
     <a href="https://carbonpanel.dev/docs/">Documentation</a> &nbsp; · &nbsp;
-    <a href="https://github.com/athNdev/carbonpanel/releases">Releases</a> &nbsp; · &nbsp;
-    <a href="https://hub.docker.com/r/atharvnaphade/carbonpanel">Docker image</a>
+    <a href="https://github.com/carbon-mine/carbonpanel/releases">Releases</a> &nbsp; · &nbsp;
+    <a href="https://hub.docker.com/r/carbonmine/carbon-panel">Docker image</a>
   </p>
 
   <p>
-    <a href="https://github.com/athNdev/carbonpanel/actions/workflows/ci.yml"><img src="https://github.com/athNdev/carbonpanel/actions/workflows/ci.yml/badge.svg" alt="Continuous Integration" /></a>
-    <a href="https://github.com/athNdev/carbonpanel/releases"><img src="https://img.shields.io/github/v/release/athNdev/carbonpanel?include_prereleases&label=release&color=555555" alt="Latest release" /></a>
+    <a href="https://github.com/carbon-mine/carbonpanel/actions/workflows/ci.yml"><img src="https://github.com/carbon-mine/carbonpanel/actions/workflows/ci.yml/badge.svg" alt="Continuous Integration" /></a>
+    <a href="https://github.com/carbon-mine/carbonpanel/releases"><img src="https://img.shields.io/github/v/release/carbon-mine/carbonpanel?include_prereleases&label=release&color=555555" alt="Latest release" /></a>
     <a href="LICENSE.MPL-2.0"><img src="https://img.shields.io/badge/license-MPL--2.0-555555" alt="License: MPL-2.0" /></a>
   </p>
 
 </div>
 
-[![Full Carbon Panel dashboard in dark mode with navigation, host resources and named Minecraft servers](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)
+[![Full Carbon Panel dashboard in dark mode with navigation, host resources and named Minecraft servers](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)
 
-[Open the full-resolution dashboard ↗](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png) · [View it in light mode ↗](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
+[Open the full-resolution dashboard ↗](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png) · [View it in light mode ↗](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
 
 
 ---
@@ -63,7 +63,7 @@ with your players. **Modpack Studio** keeps the workflow in one place.
 - **Take it with you.** Export `.mrpack`, CurseForge or packwiz formats, share
   with friends, or deploy to a server.
 
-[![Modpack Studio with installed mods, version and side settings, and export controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-studio.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-studio.png)
+[![Modpack Studio with installed mods, version and side settings, and export controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-studio.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-studio.png)
 
 [Explore Modpack Studio ↗](https://carbonpanel.dev/docs/guides/modpack-studio/)
 
@@ -78,13 +78,13 @@ Give each server its own Docker container. Keep the console, live logs, files,
 backups and settings within reach. Run on a machine at home, a dedicated host,
 or compatible remote Docker nodes, all through one panel.
 
-[![Server overview in dark mode with the running status, rendered World View, resource telemetry and server tabs](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)
+[![Server overview in dark mode with the running status, rendered World View, resource telemetry and server tabs](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)
 
-[![Live server console with filtered startup logs and command controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-detail.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-detail.png)
+[![Live server console with filtered startup logs and command controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-detail.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-detail.png)
 
 Export a stopped server as a portable ZIP or tar.gz archive, with the prepared filename, size and credential disclosure shown before you download.
 
-[![Export server archive dialog in dark mode for the stopped review-creative server, with ZIP and tar.gz format choices, stopped-server consistency, the prepared archive filename and size, and the credential disclosure](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-archive.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-archive.png)
+[![Export server archive dialog in dark mode for the stopped review-creative server, with ZIP and tar.gz format choices, stopped-server consistency, the prepared archive filename and size, and the credential disclosure](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-archive.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-archive.png)
 
 
 ---
@@ -96,9 +96,9 @@ Export a stopped server as a portable ZIP or tar.gz archive, with the prepared f
 Keep a world snapshot as an immutable library revision, then review its
 provenance before binding it to a server.
 
-[![World Library list with a seeded real revision entry](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-library.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library.png)
+[![World Library list with a seeded real revision entry](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-library.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library.png)
 
-[![Immutable world revision with version, size and provenance](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-library-revisions.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library-revisions.png)
+[![Immutable world revision with version, size and provenance](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-library-revisions.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library-revisions.png)
 
 
 ---
@@ -109,9 +109,9 @@ provenance before binding it to a server.
 
 Open a rendered map of a world in the panel, with real terrain tiles and the renderer's own pan and zoom controls.
 
-[![In-app World View with real rendered BlueMap terrain and renderer controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-world-view.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
+[![In-app World View with real rendered BlueMap terrain and renderer controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-world-view.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
 
-[View the full-resolution World View capture ↗](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
+[View the full-resolution World View capture ↗](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
 
 
 ---
@@ -122,20 +122,20 @@ Open a rendered map of a world in the panel, with real terrain tiles and the ren
 
 Review the players a server has observed and manage access from its Players tab.
 
-[![Server Players tab showing the observed ReviewGuest fixture and player access controls](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-players.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-players.png)
+[![Server Players tab showing the observed ReviewGuest fixture and player access controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-players.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-players.png)
 
 Look up an exact Minecraft username or UUID from the panel-wide Players page.
 
-[![Player lookup showing Notch's public Minecraft username, UUID, and skin](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-lookup.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-lookup.png)
+[![Player lookup showing Notch's public Minecraft username, UUID, and skin](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-player-lookup.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-lookup.png)
 
 Open a player's profile for identity details, presence, and server-scoped moderation history.
 
-[![Notch's server-scoped player profile showing his 3D skin, identity, and presence](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-server-player-profile.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-player-profile.png)
+[![Notch's server-scoped player profile showing his 3D skin, identity, and presence](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-player-profile.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-player-profile.png)
 
 Add a player to a server's allowlist before they have joined, with a typed,
 auditable action.
 
-[![Add player to allowlist dialog with a username or UUID field](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
+[![Add player to allowlist dialog with a username or UUID field](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
 
 
 ---
@@ -148,7 +148,7 @@ Prepare compatible configuration and content changes in one batch. Review
 them together, then choose the next restart, a scheduled time or an idle window.
 Staging leaves the live files alone; applying to a running server includes a restart.
 
-[![Server Configuration in dark mode with a staged MOTD edit and the shared Schedule changes dialog offering Next restart, When empty and Pick a time, with the unchanged live-server statement](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-schedule-dialog.png)](https://github.com/athNdev/carbonpanel/blob/showcase-assets/assets/showcase/showcase-schedule-dialog.png)
+[![Server Configuration in dark mode with a staged MOTD edit and the shared Schedule changes dialog offering Next restart, When empty and Pick a time, with the unchanged live-server statement](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-schedule-dialog.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-schedule-dialog.png)
 
 [Read the update guide ↗](https://carbonpanel.dev/docs/guides/staged-updates/)
 
@@ -196,7 +196,7 @@ depend on the server version, host and idle-mode configuration.
 
 ### Dashboard in light mode
 
-![Full Carbon Panel dashboard in light mode with navigation, server state and host resources](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
+![Full Carbon Panel dashboard in light mode with navigation, server state and host resources](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
 
 
 ---
@@ -205,7 +205,7 @@ depend on the server version, host and idle-mode configuration.
 
 ### A home for your packs
 
-![Modpack browser with provider filters and real catalog results](https://raw.githubusercontent.com/athNdev/carbonpanel/showcase-assets/assets/showcase/showcase-modpacks.png)
+![Modpack browser with provider filters and real catalog results](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-modpacks.png)
 
 </details>
 
@@ -247,17 +247,13 @@ Quiet surfaces, clear states and a shared set of foundations.
 
 ## Release channels
 
-Carbon Panel publishes two image channels from the same source.
+- **Stable** — `:stable` and `:latest` follow tested releases. Pin an exact release
+  tag or digest for repeatable installs. See [Stable documentation](https://carbonpanel.dev/docs/)
+  and [releases](https://github.com/carbon-mine/carbonpanel/releases).
+- **Nightly** — `:nightly` follows qualified main builds and can contain changes
+  ahead of Stable. See the [Nightly documentation](https://carbonpanel.dev/docs/nightly/).
 
-- **Stable** — `:stable` follows tested releases. Pin an immutable version tag
-  for an exact release; see the [Stable documentation](https://carbonpanel.dev/docs/)
-  and [releases](https://github.com/athNdev/carbonpanel/releases).
-- **Nightly** — `:nightly` and `:latest` follow qualified main builds as a
-  preview and may contain changes ahead of Stable; see the
-  [Nightly documentation](https://carbonpanel.dev/docs/nightly/).
-
-The Current Stable shown on the Docker Hub page comes from the verified release
-contract. Docker Hub `latest` follows Nightly, not Stable.
+Prereleases never move `stable` or `latest`.
 
 
 ---
@@ -266,76 +262,30 @@ contract. Docker Hub `latest` follows Nightly, not Stable.
 
 ## Quick start
 
-For the full walkthrough, see
-[Docker Compose setup](https://carbonpanel.dev/docs/getting-started/docker-compose/).
+Use a Linux Docker host with Docker Engine and the Compose plugin.
 
-Prefer a prebuilt download? [GitHub Releases](https://github.com/athNdev/carbonpanel/releases)
-provides versioned archives for Linux, macOS and Windows.
-See [release downloads and checksum verification](docs/releases.md) and the
-[release history and tag migration](docs/release-history.md): product releases
-use `carbonpanel-vMAJOR.MINOR.PATCH` tags, while plain `v*` tags remain the
-separate Go/module domain. [Releases](https://github.com/athNdev/carbonpanel/releases)
-publishes the current Stable version and upgrade notes; check the
-[documentation version](https://carbonpanel.dev/docs/versions/) before following
-a guide. Prereleases never move `stable` or a minor alias. Docker Hub `latest`
-follows Nightly.
+1. Save the [Compose example](https://carbonpanel.dev/docs/getting-started/docker-compose/#compose-file) as `compose.yaml`. Review the [network mode](https://carbonpanel.dev/docs/getting-started/docker-compose/#choose-a-network-mode) and [storage paths](https://carbonpanel.dev/docs/getting-started/docker-compose/#volume-paths) before starting.
+2. The example uses [Docker Hub](https://hub.docker.com/r/carbonmine/carbon-panel). Set `image` to your preferred channel and registry if you want to change it.
 
+   - **Docker Hub** - Stable `carbonmine/carbon-panel:stable` - Nightly `carbonmine/carbon-panel:nightly`
+   - **GHCR** - Stable `ghcr.io/carbon-mine/carbonpanel:stable` - Nightly `ghcr.io/carbon-mine/carbonpanel:nightly`
 
----
+3. Run these commands from the directory containing `compose.yaml`.
 
-# Source: README.md — 1. Download the repository and build or pull the image
+   ```bash
+   docker compose config --quiet
+   docker compose up -d
+   docker compose ps carbon-panel
+   ```
 
-### 1. Download the repository and build or pull the image
+4. Open `http://YOUR-HOST:8080` and create the first administrator.
 
-Requires Docker with Linux containers and Docker Compose.
-
-```bash
-git clone https://github.com/athNdev/carbonpanel.git
-cd carbonpanel
-docker build -f docker/Dockerfile.carbon-panel -t carbon-panel:latest .
-```
-
-Or pull the published multi-architecture image from
-[Docker Hub](https://hub.docker.com/r/atharvnaphade/carbonpanel):
-
-```bash
-docker pull atharvnaphade/carbonpanel:stable
-```
-
-
----
-
-# Source: README.md — 2. Choose your persistent storage paths
-
-### 2. Choose your persistent storage paths
-
-Review [docker-compose.yml](docker-compose.yml) before starting. Set the host
-paths for data and backups to locations you want to keep.
-
-There is no environment variable to keep in sync with those paths: the panel
-reads the volume mapping from its own container at startup. If the data
-directory is not mounted, is read-only, or the container user cannot write to
-it, startup stops with a message naming the directory instead of writing worlds
-into a layer that is discarded with the container.
-
-The included Compose file uses host networking. Review the networking notes in
-that file if your deployment needs bridge networking instead.
-
-
----
-
-# Source: README.md — 3. Start the panel
-
-### 3. Start the panel
-
-```bash
-docker compose up -d
-```
-
-Open <http://localhost:8080> and create the first administrator account.
-Create a server, wait for it to become ready, and configure the address players
-will use to connect. Keep world data and the panel database when updating or
-recreating containers.
+See the Compose guide for [bridge networking](https://carbonpanel.dev/docs/getting-started/docker-compose/#choose-a-network-mode)
+and [database snapshots, upgrades and rollback](https://carbonpanel.dev/docs/getting-started/docker-compose/#stopping-upgrades-and-rollback).
+Other install paths include [prebuilt binaries](https://carbonpanel.dev/docs/getting-started/prebuilt-binaries/),
+[Proxmox](https://carbonpanel.dev/docs/getting-started/proxmox/), and
+[building from source](https://carbonpanel.dev/docs/getting-started/build-from-source/).
+See [release downloads](docs/releases.md) for release tags and checksums.
 
 
 ---
@@ -402,7 +352,7 @@ official Carbon Panel MCP image.
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Understand the panel         | [Introduction](https://carbonpanel.dev/docs/introduction/)                                                       |
 | Install it                   | [Docker Compose](https://carbonpanel.dev/docs/getting-started/docker-compose/)                                   |
-| Install on Proxmox           | [Proxmox guide (prepared CT preview / existing guest)](docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx) and [CT archive preview](https://github.com/athNdev/carbonpanel/releases/download/controller-ct-v0.1.0/carbonpanel-controller-ct.tar.zst) |
+| Install on Proxmox | [Proxmox guide and prepared CT preview](https://carbonpanel.dev/docs/getting-started/proxmox/#prepared-debian-13-system-ct-controller-ct) |
 | Connect an AI assistant      | [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx) (build-bound tool compatibility)     |
 | Configure it                 | [Configuration](https://carbonpanel.dev/docs/configuration/) and [config.example.yaml](config.example.yaml)      |
 | Back up a server             | [Server backups](https://carbonpanel.dev/docs/guides/backups/)                                                   |
@@ -418,7 +368,7 @@ Operator references in this repository include
 
 For help or a bug report, include the application commit/version, relevant
 configuration and redacted logs in an
-[issue](https://github.com/athNdev/carbonpanel/issues). Keep tokens, private
+[issue](https://github.com/carbon-mine/carbonpanel/issues). Keep tokens, private
 addresses and world data out of public reports.
 
 
@@ -1108,73 +1058,46 @@ As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `int
 
 services:
   carbon-panel:
-    image: atharvnaphade/carbonpanel:stable
+    # Image and lifecycle
+    image: carbonmine/carbon-panel:stable
     container_name: carbon-panel
     restart: unless-stopped
 
-    # Option 1 (RECOMENDED FOR SIMPLICITY): Use host network mode
+    # Networking
+    # Host networking binds directly to the Docker host. Use network_mode: host
+    # or published ports, never both. For bridge mode, remove network_mode and
+    # uncomment the web port. Add the proxy port only if hostname routing is on.
     network_mode: host
-
-    # Option 2 (MORE COMPLICATED, ONLY USE IF YOU NEEDED): Use bridge mode with port mapping (default)
-    #
-    # NOTE: In bridge mode, Carbon Panel automatically attaches itself to the managed Docker network
-    #       (carbon-panel-network) at startup so it can reach the minecraft server containers it creates.
-    #
-    # NOTE: Only specify minecraft server ports (25565 ... etc) for proxied minecraft servers using a hostname. 
-    #       Carbon Panel will automatically expose ports needed on the managed minecraft server instances. In other
-    #       words, only the carbon-panel web port is needed + proxy port(s).
     # ports:
-    #   - "8080:8080"         # Carbon Panel web interface
-    #   - "25565:25565"       # Minecraft port/proxy-port
-    #   - "25565-25665:25565-25665/tcp" # Additional ports/proxy-ports if needed
-    #   - "25565-25665:25565-25665/udp" # Also map UDP for some Minecraft features
+    #   - "8080:8080"
+    #   - "25565:25565/tcp"
 
+    # Lets the panel reach the host gateway from a container network.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # Persistent storage and Docker access
+    # Keep the data bind mount writable. Change the host paths on the left,
+    # and keep the container paths on the right.
+    # docker compose down leaves these host bind mounts in place.
     volumes:
-      # Docker socket for managing containers
-      # NOTE FOR FEDORA/RHEL/CENTOS/ETC.: SE Linux requires :z to be added as a suffix to volume mounts. EX: - /var/run/docker.sock:/var/run/docker.sock:z
       - /var/run/docker.sock:/var/run/docker.sock
-  
-      # IMPORTANT: This is where your server(s) data will be stored on the host.
-      # Set the left-hand side to any absolute path you want to keep. The panel
-      # reads this mapping from its own container, so there is no matching
-      # environment variable to keep in sync. Startup refuses to run if the data
-      # directory is not mounted or not writable, instead of writing worlds into
-      # the container's own filesystem.
-      #
-      # `docker compose down` (without --volumes) stops and removes the panel
-      # container and leaves these host bind mounts in place. Worlds and the
-      # controller SQLite file stay on the host. Recreating the container does
-      # not delete them. Do not add `down -v` to routine scripts.
-      # Before an image upgrade, snapshot the database with
-      # scripts/snapshot-panel-db.sh --data-dir <host-data-path>; restore by
-      # copying that file back onto carbon-panel.db with the panel stopped.
-      # Recreate onto a newer image with scripts/compose-upgrade.sh (dry-run
-      # by default; --apply snapshots then `docker compose up -d --pull always`).
-      # A failed snapshot stops before compose up. Copy-back rollback is
-      # scripts/compose-upgrade-rollback.sh (not a volume prune).
-      # Helm and Terraform are not shipped in this repository.
       - /opt/carbon-panel/data:/app/data
       - /opt/carbon-panel/backups:/app/backups
       - /tmp/carbon-panel:/app/tmp
-      
-      # Configuration file, uncomment if you are using a config file (optional, see config.example.yaml for all available options).
-      #- ./config.yaml:/app/config.yaml:ro
+      # Optional: create config.yaml before mounting it.
+      # - ./config.yaml:/app/config.yaml:ro
+
+    # Panel settings
     environment:
       - TZ=UTC
+      # Optional: change the panel port. In bridge mode, update the port
+      # mapping's container port to match.
+      # - CARBONPANEL_SERVER_PORT=8081
 
-      # ── Authentication ──────────────────────────
-      # Local auth (username/password) is on by default.
-      # You create your first admin account on first login.
-      #
-      # Want to let new users sign up on their own?
+      # Authentication: local login is enabled by default.
       # - CARBONPANEL_AUTH_LOCAL_ALLOW_REGISTRATION=true
-      #
-      # Want single sign-on (OIDC) with Keycloak, Authelia, etc?
-      # See the oidc/ folder for examples.
-
-    # DONT FORGET THIS
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+      # For single sign-on examples, see oidc/ in the repository.
 
 
 ---
@@ -1209,7 +1132,7 @@ server:
   read_timeout: 15
   write_timeout: 15
   idle_timeout: 60
-  user_agent: "CarbonPanel/1.0 (github.com/athNdev/carbonpanel)"
+  user_agent: "CarbonPanel/1.0 (github.com/carbon-mine/carbonpanel)"
   # Trust X-Forwarded-Host for the WebSocket origin check only behind a proxy you control.
   trust_proxy: false
   # Extra browser origins allowed to open the console. Empty keeps same-host only.
@@ -2758,6 +2681,11 @@ plug in (hold there instead of hang up).
 How to back up and restore the Carbon Panel database (`database.path`, the
 SQLite file that holds servers, nodes, users and operation state).
 
+`database.path` is independent of `storage.data_dir`: the database may live
+outside the data directory, and daily snapshots are written under
+`storage.data_dir/backups`. Resolve the path first and use it for every
+copy, rollback and WAL/SHM cleanup.
+
 
 ---
 
@@ -2785,6 +2713,34 @@ system for worlds, and ship panel snapshots with your own tooling if needed.
 
 ---
 
+# Source: docs/runbook-panel-db-restore.md — Find the database path
+
+## Find the database path
+
+Use the `database.path` the panel actually loads, not an assumed
+`<data-dir>/carbon-panel.db`:
+
+- Read `database.path` from the config file the panel starts with
+  (`config.yaml`) or the `CARBONPANEL_DATABASE_PATH` environment variable.
+- In Docker, that value is the path **inside the container**. Translate it
+  through the bind mount to the host path before copying files. With the
+  shipped Compose file (`/opt/carbon-panel/data:/app/data`),
+  `/app/data/carbon-panel.db` in the container is
+  `/opt/carbon-panel/data/carbon-panel.db` on the host.
+- `storage.data_dir` is where daily snapshots go
+  (`<storage.data_dir>/backups`); it does not override `database.path`.
+
+The examples below use these host paths:
+
+```sh
+DB=/opt/carbon-panel/data/carbon-panel.db   # host path for database.path
+DATA_DIR=/opt/carbon-panel/data             # host path for storage.data_dir
+SNAPSHOT=/opt/carbon-panel/carbon-panel-db-YYYYMMDDTHHMMSSZ.sqlite  # file to restore
+```
+
+
+---
+
 # Source: docs/runbook-panel-db-restore.md — Upgrade snapshot (named operator script)
 
 ## Upgrade snapshot (named operator script)
@@ -2797,18 +2753,28 @@ The named Compose image recreate is `scripts/compose-upgrade.sh` (see
 `docs/deployment-modes.md`); that script snapshots first when you pass `--apply`.
 
 ```sh
-scripts/snapshot-panel-db.sh --data-dir /opt/carbon-panel/data
+bash scripts/snapshot-panel-db.sh --data-dir "$DATA_DIR" --db "$DB"
 ```
 
-From a repo checkout with the default `./data` directory:
+`--db` defaults to `<data-dir>/carbon-panel.db`; pass it whenever
+`database.path` is somewhere else (for example when `storage.data_dir` is a
+separate directory). From a repo checkout with the default `./data` layout:
 
 ```sh
 make snapshot-panel-db
 ```
 
+`make snapshot-panel-db` uses those same defaults, so it is only correct when
+`database.path` is `./data/carbon-panel.db`.
+
 The script writes `carbon-panel-db-<UTC timestamp>.sqlite` **beside** the data
 directory (sibling of `data/`, not inside it). Worlds, backups and other bind
 mounts are not read or written.
+
+`scripts/compose-upgrade.sh --apply` snapshots `<data-dir>/carbon-panel.db`
+only (it has no `--db` option). If `database.path` is elsewhere, take the
+snapshot above with `--db` first, then recreate with
+`docker compose up -d --pull always`; never use a volumes-delete flag.
 
 
 ---
@@ -2820,30 +2786,35 @@ mounts are not read or written.
 1. **Stop the panel** (`docker compose stop`, or `docker compose down` without
    a volumes-delete flag). Bind mounts and world directories stay on the host.
 
-2. **Copy the snapshot over the live database file only** with the named
-   rollback script (preferred) or by hand:
+2. **Verify the snapshot** before copying it (see
+   [Verifying snapshots without restoring](#verifying-snapshots-without-restoring)).
+   Do not restore a file that does not report `ok`.
+
+3. **Copy the snapshot over `database.path` only** with the named rollback
+   script (preferred; it is dry-run unless you pass `--apply`) or by hand:
 
    ```sh
-   scripts/compose-upgrade-rollback.sh \
-     --data-dir /opt/carbon-panel/data \
-     --snapshot /opt/carbon-panel/carbon-panel-db-YYYYMMDDTHHMMSSZ.sqlite \
-     --apply
+   bash scripts/compose-upgrade-rollback.sh \
+     --data-dir "$DATA_DIR" \
+     --db "$DB" \
+     --snapshot "$SNAPSHOT"
+   # review the printed copy-back, then repeat with --apply
    ```
 
    Equivalent copy-back:
 
    ```sh
-   cp /opt/carbon-panel/carbon-panel-db-YYYYMMDDTHHMMSSZ.sqlite \
-      /opt/carbon-panel/data/carbon-panel.db
-   rm -f /opt/carbon-panel/data/carbon-panel.db-wal \
-         /opt/carbon-panel/data/carbon-panel.db-shm
+   cp "$SNAPSHOT" "$DB" && rm -f "$DB-wal" "$DB-shm"
    ```
 
-   Do not copy the snapshot onto worlds, `servers/`, or the backups mount.
-   Do not `docker volume prune`. Rollback is this copy-back, not a destructive
-   compose down.
+   Keep the panel stopped if copying the snapshot or removing the stale sidecars fails.
+   The sidecars are named after the full database path
+   (`<database.path>-wal`, `<database.path>-shm`), so a database named
+   `panel.db` has `panel.db-wal` and `panel.db-shm`. Do not copy the snapshot
+   onto worlds, `servers/`, or the backups mount. Do not `docker volume prune`.
+   Rollback is this copy-back, not a destructive compose down.
 
-3. **Start the panel** and confirm the server list matches the snapshot.
+4. **Start the panel** and confirm the server list matches the snapshot.
 
 Interrupted upgrade / disk-full: `scripts/compose-upgrade.sh --apply` does not
 run `compose up` if the snapshot failed. The previous panel image is still the
@@ -2852,8 +2823,9 @@ file is damaged; worlds stay on the bind mount either way.
 
 You can also feed the same file to `carbon-panel -restore-panel-backup` if the
 binary is available; that path keeps the previous database at
-`<database.path>.pre-restore`. Copy-back is the documented rollback when you
-only have the snapshot file.
+`<database.path>.pre-restore`. Run it with the same config (and mounts) as the
+panel so it resolves the same `database.path`. Copy-back is the documented
+rollback when you only have the snapshot file.
 
 
 ---
@@ -2865,11 +2837,25 @@ only have the snapshot file.
 1. **Stop the panel.** The restore swaps database files and must not race a
    running process.
 
-2. **Restore from a snapshot:**
+2. **Verify the snapshot, then restore it:**
 
    ```sh
-   carbon-panel -config config.yaml -restore-panel-backup /path/to/backups/panel-YYYYMMDD.sqlite
+   SNAP="$DATA_DIR/backups/panel-YYYYMMDD.sqlite"
+   test -s "$SNAP" || { echo "missing or empty: $SNAP" >&2; exit 1; }
+   sqlite3 -readonly "$SNAP" "PRAGMA integrity_check;"
+   # or the Python 3 form in
+   # "Verifying snapshots without restoring" below
+   carbon-panel -config /opt/carbon-panel -restore-panel-backup "$SNAP"
    ```
+
+   The integrity check must print `ok` before you restore. `-config` takes the
+   **directory** that contains `config.yaml` (here `/opt/carbon-panel`), not the
+   file itself; use `-config .` when `config.yaml` is in the current directory.
+   Run the restore with the same working directory and environment as the
+   panel, so relative paths and `CARBONPANEL_*` overrides resolve to the same
+   `database.path`. When the panel runs in Docker, the configured path is the
+   container path: run the restore in an equivalent container with the same
+   config and bind mounts, or set `CARBONPANEL_DATABASE_PATH` to the host path.
 
    The command:
    - refuses to install a snapshot that fails `PRAGMA integrity_check`;
@@ -2894,9 +2880,20 @@ starting the panel.
 ### Manual fallback
 
 If the binary cannot run on the host: stop the panel, verify the snapshot
-(`sqlite3 snapshot "PRAGMA integrity_check"` → `ok`), move the current
-database aside, copy the snapshot to `database.path`, and delete
-`database.path-wal` and `database.path-shm`. Never skip the sidecar cleanup.
+first (see [Verifying snapshots without restoring](#verifying-snapshots-without-restoring)),
+use the same verified `$SNAP` path from the daily restore steps. Move the current
+database aside, install the snapshot, then remove the stale sidecars:
+
+```sh
+test -s "$SNAP" && test ! -e "$DB.pre-restore" &&
+  mv "$DB" "$DB.pre-restore" &&
+  cp "$SNAP" "$DB" &&
+  rm -f "$DB-wal" "$DB-shm"
+```
+
+If `$DB.pre-restore` already exists, preserve it under a separate name before
+retrying. Keep the panel stopped until the snapshot is installed and stale
+sidecar cleanup succeeds.
 
 
 ---
@@ -2906,8 +2903,15 @@ database aside, copy the snapshot to `database.path`, and delete
 ## Rolling back a mistaken restore
 
 The replaced database is kept at `<database.path>.pre-restore`. Stop the
-panel, move it back to `database.path`, and remove any `-wal` / `-shm`
-sidecars again.
+panel, move it back to `database.path`, and remove any
+`<database.path>-wal` / `<database.path>-shm` sidecars again:
+
+```sh
+mv "$DB.pre-restore" "$DB" && rm -f "$DB-wal" "$DB-shm"
+```
+
+Keep the panel stopped if either command fails. A failed move leaves the
+current database and its sidecars in place.
 
 
 ---
@@ -2916,9 +2920,43 @@ sidecars again.
 
 ## Verifying snapshots without restoring
 
+Both forms below open the snapshot read-only, and both refuse a missing or
+empty file: SQLite treats an empty file as an empty database and
+`integrity_check` would print `ok`.
+
+With the `sqlite3` CLI:
+
 ```sh
-sqlite3 /path/to/backups/panel-YYYYMMDD.sqlite "PRAGMA integrity_check;"
+snapshot=/path/to/snapshot.sqlite
+test -s "$snapshot" || { echo "missing or empty: $snapshot" >&2; exit 1; }
+sqlite3 -readonly "$snapshot" "PRAGMA integrity_check;"
 ```
+
+Or with Python 3's built-in `sqlite3` module (no CLI install needed):
+
+```sh
+python3 - /path/to/snapshot.sqlite <<'PY'
+import sqlite3, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+if not path.is_file() or path.stat().st_size == 0:
+    sys.exit(f"error: missing or empty: {path}")
+uri = path.resolve().as_uri() + "?mode=ro"
+con = None
+try:
+    con = sqlite3.connect(uri, uri=True)
+    print(con.execute("PRAGMA integrity_check").fetchone()[0])
+except sqlite3.DatabaseError as err:
+    print(f"error: {err}")
+finally:
+    if con is not None:
+        con.close()
+PY
+```
+
+`ok` means the snapshot is readable and consistent. Any other output
+(including an `error:` line) means do not restore it: keep the current
+database and the snapshot for inspection.
 
 Snapshots older than `database.panel_backup_keep` days are pruned
 automatically at the next backup.
@@ -2992,7 +3030,7 @@ description: Release history for Carbon Panel.
 
 # Changelog
 
-See the project [CHANGELOG.md](https://github.com/athNdev/carbonpanel/blob/main/CHANGELOG.md) for the full release history.
+See the project [CHANGELOG.md](https://github.com/carbon-mine/carbonpanel/blob/main/CHANGELOG.md) for the full release history.
 
 :::note[Versioned documentation]
 Published `/docs/` and `/docs/versions/<version>/` pages are built from the exact
@@ -3069,12 +3107,19 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-import { Code } from '@astrojs/starlight/components';
+import YamlExample from '../../components/YamlExample.astro';
 import configExample from '../../../../../config.example.yaml?raw';
 
-Carbon Panel can be configured via a YAML config file, environment variables, or both. Environment variables take precedence over the config file.
 
-For Minecraft server-specific configuration (server.properties, JVM flags, mod loader settings, etc.), see the [itzg/minecraft-server docs](https://docker-minecraft-server.readthedocs.io/).
+---
+
+# Source: docs/carbon-panel/src/content/docs/configuration.mdx — Choose how to configure the panel
+
+## Choose how to configure the panel
+
+Use defaults for an initial install. For a few overrides, set environment variables under `environment` in the Compose file. For settings you want to manage together, create a `config.yaml` and mount it read-only as shown in the [Docker Compose guide](/getting-started/docker-compose/#configure-the-panel). Environment variables override values from the file.
+
+For Minecraft-specific settings such as server properties, JVM flags and loader options, see the [itzg Minecraft server image documentation](https://docker-minecraft-server.readthedocs.io/).
 
 
 ---
@@ -3083,14 +3128,14 @@ For Minecraft server-specific configuration (server.properties, JVM flags, mod l
 
 ## Config file
 
-Carbon Panel looks for `config.yaml` in these locations (in order):
+Carbon Panel checks these locations for `config.yaml` in order:
 
-1. Path passed via `-config` flag
-2. Current working directory (`./`)
-3. `./config/`
-4. `/etc/carbon-panel/`
+1. The directory passed with `-config`.
+2. The working directory.
+3. The `config/` subdirectory in the working directory.
+4. `/etc/carbon-panel/`.
 
-If no config file is found, defaults are used.
+In Compose, [mount the file at `/app/config.yaml`](/getting-started/docker-compose/#configure-the-panel). Without a config file, the panel uses its defaults.
 
 
 ---
@@ -3099,18 +3144,48 @@ If no config file is found, defaults are used.
 
 ## Environment variables
 
-Every config option can be set via an environment variable with the `CARBONPANEL_` prefix. Nested keys are separated by underscores:
+Use the `CARBONPANEL_` prefix and join nested keys with underscores. For example, `server.port` becomes `CARBONPANEL_SERVER_PORT`. These snippets both set the panel listener to port 8081:
+
+**In `config.yaml`**
 
 ```yaml
 server:
-  port: "8080"
+  port: "8081"
 ```
 
-is equivalent to:
+**In the Compose service**
 
-```bash
-CARBONPANEL_SERVER_PORT="8080"
+```yaml
+environment:
+  - TZ=UTC
+  - CARBONPANEL_SERVER_PORT=8081
 ```
+
+Add the override to your existing list of environment values. In bridge mode, align the container side of the published port with the listener. See [Choose a network mode](/getting-started/docker-compose/#choose-a-network-mode) for the difference between changing the listener and changing only the host port.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults
+
+## Settings to review before changing defaults
+
+| Setting | When to change it |
+| --- | --- |
+| `server.trust_proxy`, `server.allowed_origins`, `server.require_ws_origin` | Trust forwarded host headers only behind a reverse proxy you control. Add explicit browser origins when needed. Keep the Origin header optional for CLI and native clients. |
+| `database.panel_backup` | The daily job writes a checked, crash-consistent SQLite snapshot under `storage.data_dir/backups`. Use `off` to disable it. Follow the [database restore runbook](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md) to restore a snapshot with the panel stopped. |
+| `docker.sync_interval`, `docker.labels` | The state-sync interval is in seconds. Supply labels as a key-value map in YAML or a JSON object in the environment variable. |
+| `docker.reconcile_purge_orphans`, `docker.require_pinned_digests` | Enable orphan removal only if you want this installation to delete its untracked containers at startup. Enable digest enforcement if every Minecraft image should be pinned. |
+| `storage.container_writable_mb`, `storage.world_quota_mb` | The first limits the writable container layer. The second blocks server start or creation at the measured world size threshold. Values are in MiB. Set either value to `0` to disable its limit. World files remain on their bind mount. |
+| `storage.s3` | Set an endpoint for a compatible service such as MinIO and enable `force_path_style` if the service requires it. An empty endpoint uses AWS. Supply credentials through `CARBONPANEL_STORAGE_S3_ACCESS_KEY` and `CARBONPANEL_STORAGE_S3_SECRET_KEY`. Enable `delete_local_copy` only if you want successful uploads to remove local backups. |
+| `auth.session_timeout`, `upload.session_ttl` | Session timeout is in seconds. Upload session TTL is in minutes. Upload sizes are in bytes. |
+| `security.allow_private_archive_egress` | Enable only for a trusted LAN archive host and a destination on a configured node. Loopback and link-local targets stay blocked. |
+| `provider_egress_proxy_url` | Routes Modrinth, Hangar and CurseForge requests handled by the provider clients through an explicit proxy. See the [provider proxy decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0043-egress-policy-enforcement.md#addendum--explicit-proxy-egress-oss-493) for its scope. |
+| `minecraft.reset_global` | Listed Minecraft defaults apply when the global settings are created. Set this only if you intend to replace existing global defaults. |
+
+For world renderer settings, see the [renderer configuration boundary](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0015-world-viewing-renderer-proxy.md). Keep the renderer on the node or loopback and publish the panel URL.
+
+For sign-in, start with [OIDC administrator linking](/guides/oidc/admin-linking/) and the provider-specific guides. Use [Proxy routing](/guides/proxy-routing/) for hostname setup, DNS and trusted load balancers.
 
 
 ---
@@ -3119,7 +3194,14 @@ CARBONPANEL_SERVER_PORT="8080"
 
 ## All options
 
-<Code code={configExample} lang="yaml" title="config.example.yaml" />
+The reference file includes settings for several deployment modes. Copy the keys you need and keep the defaults for the rest.
+
+<details>
+<summary>Show the full configuration example</summary>
+
+<YamlExample code={configExample} title="config.example.yaml" />
+
+</details>
 
 
 ---
@@ -3315,7 +3397,7 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-Answers to the questions that get asked over and over.
+Quick answers for installing, updating and operating Carbon Panel.
 
 <details>
   <summary>How do I update Carbon Panel?</summary>
@@ -3323,13 +3405,7 @@ Answers to the questions that get asked over and over.
   <details>
     <summary>Docker Compose</summary>
 
-In the folder where your `compose.yml` file is:
-
-1. `git pull`
-2. `docker build -f docker/Dockerfile.carbon-panel -t carbon-panel:latest .`
-3. `docker compose up -d`
-
-Your data and backups stay on the host paths named in the compose file; recreating the container does not delete them.
+Use the [Compose upgrade steps](/getting-started/docker-compose/#upgrade-the-image) to snapshot the controller database and recreate the panel with the image selected in your Compose file. Keep your data and backup bind mounts. If you built a local image, see [Building from source](/getting-started/build-from-source/) before switching your image reference.
 
   </details>
 
@@ -3339,7 +3415,7 @@ Your data and backups stay on the host paths named in the compose file; recreati
 If you installed the controller inside an existing Proxmox guest using Carbon Panel's [first-party installer script](/getting-started/proxmox/), run from the guest in the directory that holds the script:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+curl -fsSLO https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
 less install-carbon-panel.sh
 sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
 ```
@@ -3353,7 +3429,7 @@ For a prepared Debian 13 system CT, verify the archive with `sha256sum -c carbon
   <details>
     <summary>Source or prebuilt binary</summary>
 
-Stop the panel, replace the binary, and start it again. See [Building from source](/getting-started/build-from-source/) or [Prebuilt binaries](/getting-started/prebuilt-binaries/) for the full layout.
+Follow the [binary upgrade steps](/getting-started/prebuilt-binaries/#keep-your-data-during-upgrades) to snapshot and verify the configured database. Then stop the panel, replace the binary, and restart from the same working directory. See [Building from source](/getting-started/build-from-source/) if you build your own executable.
 
   </details>
 </details>
@@ -3361,14 +3437,7 @@ Stop the panel, replace the binary, and start it again. See [Building from sourc
 <details>
   <summary>I'm using host networking but something is already on port 8080. How do I change the port?</summary>
 
-If you're using `config.yaml`, set this option:
-
-```yaml
-server:
-  port: "8080"
-```
-
-Or set the `CARBONPANEL_SERVER_PORT` environment variable to whatever port you want.
+Set `CARBONPANEL_SERVER_PORT=8081` in the Compose service or set `server.port` to `"8081"` in your configuration file. Recreate the panel with `docker compose up -d --force-recreate carbon-panel` and open port 8081 on the Docker host. For bridge deployments, see [Choose a network mode](/getting-started/docker-compose/#choose-a-network-mode).
 
 </details>
 
@@ -3585,8 +3654,8 @@ Carbon Panel manages Minecraft servers as Docker containers, so Docker is requir
 
 ```bash
 # Clone the repo
-git clone https://github.com/athNdev/carbon-panel.git
-cd carbon-panel
+git clone https://github.com/carbon-mine/carbonpanel.git
+cd carbonpanel
 
 # Install the pinned frontend dependencies used to format generated code
 cd web/carbon-panel && bun install --frozen-lockfile && cd ../..
@@ -3610,9 +3679,24 @@ your deployment requires immutable inputs.
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/build-from-source.mdx — Live Development (Hot Reloading)
+# Source: docs/carbon-panel/src/content/docs/getting-started/build-from-source.mdx — Run a locally built image with Compose
 
-## Live Development (Hot Reloading)
+## Run a locally built image with Compose
+
+From the repository root, build the image:
+
+```bash
+docker build -f docker/Dockerfile.carbon-panel -t carbon-panel:local .
+```
+
+In `docker-compose.yml`, set `image: carbon-panel:local`. Review the [network and storage settings](/getting-started/docker-compose/) before starting it with `docker compose up -d --pull never`.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/build-from-source.mdx — Live development (hot reloading)
+
+## Live development (hot reloading)
 
 For active development with live reload for both backend and frontend:
 
@@ -3648,8 +3732,8 @@ process trees owned by that session; a child failure stops its peer.
 # Using default config (./config.yaml if it exists, otherwise defaults)
 ./carbon-panel
 
-# Or point to a specific config file
-./carbon-panel -config /path/to/config.yaml
+# Or point to a directory containing config.yaml
+./carbon-panel -config /path/to/config-directory
 ```
 
 All config options can also be set via environment variables with the `CARBONPANEL_` prefix. For example, `server.port` becomes `CARBONPANEL_SERVER_PORT`. Environment variables take precedence over the config file.
@@ -3657,11 +3741,11 @@ All config options can also be set via environment variables with the `CARBONPAN
 :::tip[Host path mapping]
 When running the binary directly on a host (not in a Docker container), no path translation is needed: the Docker daemon sees the same filesystem the panel does, and the directories are used as-is. `CARBONPANEL_DATA_DIR` and `CARBONPANEL_HOST_DATA_PATH` are legacy overrides and are not required.
 
-To change where Carbon Panel stores its database and server data, set `CARBONPANEL_STORAGE_DATA_DIR` or configure it in your config file:
+The default data directory is `./data` relative to the working directory. To change it, set `CARBONPANEL_STORAGE_DATA_DIR` or add this setting to `config.yaml`:
 
 ```yaml
 storage:
-  data_dir: /your/path  # Default: ./data (relative to working directory)
+  data_dir: /your/path
 ```
 :::
 
@@ -3687,36 +3771,77 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-import { Code } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
+import YamlExample from '../../../components/YamlExample.astro';
 import dockerCompose from '../../../../../../docker-compose.yml?raw';
 
+<span id="prerequisites" />
 
----
-
-# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Prerequisites
-
-## Prerequisites
-
-Carbon Panel manages Minecraft servers as Docker containers, so Docker is required.
-
-- [Docker Engine](https://docs.docker.com/engine/install/) with Docker Compose
+Run Carbon Panel on a Linux Docker host with [Docker Engine](https://docs.docker.com/engine/install/) and the [Docker Compose plugin](https://docs.docker.com/compose/install/linux/). The example pulls the published Stable image and uses host networking. You can change the paths and networking before starting it.
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Compose file
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Install and start
 
-## Compose file
+## Install and start
 
-The recommended way to run Carbon Panel. Create a `docker-compose.yml` or use the one from the repo:
+Save the example as `compose.yaml` in a dedicated directory. Run the Compose commands from that directory.
 
-<Code code={dockerCompose} lang="yaml" title="docker-compose.yml" />
+<span id="compose-file" />
+<YamlExample code={dockerCompose} title="compose.yaml" />
 
-Spin up your service:
+<Steps>
+1. Check the host paths under `volumes`. The defaults store server worlds and the panel database in `/opt/carbon-panel/data` and backups in `/opt/carbon-panel/backups`. See [Volume paths](#volume-paths) if you need to change them.
 
-```bash
-docker compose up -d
+2. Validate the file, start the panel, and check its status.
+
+   ```bash
+   docker compose config --quiet
+   docker compose up -d
+   docker compose ps carbon-panel
+   ```
+
+3. Open `http://YOUR-HOST:8080` in a browser, using the Docker host's address, and create the first local administrator. If the panel does not start, run `docker compose logs --tail 100 carbon-panel` and see [Troubleshooting](/troubleshooting/#the-panel-does-not-start).
+</Steps>
+
+The Docker socket gives the panel control of the daemon so it can manage Minecraft containers. Run the panel on a Docker host you trust. Restrict access to a trusted network for first-time setup and serve the admin UI over HTTPS before exposing it externally.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Choose an image
+
+## Choose an image
+
+The example uses Docker Hub. To use GHCR, replace the `image` value with the matching reference.
+
+- **Docker Hub**
+  Stable `carbonmine/carbon-panel:stable`
+  Nightly `carbonmine/carbon-panel:nightly`
+- **GitHub Container Registry**
+  Stable `ghcr.io/carbon-mine/carbonpanel:stable`
+  Nightly `ghcr.io/carbon-mine/carbonpanel:nightly`
+
+Use an exact release tag or digest to keep a deployment on one build. The [release guide](https://github.com/carbon-mine/carbonpanel/blob/main/docs/releases.md#container-channels) explains moving aliases.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Choose a network mode
+
+## Choose a network mode
+
+Host mode binds directly to the Docker host. For bridge mode, replace `network_mode: host` on the `carbon-panel` service with this block at the same indent.
+
+```yaml
+ports:
+  - "8080:8080"
 ```
+
+The panel joins its managed Docker network so it can reach Minecraft containers. It publishes their direct game ports itself. If the [hostname proxy](/guides/proxy-routing/) listens on TCP 25565 in the panel, add `"25565:25565/tcp"` to the `ports` list. Publish the port your proxy actually listens on.
+
+If host port 8080 is in use, set `CARBONPANEL_SERVER_PORT=8081` in host mode. In bridge mode, publish `"8081:8080"` to change the host port and keep the panel listener at 8080.
 
 
 ---
@@ -3725,35 +3850,26 @@ docker compose up -d
 
 ## Volume paths
 
-Carbon Panel creates a Docker bind mount for each managed Minecraft server, and the Docker daemon interprets those paths on the host, not inside the panel's container.
+| Container path | Example host path | What it holds |
+| --- | --- | --- |
+| `/app/data` | `/opt/carbon-panel/data` | Panel database and managed Minecraft server data. Keep this on persistent, writable storage. |
+| `/app/backups` | `/opt/carbon-panel/backups` | Backup output in the shipped configuration. |
+| `/app/tmp` | `/tmp/carbon-panel` | Temporary files. |
 
-There is nothing to configure for this. At startup the panel reads the mount table of its own container and works out the host path behind `/app/data`. Your compose file is the only place that mapping exists:
+Change the **left** side of a bind mount to use a different directory on the Docker host. Keep the container path on the right. For example, with `/srv/minecraft/data:/app/data`, the panel sees `/app/data/servers/x` and requests `/srv/minecraft/data/servers/x` from the Docker daemon.
 
-```yaml
-volumes:
-  - /srv/minecraft/data:/app/data
-```
+The panel normally detects this mapping at startup. It refuses a missing, read-only, tmpfs, or unwritable data mount. `CARBONPANEL_HOST_DATA_PATH` and `CARBONPANEL_DATA_DIR` are legacy fallbacks for deployments where the panel cannot inspect its own mount table. If you are using SELinux, see the [bind-mount labeling guidance](https://docs.docker.com/engine/storage/bind-mounts/#configure-the-selinux-label) before changing labels on dedicated data directories.
 
-With that entry, a server directory the panel sees at `/app/data/servers/x` is requested from the daemon as `/srv/minecraft/data/servers/x`.
 
-Startup validates the mapping before anything writes to it. It stops with a message naming the directory when:
+---
 
-- no volume is mounted at the data directory (worlds would land in the container's own filesystem and disappear on recreate),
-- the volume is mounted read-only,
-- the data directory is a `tmpfs`,
-- the container user cannot write to it (`no write permission on the mount dir`),
-- a `CARBONPANEL_HOST_DATA_PATH` override is set to a relative path (`mount path should be absolute`).
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Configure the panel
 
-`CARBONPANEL_HOST_DATA_PATH` and `CARBONPANEL_DATA_DIR` are no longer needed. Both are still read for backwards compatibility when the panel cannot read its own mount table (for example behind a Docker socket proxy that forbids container reads), and setting `CARBONPANEL_HOST_DATA_PATH` is reported in the log as deprecated.
+## Configure the panel
 
-:::caution[SELinux]
-On Fedora, RHEL, CentOS, etc., append `:z` to volume mounts:
-```yaml
-- /var/run/docker.sock:/var/run/docker.sock:z
-```
-:::
+Set individual settings under `environment`. To use a config file, create `config.yaml` beside `compose.yaml` and add `./config.yaml:/app/config.yaml:ro` under the panel service's existing `volumes`. Environment variables take precedence.
 
-Once running, open **http://\<your-host\>:8080** and create your admin account.
+Local sign-in is enabled by default. To enable self-registration, set `CARBONPANEL_AUTH_LOCAL_ALLOW_REGISTRATION=true` in the service's environment. See [Configuration](/configuration/) for the file format and [OIDC administrator linking](/guides/oidc/admin-linking/) before adding single sign-on to an existing installation.
 
 
 ---
@@ -3762,45 +3878,37 @@ Once running, open **http://\<your-host\>:8080** and create your admin account.
 
 ## Stopping, upgrades and rollback
 
-`docker compose down` stops and removes the panel container. It does **not**
-delete the host bind mounts (`/opt/carbon-panel/data`, `/opt/carbon-panel/backups`
-in the shipped file). Worlds and the controller SQLite database stay on the
-host. Recreating the container, `docker compose up`, `make test`,
-`scripts/web-build.sh` and `make clean` also leave that data in place.
+Use `docker compose stop carbon-panel` to stop the panel, or `docker compose down` to remove its container. Both leave the host bind mounts in place. Avoid the volume-removal option for ordinary shutdown, since it removes named volumes you may add to the project.
 
-Do not pass `--volumes` / `-v` on routine shutdown. The shipped file uses bind
-mounts, so host world directories still survive `down -v`, but that flag is the
-destructive form for any named volumes you add later.
 
-Before upgrading the panel image, snapshot the controller database on the host
-(this is a named operator step, not part of compose up):
+---
 
-```bash
-scripts/snapshot-panel-db.sh --data-dir /opt/carbon-panel/data
-```
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Upgrade the image
 
-Then recreate the panel container onto the newer image **without** deleting
-bind mounts:
+### Upgrade the image
+
+Keep a backup of your Compose file. Before pulling, record the running image’s repository digest or exact release tag so you can roll back. Moving aliases such as `stable` can point to a different image after the upgrade. Before upgrading, use the upgrade script from a Carbon Panel repository checkout. If you saved just the Compose example above, pass the path to that file with `--compose`. Pass the **host** source of `/app/data` with `--data-dir`. Install `sqlite3` or Python 3 with SQLite support on the host for an online database snapshot.
+
+The helper expects the database at `<data-dir>/carbon-panel.db`. If you set a custom `database.path`, take an explicit snapshot with `bash scripts/snapshot-panel-db.sh --data-dir <host-data-directory> --db <host-database-path>` using the [database runbook](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md#upgrade-snapshot-named-operator-script), then follow the target release’s upgrade steps.
 
 ```bash
-scripts/compose-upgrade.sh --data-dir /opt/carbon-panel/data
-scripts/compose-upgrade.sh --data-dir /opt/carbon-panel/data --apply
+# From the repository checkout. Change both paths to match your installation.
+bash scripts/compose-upgrade.sh --compose /srv/carbon-panel/compose.yaml --data-dir /opt/carbon-panel/data
+bash scripts/compose-upgrade.sh --compose /srv/carbon-panel/compose.yaml --data-dir /opt/carbon-panel/data --apply
 ```
 
-`--apply` runs the snapshot (if you skip the first command) and
-`docker compose up -d --pull always`. It never deletes named volumes on
-shutdown. Worlds and the controller SQLite file stay on the host bind mounts.
+The first command previews the steps. The second snapshots the controller database and then pulls the image selected by the Compose file. For an install pinned to a version or digest, update the image reference to the intended release before applying. If a snapshot fails, the script stops before recreating the container.
 
-The snapshot script writes `carbon-panel-db-<UTC timestamp>.sqlite` beside the
-data directory. Restore by stopping the panel and copying that file back onto
-`carbon-panel.db`, then removing leftover `-wal` / `-shm` sidecars. Do not copy
-over worlds, backups or other bind-mounted files. See
-`docs/runbook-panel-db-restore.md` and `docs/deployment-modes.md`.
+After startup, verify the server list and check that an existing server can still start and load its world. Check [the release notes](https://github.com/carbon-mine/carbonpanel/releases) for version-specific upgrade requirements.
 
-Helm and Terraform are not shipped; this is the Compose path only. A live
-create→join after upgrade still needs a disposable host.
 
-For all available configuration options, see [Configuration](/configuration/).
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Roll back deliberately
+
+### Roll back deliberately
+
+To revert an image change, set the image to the previous release tag or digest you recorded and follow the applicable release guidance. If database recovery is also needed, stop the panel and follow the [database restore runbook](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md). The rollback helper previews the copy by default. Review the source snapshot and destination before applying it. Restore the controller database separately from worlds and server backups.
 
 
 ---
@@ -3821,69 +3929,67 @@ If a copy of the MPL was not distributed with this file, You can obtain
 one at https://mozilla.org/MPL/2.0/.
 */}
 
-
----
-
-# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Prerequisites
-
-## Prerequisites
-
-Carbon Panel manages Minecraft servers as Docker containers, so Docker is required.
-
-- [Docker Engine](https://docs.docker.com/engine/install/)
+<span id="prerequisites" />
+<span id="download" />
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Download
+# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Choose and verify a download
 
-## Download
+## Choose and verify a download
 
-Grab a release from the [releases page](https://github.com/athNdev/carbon-panel/releases). Packages are available for each platform:
+The panel uses Docker to manage Minecraft servers. Install [Docker Engine](https://docs.docker.com/engine/install/) and make sure the user running the panel can reach it. Linux is the fully supported and tested deployment platform.
 
-```
-carbon-panel-darwin-amd64.tar.gz
-carbon-panel-darwin-arm64.tar.gz
-carbon-panel-linux-amd64.tar.gz
-carbon-panel-linux-arm64.tar.gz
-carbon-panel-windows-amd64.exe.zip
-```
+1. Open [GitHub Releases](https://github.com/carbon-mine/carbonpanel/releases) and choose a Carbon Panel release.
+2. Download its `checksums.txt` and the archive for your operating system and CPU.
 
-:::note
-Darwin is the platform name for macOS. Only Linux is fully supported and tested — Windows installations may have issues.
-:::
+   | Platform | Archive name |
+   | --- | --- |
+   | Linux (x86-64 or ARM64) | `carbon-panel_v<VERSION>_linux_<ARCH>.tar.gz` |
+   | macOS (Intel or Apple silicon) | `carbon-panel_v<VERSION>_darwin_<ARCH>.tar.gz` |
+   | Windows (x86-64) | `carbon-panel_v<VERSION>_windows_amd64.zip` |
 
-Extract the archive and run it:
+   Use `amd64` for x86-64 and Intel, or `arm64` for ARM64 and Apple silicon. Replace `<VERSION>` with the chosen release version.
+3. [Verify the archive checksum](https://github.com/carbon-mine/carbonpanel/blob/main/docs/releases.md#downloads) before extracting it.
+
+<span id="running" />
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Running
+# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Start the panel
 
-## Running
+## Start the panel
+
+Run the executable from the extracted directory. Use the same working directory on subsequent starts so the panel can find existing data.
 
 ```bash
-# Using default config (./config.yaml if it exists, otherwise defaults)
 ./carbon-panel
-
-# Or point to a specific config file
-./carbon-panel -config /path/to/config.yaml
 ```
 
-All config options can also be set via environment variables with the `CARBONPANEL_` prefix. For example, `server.port` becomes `CARBONPANEL_SERVER_PORT`. Environment variables take precedence over the config file.
+On Windows, run `.\carbon-panel.exe` from PowerShell. Open `http://localhost:8080` on the host and create the first administrator.
 
-:::tip[Host path mapping]
-When running the binary directly on a host (not in a Docker container), no path translation is needed: the Docker daemon sees the same filesystem the panel does, and the directories are used as-is. `CARBONPANEL_DATA_DIR` and `CARBONPANEL_HOST_DATA_PATH` are legacy overrides and are not required.
+The panel reads `./config.yaml` when present. You can point the panel at a directory containing `config.yaml` with `-config /path/to/config-directory`. See [Configuration](/configuration/) for environment overrides.
 
-To change where Carbon Panel stores its database and server data, set `CARBONPANEL_STORAGE_DATA_DIR` or configure it in your config file:
 
-```yaml
-storage:
-  data_dir: /your/path  # Default: ./data (relative to working directory)
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx — Keep your data during upgrades
+
+## Keep your data during upgrades
+
+The server data directory (`storage.data_dir`) defaults to `./data`. The controller database has a separate setting, `database.path`, which defaults to `./data/carbon-panel.db`. Resolve relative paths from the panel's working directory and check both settings before upgrading.
+
+Read the target release's upgrade notes. Obtain the snapshot helper from a Carbon Panel checkout at the installed version. On the install host, run it with Bash and SQLite or Python 3 with SQLite support. Pass the real data directory and database file as absolute paths:
+
+```bash
+bash scripts/snapshot-panel-db.sh --data-dir /absolute/path/to/data --db /absolute/path/to/carbon-panel.db
 ```
-:::
 
-For all available configuration options, see [Configuration](/configuration/).
+Before replacing the executable, [verify the snapshot](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md#verifying-snapshots-without-restoring) with SQLite or Python 3. Proceed only if the integrity check prints `ok`.
+
+Stop the panel, replace the executable, then restart from the same working directory with the existing config. Keep the verified snapshot, data and backups. For recovery, see the [database runbook](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md).
 
 
 ---
@@ -3914,9 +4020,9 @@ This guide covers two paths: a **prepared Debian 13 system CT** that you import 
 ## Prerequisites
 
 - A [Proxmox VE](https://www.proxmox.com/en/proxmox-virtual-environment/overview) host where you can create and manage a guest
-- An existing Debian or Ubuntu LXC/VM (or another compatible Linux guest) with:
+- For the existing-guest installer, a compatible Linux LXC or VM (such as Debian or Ubuntu) with:
   - [Docker Engine](https://docs.docker.com/engine/install/) and Docker Compose v2 (`docker compose`)
-  - Network access to pull `atharvnaphade/carbonpanel` images
+  - Network access to [Docker Hub](https://hub.docker.com/r/carbonmine/carbon-panel) or [GitHub Container Registry](https://github.com/orgs/carbon-mine/packages/container/package/carbonpanel)
   - Persistent storage for `/opt/carbon-panel` (or your chosen install directory)
   - Permission to run Docker commands (typically root or a user in the `docker` group)
 
@@ -3938,13 +4044,17 @@ The generated `compose.yml` mounts `/var/run/docker.sock` because Carbon Panel m
 A prebuilt **system container template** is an ordinary Debian 13 amd64 LXC root filesystem archive, not an OCI application image. The current controller CT ships with a **pinned Stable controller image**, not a moving tag. The embedded `metadata.json` records the exact controller image digest and the CT artifact version; it does not declare a Stable release number field. Read that receipt for the build you downloaded instead of relying on a digest copied into a guide. A VM remains the stronger-isolation choice when you need live migration, a different kernel or storage layout, or maximum separation. Docker and Proxmox configurations vary — verify the feature requirements below against your own host rather than assuming every combination is supported.
 
 :::note[Template availability]
-The prepared template is a **preview** that pins the Carbon Panel 2.2.1 Stable controller. The build verifies the archive and first-boot behavior in fixtures. Native Proxmox import and boot qualification is pending. Download the template files from the [Carbon Panel 2.2.1 release](https://github.com/athNdev/carbonpanel/releases/tag/carbonpanel-v2.2.1):
+The prepared template is a **preview** that pins the Carbon Panel 2.2.1 Stable controller. The build verifies the archive and first-boot behavior in fixtures. Native Proxmox import and boot qualification is pending. Download the template files from the [Carbon Panel 2.2.1 release](https://github.com/carbon-mine/carbonpanel/releases/tag/carbonpanel-v2.2.1):
 
-- [Template archive](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst)
-- [SHA-256 sidecar](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst.sha256)
-- [Package receipt](https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/package-receipt.json) for Debian and Docker package provenance
+- [Template archive](https://github.com/carbon-mine/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst)
+- [SHA-256 sidecar](https://github.com/carbon-mine/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst.sha256)
+- [Package receipt](https://github.com/carbon-mine/carbonpanel/releases/download/carbonpanel-v2.2.1/package-receipt.json) for Debian and Docker package provenance
 
-For registry-based downloads, use the `oras pull` command in the [2.2.1 release notes](https://github.com/athNdev/carbonpanel/releases/tag/carbonpanel-v2.2.1#proxmox-controller-ct-preview). It pulls the same files from GHCR by the CT attachment's digest. Verify the archive before importing it.
+To fetch the template from GHCR, pull the verified CT attachment.
+
+```bash
+oras pull ghcr.io/carbon-mine/carbonpanel@sha256:bf624c9b08884dffccae3c20e7e36b35f1e7d2681794bdecb444c3cf04170657
+```
 :::
 
 
@@ -3969,7 +4079,7 @@ tar --zstd -xOf carbonpanel-controller-ct.tar.zst ./usr/share/carbon-panel/metad
 Import the archive into a Proxmox storage. The easiest GUI path is *Datacenter → storage → CT Templates → Download from URL*: paste the verified release asset URL
 
 ```text
-https://github.com/athNdev/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst
+https://github.com/carbon-mine/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst
 ```
 
 Expand the advanced options, select **SHA-256**, and paste the digest from the sidecar (for example, `cut -d' ' -f1 carbonpanel-controller-ct.tar.zst.sha256`) rather than a digest copied from prose. Proxmox implements URL download for CT template content and the SHA-256 checksum field in its storage UI/API ([ContentView.js](https://github.com/proxmox/pve-manager/blob/master/www/manager6/storage/ContentView.js), [Storage/Status.pm](https://github.com/proxmox/pve-storage/blob/master/src/PVE/API2/Storage/Status.pm)). If manual transfer is required, use *CT Templates → Upload* with the same archive and sidecar instead. There is no `pvesm download-url` CLI subcommand.
@@ -4041,9 +4151,9 @@ The bundled installer is the same first-party script used by the existing-guest 
 Run these commands **inside the guest**, not on the Proxmox host shell. Download the script, inspect it, then run it:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+curl -fsSLO https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
 less install-carbon-panel.sh
-sudo bash install-carbon-panel.sh
+sudo bash install-carbon-panel.sh --image carbonmine/carbon-panel:stable
 ```
 
 By default the script:
@@ -4051,16 +4161,12 @@ By default the script:
 - Installs to `/opt/carbon-panel`
 - Creates `data`, `backups`, and `tmp` directories if they do not exist
 - Writes `compose.yml` **only if no standard Compose file already exists** in the install directory (`compose.yml`, `compose.yaml`, `docker-compose.yml`, `docker-compose.yaml`); existing compose/config are preserved
-- Uses the shipped controller image `atharvnaphade/carbonpanel:stable` with host networking and bind mounts for `/app/data`, `/app/backups`, and `/app/tmp`
+- Uses host networking and bind mounts for `/app/data`, `/app/backups`, and `/app/tmp`
 - Pulls the image and starts the `carbon-panel` container with `docker compose pull` then `docker compose up -d`
 
 Once complete, Carbon Panel is accessible at **http://\<guest-ip\>:8080** (default port).
 
-To use a different install directory or image:
-
-```bash
-sudo bash install-carbon-panel.sh --dir /srv/carbon-panel --image atharvnaphade/carbonpanel:stable
-```
+Use `--dir /srv/carbon-panel` to change the install directory, or `--image ghcr.io/carbon-mine/carbonpanel:stable` to pull Stable from GHCR.
 
 
 ---
@@ -4072,7 +4178,7 @@ sudo bash install-carbon-panel.sh --dir /srv/carbon-panel --image atharvnaphade/
 To update the controller while preserving existing deployment data, compose customizations, and config, run in the guest from the directory that holds the script:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/athNdev/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
+curl -fsSLO https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/scripts/proxmox/install-carbon-panel.sh
 less install-carbon-panel.sh
 sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
 ```
@@ -4085,11 +4191,11 @@ If your Compose file lives elsewhere, select it explicitly; the config may sit o
 sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel --compose /etc/carbon/docker-compose.yml
 ```
 
-`--dir` defaults to `/opt/carbon-panel` (or `$CARBON_PANEL_DIR`), so you can omit it if you used the default install directory. You can also re-download and inspect the script before running `update`.
+`--dir` defaults to `/opt/carbon-panel` or `$CARBON_PANEL_DIR`.
 
 The update path pulls the selected image and recreates only the `carbon-panel` service (`docker compose pull && docker compose up -d`) without deleting bind-mounted data, backups, or tmp files. Before upgrading, consider a controller database snapshot as described in [Docker Compose](/getting-started/docker-compose/).
 
-If no Compose config is found but a native `carbon-panel` systemd unit is evidenced, the script stops with a diagnostic pointing to the controller's [Prebuilt binaries](/getting-started/prebuilt-binaries/) guide and the repository [Releases](https://github.com/athNdev/carbonpanel/releases) page. It does not install, migrate, or run a third-party updater for a native install. The former third-party Proxmox VE Community Scripts `carbon-panel.sh` helper is no longer available (its download returns HTTP 404); do not download or execute it.
+If no Compose config is found but a native `carbon-panel` systemd unit is evidenced, the script stops with a diagnostic pointing to the controller's [Prebuilt binaries](/getting-started/prebuilt-binaries/) guide and the repository [Releases](https://github.com/carbon-mine/carbonpanel/releases) page. It does not install, migrate, or run a third-party updater for a native install. The former third-party Proxmox VE Community Scripts `carbon-panel.sh` helper is no longer available (its download returns HTTP 404); do not download or execute it.
 
 
 ---
@@ -4141,7 +4247,9 @@ one at https://mozilla.org/MPL/2.0/.
 
 import { Aside } from '@astrojs/starlight/components';
 
-Carbon Panel has built-in server backups via the **Backup** task type. Backups run on a schedule (or on demand), safely archive your world data while the server is running, and clean up old backups automatically based on the retention rules you set.
+Use a **Backup** task to archive a Minecraft world on demand or on a schedule. Retention settings control when old archives are removed.
+
+Backups cover the server files your task selects. Before a panel upgrade, also [snapshot the controller database](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-panel-db-restore.md#upgrade-snapshot-named-operator-script).
 
 
 ---
@@ -4165,9 +4273,9 @@ Every run is recorded in the task's execution history, including the archive nam
 
 ## What gets backed up
 
-By default (with **Paths to Include** left empty), Carbon Panel backs up the server's **world directory**. On Paper, Spigot, and other Bukkit-based servers, the separate `world_nether` and `world_the_end` dimension folders are included automatically. On vanilla and Forge/Fabric servers, the nether and end already live inside the world folder, so they're covered either way.
+Leave **Paths to Include** empty to back up the server directory, subject to backup exclusions. This includes the world and its dimension files, including separate `world_nether` and `world_the_end` directories when present.
 
-To back up more than the world — or a custom layout — list paths explicitly, comma-separated and relative to the server directory:
+To back up a custom selection, enter comma-separated paths relative to the server directory. This replaces the default selection. Include every world or dimension directory you want to keep:
 
 ```
 world, world_nether, world_the_end, server.properties, config
@@ -4176,7 +4284,7 @@ world, world_nether, world_the_end, server.properties, config
 Paths that don't exist yet (for example, a dimension that hasn't generated) are skipped and noted in the task output rather than failing the backup.
 
 <Aside type="note">
-If the server is running, Carbon Panel pauses world saving (`save-off`), flushes pending writes to disk (`save-all flush`), creates the archive, and then re-enables saving (`save-on`) — so the backup is consistent and your server keeps running. Servers that are offline can be backed up too; just disable **Require Server Online** in the task's Advanced section.
+For a running server, the task reports **verified quiesced** when it confirms both save pause and flush, or **crash-consistent** when it cannot. It reports failures to resume saving. Turn off **Require Server Online** to back up an offline server.
 </Aside>
 
 
@@ -4189,13 +4297,11 @@ If the server is running, Carbon Panel pauses world saving (`save-off`), flushes
 | Option | What it does |
 |---|---|
 | **Backup Name** | Filename prefix for the archives. Defaults to the task name. |
-| **Paths to Include** | Comma-separated paths relative to the server directory. Empty = world directory. |
+| **Paths to Include** | Comma-separated paths relative to the server directory. Empty selects the server directory subject to exclusions. |
 | **Compress Archive** | Compresses archive contents. Disable for faster backups that use more disk. |
 | **Retention (days)** | Backups older than this are deleted after each run. `0` = keep forever. |
 | **Min Backups** | Age-based expiry never reduces the backup count below this. The most recent backup is always kept. |
 | **Max Backups** | Hard cap on the number of backups, oldest deleted first. `0` = unlimited. Takes precedence over Min Backups. |
-
-The retention rules combine like this: **Retention (days)** expires old backups, **Min Backups** stops that expiry from leaving you with too few (useful for servers that back up rarely or sit idle), and **Max Backups** is an absolute ceiling on disk usage.
 
 Retention is scoped to the task's backup name, so multiple backup tasks for the same server (e.g. an hourly world backup and a weekly full backup) never prune each other's archives.
 
@@ -4264,7 +4370,7 @@ name `io.github.athNdev/carbon-panel`.
 
 Carbon Panel includes a read-first Model Context Protocol (MCP) stdio gateway.
 The gateway's OCI package has its own version and release workflow.
-[Distribution decision](https://github.com/athNdev/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
+[Distribution decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
 controller has 257 declared RPCs across 28 proto services and
@@ -4344,7 +4450,7 @@ Use a Docker runtime that can launch Linux containers from your MCP client.
 
 Use a controller URL reachable from the MCP container. This example starts
 the official image on a shared Compose bridge network. Replace the network,
-image and token placeholders with your own values.
+token placeholders with your own values. Set `<VERIFIED_MCP_OCI_REFERENCE>` to the digest-pinned package listed in the MCP Registry after you verify an anonymous pull.
 
 ```json
 {
@@ -4356,7 +4462,7 @@ image and token placeholders with your own values.
         "--network", "<COMPOSE_NETWORK>",
         "-e", "CARBONPANEL_URL",
         "-e", "CARBONPANEL_TOKEN",
-        "ghcr.io/athndev/carbonpanel-mcp:<STABLE_VERSION>@sha256:<64_HEX_DIGEST>"
+        "<VERIFIED_MCP_OCI_REFERENCE>"
       ],
       "env": {
         "CARBONPANEL_URL": "http://carbon-panel:8080",
@@ -4432,7 +4538,7 @@ missing-procedure response. Hosted CI also drives the compiled binary through
 authentication, `tools/list` and `list_servers` against an isolated mock
 controller. See the runbook for the additional evidence required to qualify a
 public digest and a specific controller build.
-[Binary smoke run](https://github.com/athNdev/carbonpanel/actions/runs/44689211233/job/136130719518) · [Distribution smoke runbook](https://github.com/athNdev/carbonpanel/blob/main/docs/runbook-mcp-smoke.md)
+[Binary smoke run](https://github.com/carbon-mine/carbonpanel/actions/runs/44689211233/job/136130719518) · [Distribution smoke runbook](https://github.com/carbon-mine/carbonpanel/blob/main/docs/runbook-mcp-smoke.md)
 
 
 ---
@@ -4892,7 +4998,8 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-import { Code, Aside } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/authelia/docker-compose.yaml?raw';
 import configYml from '../../../../../../../oidc/authelia/config/configuration.yml?raw';
 import usersYml from '../../../../../../../oidc/authelia/config/users_database.yml?raw';
@@ -4919,14 +5026,22 @@ Authelia is typically deployed behind a reverse proxy like Traefik. The included
 
 ## Docker Compose
 
-Clone the repo and navigate to the `oidc/authelia/` directory, then start the stack:
+This example uses development credentials and self-signed TLS. Generate the test certificate with OpenSSL. Compose mounts it as a trusted certificate in the panel. Trust it in your test browser before signing in.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
 
 ```bash
 cd oidc/authelia
-docker compose up -d
+./gen-dev-tls.sh
+docker compose config --quiet
+docker compose up -d --build
 ```
 
-<Code code={composeFile} lang="yaml" title="oidc/authelia/docker-compose.yaml" />
+<YamlExample code={composeFile} title="oidc/authelia/docker-compose.yaml" />
+
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -4943,7 +5058,6 @@ docker compose up -d
 | `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET` | The **plaintext** secret — the hashed version is stored in `configuration.yml` |
 | `CARBONPANEL_AUTH_OIDC_REDIRECT_URL` | The callback URL — update `localhost:8080` to your public domain |
 | `CARBONPANEL_AUTH_OIDC_ROLE_CLAIM` | Set to `groups` to read Authelia group membership as Carbon Panel roles |
-| `CARBONPANEL_AUTH_OIDC_SKIP_TLS_VERIFY` | Set to `true` because the included TLS certs are self-signed — **remove this when using real certs** |
 
 
 ---
@@ -4952,7 +5066,7 @@ docker compose up -d
 
 ## Authelia configuration
 
-<Code code={configYml} lang="yaml" title="oidc/authelia/config/configuration.yml" />
+<YamlExample code={configYml} title="oidc/authelia/config/configuration.yml" />
 
 
 ---
@@ -4973,9 +5087,9 @@ docker compose up -d
 
 ## User database
 
-Authelia stores users in a YAML file. The default config includes a single admin user.
+Authelia stores users in `config/users_database.yml`. Each key under `users` is a username. The development example contains one administrator. Replace the sample password hash before production use.
 
-<Code code={usersYml} lang="yaml" title="oidc/authelia/config/users_database.yml" />
+<YamlExample code={usersYml} title="oidc/authelia/config/users_database.yml" />
 
 
 ---
@@ -5015,7 +5129,7 @@ docker run --rm authelia/authelia:latest \
 The included configuration uses development secrets and self-signed certificates. Before deploying to production:
 </Aside>
 
-- **Use real TLS certificates**: replace `tls.crt` and `tls.key`, then remove `CARBONPANEL_AUTH_OIDC_SKIP_TLS_VERIFY`
+- **Use a trusted TLS certificate**: configure the provider or reverse proxy with a trusted certificate and remove the development certificate mount from the panel service
 - **Change all secrets**: the HMAC secret, session secret, storage encryption key, JWT reset secret, and the OIDC client secret (both the hash in `configuration.yml` and the plaintext in the compose file)
 - **Generate new JWKS keys**: replace the RSA key pair in `configuration.yml`
 - **Update the session domain**: change `traefik.me` to your actual domain
@@ -5041,14 +5155,11 @@ If a copy of the MPL was not distributed with this file, You can obtain
 one at https://mozilla.org/MPL/2.0/.
 */}
 
-import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/authentik/docker-compose.yaml?raw';
 
 This guide shows a tenant-independent Carbon Panel configuration profile for [authentik](https://goauthentik.io/docs/providers/oauth2/) using standard OpenID Connect Authorization Code with a confidential client.
-
-<Aside>
-This page is a configuration/profile guide. It does not claim successful interoperability with every authentik provider/application configuration. Validate sign-in, callback, issuer/audience, claims, signing behavior and role mapping in your own authentik environment before relying on it in production.
-</Aside>
 
 
 ---
@@ -5085,7 +5196,21 @@ This page is a configuration/profile guide. It does not claim successful interop
 
 ## Docker Compose example
 
-<Code code={composeFile} lang="yaml" title="oidc/authentik/docker-compose.yaml" />
+Configure the provider first. Replace the placeholders locally and keep the client secret out of version control.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
+
+```bash
+cd oidc/authentik
+docker compose config --quiet
+docker compose up -d --build
+```
+
+<YamlExample code={composeFile} title="oidc/authentik/docker-compose.yaml" />
+
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -5171,7 +5296,8 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/discord/docker-compose.yaml?raw';
 
 This guide walks through running Carbon Panel with [Discord](https://discord.com/developers/docs/topics/oauth2) as an OIDC identity provider. Discord supports OpenID Connect natively — no IdP container is needed.
@@ -5217,14 +5343,21 @@ By default, any Discord user can log in. To restrict access to members of a spec
 
 ## Docker Compose
 
-Paste your Client ID and Client Secret into the compose file, then start the stack:
+Configure the provider first. Replace the placeholders locally and keep the client secret out of version control.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
 
 ```bash
 cd oidc/discord
-docker compose up -d
+docker compose config --quiet
+docker compose up -d --build
 ```
 
-<Code code={composeFile} lang="yaml" title="oidc/discord/docker-compose.yaml" />
+<YamlExample code={composeFile} title="oidc/discord/docker-compose.yaml" />
+
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -5303,16 +5436,7 @@ Non-members are also rejected — Discord's API returns a 403 for users who aren
 
 To find role IDs: go to Server Settings → Roles, right-click a role, and select **Copy Role ID** (requires Developer Mode).
 
-
----
-
-# Source: docs/carbon-panel/src/content/docs/guides/oidc/discord.mdx — Default credentials
-
-## Default credentials
-
-| Service | URL | Login |
-|---|---|---|
-| Carbon Panel | [http://localhost:8080](http://localhost:8080) | Log in via Discord |
+<span id="default-credentials" />
 
 
 ---
@@ -5320,10 +5444,6 @@ To find role IDs: go to Server Settings → Roles, right-click a role, and selec
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/discord.mdx — Production notes
 
 ## Production notes
-
-<Aside type="caution">
-Before deploying to production:
-</Aside>
 
 - **Update the redirect URI**: change `localhost:8080` to your public domain in both the compose file and the Discord Developer Portal
 - **HTTPS**: Discord allows `http://localhost` for development, but production deployments should use HTTPS
@@ -5349,7 +5469,8 @@ one at https://mozilla.org/MPL/2.0/.
 */}
 
 
-import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/google/docker-compose.yaml?raw';
 
 This guide walks through running Carbon Panel with [Google](https://developers.google.com/identity/openid-connect/openid-connect) as an OIDC identity provider. Unlike Keycloak or Authelia, Google is an external cloud provider — no IdP container is needed.
@@ -5401,14 +5522,21 @@ Google does not include a `groups` claim in its OIDC tokens. Users are assigned 
 
 ## Docker Compose
 
-Paste your Client ID and Client Secret into the compose file, then start the stack:
+Configure the provider first. Replace the placeholders locally and keep the client secret out of version control.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
 
 ```bash
 cd oidc/google
-docker compose up -d
+docker compose config --quiet
+docker compose up -d --build
 ```
 
-<Code code={composeFile} lang="yaml" title="oidc/google/docker-compose.yaml" />
+<YamlExample code={composeFile} title="oidc/google/docker-compose.yaml" />
+
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -5446,16 +5574,7 @@ Google's OIDC tokens include standard claims (`sub`, `email`, `name`, `picture`,
 
 This assigns the `admin` role to everyone who logs in from `yourdomain.com`.
 
-
----
-
-# Source: docs/carbon-panel/src/content/docs/guides/oidc/google.mdx — Default credentials
-
-## Default credentials
-
-| Service | URL | Login |
-|---|---|---|
-| Carbon Panel | [http://localhost:8080](http://localhost:8080) | Log in via Google |
+<span id="default-credentials" />
 
 
 ---
@@ -5463,10 +5582,6 @@ This assigns the `admin` role to everyone who logs in from `yourdomain.com`.
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/google.mdx — Production notes
 
 ## Production notes
-
-<Aside type="caution">
-Before deploying to production:
-</Aside>
 
 - **Use HTTPS**: Google requires HTTPS redirect URIs for non-localhost deployments
 - **Update the redirect URI**: change `localhost:8080` to your public domain in both the compose file and Google Cloud Console
@@ -5495,6 +5610,7 @@ one at https://mozilla.org/MPL/2.0/.
 
 
 import { Code, Aside } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/keycloak/docker-compose.yaml?raw';
 import realmJson from '../../../../../../../oidc/keycloak/config/realm.json?raw';
 
@@ -5516,16 +5632,21 @@ This guide walks through running Carbon Panel with [Keycloak](https://www.keyclo
 
 ## Docker Compose
 
-Clone the repo and navigate to the `oidc/keycloak/` directory, then start the stack:
+This example uses development credentials and HTTP. Carbon Panel waits for Keycloak's health check before starting.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
 
 ```bash
 cd oidc/keycloak
-docker compose up -d
+docker compose config --quiet
+docker compose up -d --build
 ```
 
-Keycloak takes 30–60 seconds to start. Carbon Panel waits for it via a health check.
+<YamlExample code={composeFile} title="oidc/keycloak/docker-compose.yaml" />
 
-<Code code={composeFile} lang="yaml" title="oidc/keycloak/docker-compose.yaml" />
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -5550,7 +5671,9 @@ Keycloak takes 30–60 seconds to start. Carbon Panel waits for it via a health 
 
 ## Realm configuration
 
-The included realm JSON is imported automatically on first start via `--import-realm`. It configures:
+Keycloak imports the included realm JSON on first start. Edit the JSON before starting a fresh deployment. For an existing realm, update the active settings in the Keycloak console. For example, change the callback in **Clients → CARBONPANEL → Valid redirect URIs** and match it in the panel configuration.
+
+The fixture configures:
 
 - **Client** (`CARBONPANEL`): confidential client with standard (authorization code) flow
 - **Roles**: `admin` and `user` realm roles
@@ -5584,9 +5707,9 @@ The included realm JSON is imported automatically on first start via `--import-r
 The included configuration uses development secrets and has no TLS. Before deploying to production:
 </Aside>
 
-- **Change all secrets**: `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET`, `KC_BOOTSTRAP_ADMIN_PASSWORD`, the client `secret` in realm.json, and the Postgres password
+- **Change the development credentials**: update the administrator and PostgreSQL credentials. Keep `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET` in sync with the secret set in the active Keycloak client. For a new realm, set the client secret in the seed JSON before first start.
 - **Enable TLS**: put Keycloak behind a reverse proxy with a real certificate and update `CARBONPANEL_AUTH_OIDC_ISSUER_URI` to `https://`
-- **Update redirect URIs**: change `localhost` entries in both the compose file and realm.json to your actual domain
+- **Update redirect URIs**: set the exact HTTPS callback in both the Compose file and the active Keycloak client. For a new realm, set it in the seed JSON before first start.
 - **Disable local auth** (optional): set `CARBONPANEL_AUTH_LOCAL_ENABLED=false` if you want OIDC-only login
 
 
@@ -5608,14 +5731,11 @@ If a copy of the MPL was not distributed with this file, You can obtain
 one at https://mozilla.org/MPL/2.0/.
 */}
 
-import { Code, Aside, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import YamlExample from '../../../../components/YamlExample.astro';
 import composeFile from '../../../../../../../oidc/okta/docker-compose.yaml?raw';
 
 This guide shows a tenant-independent Carbon Panel configuration profile for [Okta](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/) using standard OpenID Connect Authorization Code with a confidential client.
-
-<Aside>
-This page is a configuration/profile guide. It does not claim successful interoperability with every Okta tenant or policy. Validate sign-in, callback, issuer/audience, claims and role mapping in your own Okta environment before relying on it in production.
-</Aside>
 
 
 ---
@@ -5654,7 +5774,21 @@ This page is a configuration/profile guide. It does not claim successful interop
 
 ## Docker Compose example
 
-<Code code={composeFile} lang="yaml" title="oidc/okta/docker-compose.yaml" />
+Configure the provider first. Replace the placeholders locally and keep the client secret out of version control.
+
+The sample builds Carbon Panel from source and uses host networking, port `8080`, the container name `carbon-panel` and `/tmp/carbon-panel` for sample data. Use an isolated Linux Docker host without an existing installation.
+
+From the root of a full Carbon Panel checkout, run:
+
+```bash
+cd oidc/okta
+docker compose config --quiet
+docker compose up -d --build
+```
+
+<YamlExample code={composeFile} title="oidc/okta/docker-compose.yaml" />
+
+Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
 ---
@@ -5744,14 +5878,14 @@ environment variables):
 ```yaml
 proxy:
   enabled: true
-  base_url: "mc.example.com"   # the domain players connect to
+  base_url: "mc.example.com"
   listen_port: 25565
   listen_ports: [25565]
   port_range_min: 25565
   port_range_max: 25665
 ```
 
-Restart the panel after changing proxy settings. The **Routing** settings page
+Replace `mc.example.com` with the domain players will use. Restart the panel after changing proxy settings. The **Routing** settings page
 shows the listeners and their state.
 
 
@@ -5958,6 +6092,25 @@ description: Choose a modpack, add compatible content, and attach optional servi
 ---
 {/* SPDX-License-Identifier: MPL-2.0 */}
 
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-setup.mdx — Create and start a server
+
+## Create and start a server
+
+1. Open **Servers** and choose **Create server**.
+2. Enter a server name, select a **Minecraft Version**, and choose **Mod Loader / Server Software**. Use Vanilla for an unmodded Java server.
+3. Review the game port and select **Create Server**. With **Start Immediately** enabled, the server starts after setup. Otherwise, select **Start** on the server page when ready.
+4. When the server is running, connect from Minecraft. For a direct connection, use the assigned Docker node's reachable address and the configured game port. For [hostname routing](/guides/proxy-routing/), use the server's configured hostname and the proxy listener port.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/server-setup.mdx — Install a modpack or add-ons
+
+## Install a modpack or add-ons
+
 Choose **From Modpack Preset** to search the Modpacks Library or open your
 favorites. The preset is applied using the library default or a release you
 explicitly select. For a pack that has its own install process, manage individual
@@ -6118,8 +6271,6 @@ and the panel's own monitoring do not reset the idle clock either.
 | --- | --- |
 | Save CPU with zero visible downtime | Native pause, optionally freeze. |
 | Return memory to the host on a quiet server | Deep sleep. |
-| Keep a server ready for instant joins | Native pause, or freeze at most. |
-| Run many small servers on limited RAM | Deep sleep. |
 | Keep a server reachable from voice chat or map mods | Do not deep sleep it; those ports are published directly and cannot wake it. |
 
 <Aside type="caution">
@@ -6140,12 +6291,7 @@ description: Prepare configuration, mod, datapack and module changes and apply t
 {/* SPDX-License-Identifier: MPL-2.0 */}
 import { Aside } from '@astrojs/starlight/components';
 
-A staged update is a change you prepare now and apply later. Staging leaves the
-running server untouched: no restart, no container call, and no write to the
-live configuration, mods, datapacks or world.
-
-Use it when a change should land together with others, or when you do not want
-to interrupt players right away.
+Stage related changes as one batch and apply them in a scheduled window. The running server is untouched until the batch applies.
 
 
 ---
@@ -6177,12 +6323,9 @@ keeping a controller-local copy. Fix the node storage first, then stage again.
 
 ## One batch per server
 
-Each server has one open update batch. Staging another change adds it to that
-batch. The server configuration screen reads the open batch so you can review
-everything that will change.
-
-Discard a single item or the whole batch. Discarding does not touch the live
-server.
+1. Edit a supported setting or stage an item from the server tab where you manage it. For settings that require a restart, choose **Schedule changes** or **Schedule for next restart** from the unsaved changes controls.
+2. Pick an available window and confirm. If a batch already exists, use **Add to scheduled batch** where offered. Each server has one open batch.
+3. Open **Scheduled update → Review schedule** above the server tabs. Review the items, change the window, or remove an item. You can cancel the whole batch from the same dialog.
 
 
 ---
@@ -6191,14 +6334,13 @@ server.
 
 ## Choosing when it applies
 
-Publishing a batch is journaled. Pick one of:
-
-| Window | Behaviour |
+| Window | When it applies |
 | --- | --- |
-| **Next restart** | Applies with the server's next restart. |
-| **UTC timestamp** | Applies when the clock reaches the time you set. |
-| **Idle minutes** | Applies after the server has been idle for that long. A player join clears the idle stretch. |
-| **Apply now** | Applies immediately; a running server restarts. |
+| **Next restart** | With the next server start or restart. |
+| **When empty** | After the server has had no players for the specified number of minutes. A player joining resets the wait. |
+| **Pick a time** | At the date and time you set. |
+
+Available windows depend on the items in the batch. A section that only offers **Next restart** can join a batch with that window. Use **Review schedule** to change the existing window before adding those changes.
 
 A future timestamp, or an idle stretch that has not finished, stays staged if
 the panel restarts in between. The batch is not lost.
@@ -6245,14 +6387,7 @@ apply again.
 
 ## Modpacks and modules
 
-A modpack task can join the same batch. Its fetched tree is copied into the
-staging directory and the live pack stays as it is until the window. The same
-window commits the pack together with any staged configuration, mods and
-datapacks.
-
-A module configuration or container-spec change can join the batch too. The
-live module stays as it is until the window, which recreates the module
-container when its spec changed. A deep-sleeping server is still not started.
+A staged modpack task copies the fetched pack into the staging directory. When the batch applies, a changed module container spec triggers recreation of that module's container.
 
 
 ---
@@ -6267,11 +6402,6 @@ tableOfContents: false
 {/* SPDX-License-Identifier: MPL-2.0 */}
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-<p class="docs-lead">Your worlds. Your infrastructure.<br />A guide to getting it running.</p>
-
-Install the panel on infrastructure you manage, build and deploy modpacks,
-configure your setup, and find the reference you need along the way.
-
 
 ---
 
@@ -6283,8 +6413,10 @@ configure your setup, and find the reference you need along the way.
   <LinkCard title="Understand Carbon Panel" description="What the panel does and how it fits your Minecraft setup." href="/introduction/" />
   <LinkCard title="Install with Docker Compose" description="Requirements, the Compose file, data paths, and first startup." href="/getting-started/docker-compose/" />
   <LinkCard title="Configure your installation" description="Configuration files, environment variables, and available settings." href="/configuration/" />
-  <LinkCard title="Build a modpack" description="Create, import and edit a pack, then export or deploy it." href="/guides/modpack-studio/" />
+  <LinkCard title="Create your first server" description="Choose a loader, start the server, and connect to it." href="/guides/server-setup/" />
 </CardGrid>
+
+Other installation methods include [prebuilt binaries](/getting-started/prebuilt-binaries/), [Proxmox](/getting-started/proxmox/), and [building from source](/getting-started/build-from-source/).
 
 
 ---
@@ -6294,6 +6426,7 @@ configure your setup, and find the reference you need along the way.
 ## Run and change your servers
 
 <CardGrid>
+  <LinkCard title="Build a modpack" description="Create, import and edit a pack, then export or deploy it." href="/guides/modpack-studio/" />
   <LinkCard title="Install datapacks on a server" description="Browse Modrinth, upload an archive, and manage the world's datapacks folder." href="/guides/server-datapacks/" />
   <LinkCard title="Stage updates" description="Prepare config, mod, datapack and module changes and apply them in one window." href="/guides/staged-updates/" />
   <LinkCard title="Sleep and wake" description="Freeze or stop idle servers and wake them when a player joins." href="/guides/sleep-and-wake/" />
@@ -6311,10 +6444,9 @@ configure your setup, and find the reference you need along the way.
   <LinkCard title="Back up your servers" description="Create backups, set retention, and understand the restore workflow." href="/guides/backups/" />
   <LinkCard title="Set up single sign-on" description="Connect an identity provider. Start with Keycloak or choose a provider in the sidebar." href="/guides/oidc/keycloak/" />
   <LinkCard title="Explore the API" description="Browse the API schema generated from the same application snapshot as these docs." href="/api/" />
+  <LinkCard title="Troubleshoot a problem" description="Diagnose startup, networking and server issues." href="/troubleshooting/" />
   <LinkCard title="Check the docs version" description="See exactly which application commit this documentation describes." href="/versions/" />
 </CardGrid>
-
-These pages come from the Carbon Panel repository. The version label above identifies the application snapshot; it does not imply that a stable release has been published.
 
 
 ---
@@ -6366,7 +6498,7 @@ See [Modpack Studio](/guides/modpack-studio/).
 uploads archives, and manages the world's `datapacks/` folder. See
 [Server datapacks](/guides/server-datapacks/).
 
-**Prepare changes, not surprises.** Staged updates collect configuration, mods,
+**Schedule changes.** Staged updates collect configuration, mods,
 datapacks and module changes and apply them together at the next restart, a UTC
 time, or an idle window. See [Staged updates](/guides/staged-updates/).
 
@@ -6382,9 +6514,7 @@ retention rules, with a documented restore path. See
 single sign-on, API tokens and an audit log. See
 [Configure sign-in](/guides/oidc/keycloak/).
 
-**Automate it.** Every operation is available over Connect RPC, with an
-interactive API reference generated from the same application snapshot as these
-docs. See [API reference](/api/).
+**Automate routine work.** Use the [Connect RPC reference](/api/) for the documented build.
 
 
 ---
@@ -6393,22 +6523,7 @@ docs. See [API reference](/api/).
 
 ## Where to go next
 
-| You want to... | Start here |
-| --- | --- |
-| Install the panel | [Docker Compose](/getting-started/docker-compose/) |
-| Configure it | [Configuration](/configuration/) |
-| Build a modpack | [Modpack Studio](/guides/modpack-studio/) |
-| Add datapacks to one server | [Server datapacks](/guides/server-datapacks/) |
-| Stage updates | [Staged updates](/guides/staged-updates/) |
-| Save CPU or memory when idle | [Sleep and wake](/guides/sleep-and-wake/) |
-| Route players | [Proxy routing](/guides/proxy-routing/) |
-| Back up a server | [Server backups](/guides/backups/) |
-| Set up single sign-on | [OIDC guides](/guides/oidc/keycloak/) |
-| Call the API | [API reference](/api/) |
-
-Carbon Panel is under active development. The docs display the exact application
-commit they describe on [Documentation version](/versions/). Check it against
-your installation when following a guide.
+[Install with Docker Compose](/getting-started/docker-compose/), [configure the panel](/configuration/), or [create a server](/guides/server-setup/). Use the [documentation version](/versions/) to match a guide to your installation.
 
 
 ---
@@ -6440,14 +6555,14 @@ cause and the details to collect before opening an issue.
 
 ## The panel does not start
 
-Carbon Panel checks its data directory before it serves anything. Startup stops
+From the directory containing your Compose file, run `docker compose ps carbon-panel` and `docker compose logs --tail 100 carbon-panel`. Carbon Panel checks its data directory before opening the web interface. Startup stops
 with a message naming the directory when:
 
 | Message | Cause | Fix |
 | --- | --- | --- |
-| No volume is mounted at the data directory | The container writes worlds into its own filesystem, which disappears on recreate. | Add the data volume to the compose file. |
+| No volume is mounted at the data directory | The container filesystem would be the only destination, so the panel stops before writing worlds. | Add a writable data bind mount to the Compose service. |
 | Volume is mounted read-only | The mount has `:ro`, or the host filesystem is read-only. | Remove the read-only flag and restart. |
-| Data directory is a `tmpfs` | Worlds would be lost on restart. | Use a persistent volume instead. |
+| Data directory is a `tmpfs` | Worlds would be lost on restart. | Bind-mount a persistent host directory. |
 | `no write permission on the mount dir` | The container user cannot write to the host path. | Fix ownership or permissions on the host path. |
 | `mount path should be absolute` | A legacy `CARBONPANEL_HOST_DATA_PATH` override is relative. | Use an absolute path or remove the override. |
 
@@ -6462,7 +6577,7 @@ Other startup failures:
   user cannot access it. Check the `/var/run/docker.sock` volume and its
   permissions.
 - **Panel starts but the UI is unreachable.** With host networking, confirm the
-  port is not firewalled. With bridge networking, confirm the port mapping.
+  Docker host address and firewall rule. With bridge networking, confirm the host port and the container listener match the intended [port mapping](/getting-started/docker-compose/#choose-a-network-mode).
 
 
 ---
@@ -6587,9 +6702,7 @@ node's storage, then deploy again.
   server. If the panel runs in Docker, mount it as a volume.
 - Retention is scoped to the task's backup name. Two tasks with different names
   do not prune each other's archives.
-- A restore is not a panel button: stop the server, replace the world folders
-  from the archive, then start it. See
-  [Restoring a backup](/guides/backups/#restoring-a-backup).
+- Use **Backups → Restore** to recover an archive. [Unbind active World Library entries before restoring](/guides/backups/#restoring-a-backup).
 
 
 ---
@@ -6632,7 +6745,7 @@ Before opening an issue, gather:
 
 1. Check this page and the [FAQ](/faq/) first.
 2. Try the latest version of Carbon Panel.
-3. Open an issue at [github.com/athNdev/carbon-panel/issues](https://github.com/athNdev/carbon-panel/issues)
+3. Open an issue at [Carbon Panel issue tracker](https://github.com/carbon-mine/carbonpanel/issues)
    with the details above.
 
 For quicker help, ask in the [Discord](https://discord.gg/6Z9yKTbsrP).
