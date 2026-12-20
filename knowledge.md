@@ -20,7 +20,7 @@ one at https://mozilla.org/MPL/2.0/.
 -->
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/assets/readme/hero.png?v=20261219" alt="Carbon Panel. Beautiful, enterprise-grade Minecraft server management. Self-hosted and open-source." width="100%" />
+  <img src="https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/assets/readme/hero.png?v=20261220" alt="Carbon Panel. Beautiful, production-grade Minecraft server management. Self-hosted and open-source." width="100%" />
 
   <p><strong>A home for the worlds you make.</strong></p>
   <p>Build your modpacks, look after your servers, and keep every block on your own terms.<br />
@@ -461,7 +461,7 @@ migrated; this architecture overview does not imply complete adoption.
 
 ## 1. Executive Summary & Design Principles
 
-**Carbon Panel** is a modern, enterprise-grade Minecraft server orchestration platform and intelligent TCP reverse proxy. It couples a containerized backend written in Go with an IBM Carbon Design System web interface engineered in SvelteKit 2 and Svelte 5.
+**Carbon Panel** is a modern, production-grade Minecraft server orchestration platform and intelligent TCP reverse proxy. It couples a containerized backend written in Go with an IBM Carbon Design System web interface engineered in SvelteKit 2 and Svelte 5.
 
 
 ---
@@ -2849,8 +2849,10 @@ rollback when you only have the snapshot file.
    ```
 
    The integrity check must print `ok` before you restore. `-config` takes the
-   **directory** that contains `config.yaml` (here `/opt/carbon-panel`), not the
-   file itself; use `-config .` when `config.yaml` is in the current directory.
+   panel's configuration file or the directory that contains `config.yaml`
+   (here `/opt/carbon-panel`). If nothing is found at that path the command
+   stops with an error, so a mistyped path cannot restore into the default
+   `database.path`.
    Run the restore with the same working directory and environment as the
    panel, so relative paths and `CARBONPANEL_*` overrides resolve to the same
    `database.path`. When the panel runs in Docker, the configured path is the
@@ -3128,12 +3130,13 @@ For Minecraft-specific settings such as server properties, JVM flags and loader 
 
 ## Config file
 
-Carbon Panel checks these locations for `config.yaml` in order:
+Without `-config`, Carbon Panel checks these locations for `config.yaml` in order:
 
-1. The directory passed with `-config`.
-2. The working directory.
-3. The `config/` subdirectory in the working directory.
-4. `/etc/carbon-panel/`.
+1. The working directory.
+2. The `config/` subdirectory in the working directory.
+3. `/etc/carbon-panel/`.
+
+`-config` names a configuration file, or a directory containing `config.yaml`. When it is given, the panel reads only that location and stops with an error if nothing is found there. The startup log names the file that was loaded.
 
 In Compose, [mount the file at `/app/config.yaml`](/getting-started/docker-compose/#configure-the-panel). Without a config file, the panel uses its defaults.
 
@@ -3729,12 +3732,16 @@ process trees owned by that session; a child failure stops its peer.
 ## Running
 
 ```bash
-# Using default config (./config.yaml if it exists, otherwise defaults)
+# Using default config (config.yaml in the working directory, ./config or
+# /etc/carbon-panel if it exists, otherwise defaults)
 ./carbon-panel
 
-# Or point to a directory containing config.yaml
+# Or name a config file, or a directory containing config.yaml
+./carbon-panel -config /path/to/config.yaml
 ./carbon-panel -config /path/to/config-directory
 ```
+
+When `-config` is given, the panel reads only that location and stops with an error if the file, or the directory's `config.yaml`, is missing. It does not fall back to defaults.
 
 All config options can also be set via environment variables with the `CARBONPANEL_` prefix. For example, `server.port` becomes `CARBONPANEL_SERVER_PORT`. Environment variables take precedence over the config file.
 
@@ -3970,7 +3977,7 @@ Run the executable from the extracted directory. Use the same working directory 
 
 On Windows, run `.\carbon-panel.exe` from PowerShell. Open `http://localhost:8080` on the host and create the first administrator.
 
-The panel reads `./config.yaml` when present. You can point the panel at a directory containing `config.yaml` with `-config /path/to/config-directory`. See [Configuration](/configuration/) for environment overrides.
+The panel reads `./config.yaml` when present. You can name another file with `-config /path/to/config.yaml`, or a directory containing `config.yaml` with `-config /path/to/config-directory`. If nothing is found at the `-config` path, the panel stops with an error instead of starting on defaults. See [Configuration](/configuration/) for environment overrides.
 
 
 ---
