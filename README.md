@@ -90,15 +90,19 @@ Then connect the gateway once:
 
 ```bash
 curl -X POST https://discord.carbonpanel.dev/connect \
-  -H "Authorization: Bearer $INTERNAL_TOKEN"
+  -H "Authorization: Bearer $DEPLOY_TOKEN"
 ```
 
 Check it:
 
 ```bash
 curl -X POST https://discord.carbonpanel.dev/gateway/status \
-  -H "Authorization: Bearer $INTERNAL_TOKEN"
+  -H "Authorization: Bearer $DEPLOY_TOKEN"
 ```
+
+`DEPLOY_TOKEN` guards only deployment operations (command registration, gateway
+connect/status, readiness). `INTERNAL_TOKEN` is the separate operator token for
+usage, search smoke, ask and release-status routes.
 
 ## Worker secrets
 
@@ -108,7 +112,8 @@ Set these with `npx wrangler secret put <name>`; never commit them:
 | --- | --- |
 | `DISCORD_BOT_TOKEN` | Bot token for gateway connect and mention replies |
 | `GATEWAY_SECRET` | Shared secret for gateway webhook forwarding |
-| `INTERNAL_TOKEN` | Protects internal connect, status, ask, search, usage, and command-registration routes |
+| `DEPLOY_TOKEN` | Deploy-only bearer for command registration, gateway connect/status and readiness |
+| `INTERNAL_TOKEN` | Operator-only bearer for usage, search smoke, ask and release-status routes |
 | `TAVILY_API_KEY` | Bot-dedicated Tavily Researcher key; required to activate public search |
 | `JIRA_USERNAME` | Atlassian account email |
 | `JIRA_API_TOKEN` | Scoped Jira token |
@@ -130,21 +135,28 @@ project keys, guild ID, KV namespace ID and route.
 - syntax checks
 - `npx wrangler deploy --dry-run` to validate the bundle and config
 
-`.github/workflows/deploy.yml` deploys on `main` (or manual dispatch) with
-`cloudflare/wrangler-action`, then reconnects the gateway. It skips the deploy
-instead of failing when the Cloudflare secrets are not configured.
+`.github/workflows/deploy.yml` deploys on `main` (or manual dispatch, still
+restricted to `main`) after the `production` environment approves, using
+environment-scoped secrets. It uploads a Worker version and promotes it, so it
+does not touch routes or the custom domain, then verifies readiness (no provider
+calls), registers commands, reconnects the gateway and checks its status. Missing
+credentials fail the job instead of silently skipping the deploy.
 
 `.github/workflows/knowledge-refresh.yml` runs daily at 04:23 UTC (or on demand).
 It rebuilds the knowledge artifact from the latest `athNdev/carbonpanel` docs,
-runs the tests, and commits the result only when the content actually changed.
-Because pushes made with `GITHUB_TOKEN` do not start other workflows, it then
-dispatches `deploy.yml` so the refreshed docs reach production.
+runs the tests, and pushes a `knowledge-refresh` branch with a pull request only
+when the content actually changed. Because main is reviewed and protected, the
+generated documentation lands through that reviewed pull request rather than a
+direct push; CI is dispatched on the branch explicitly because pull requests
+opened with `GITHUB_TOKEN` do not trigger `pull_request` workflows.
 
-GitHub secrets required for deploy:
+GitHub secrets required for deploy (set on the `production` environment, not the
+repository):
 
-- `CLOUDFLARE_API_TOKEN` — scoped Workers Scripts/KV/Routes token
+- `CLOUDFLARE_API_TOKEN` — account-owned token with Individual Workers Editor on
+  `carbonmine-discord` only
 - `CLOUDFLARE_ACCOUNT_ID`
-- `INTERNAL_TOKEN` — for the post-deploy `/connect`
+- `DEPLOY_TOKEN` — same value as the Worker secret, for post-deploy calls
 
 Worker secrets stay in Cloudflare; the deploy workflow does not write them.
 

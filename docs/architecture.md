@@ -80,6 +80,10 @@ are removed before Discord sees them.
 
 - Worker secrets are Cloudflare secrets, never in the repo.
 - The gateway webhook is authenticated with a shared secret.
-- `/connect`, `/gateway/status` and `/internal/ask` require `INTERNAL_TOKEN`.
+- `/connect`, `/gateway/status`, `/internal/commands/register` and
+  `/internal/readiness` require `DEPLOY_TOKEN` (deploy automation only).
+- `/internal/ask`, `/internal/search`, `/internal/usage` and
+  `/internal/releases/status` require `INTERNAL_TOKEN` (operator only).
+- Each route check fails closed when its token is unset.
 - The Discord public key is public by design.
 - The cron monitor can restore the interactions endpoint but cannot bypass Discord signature checks.

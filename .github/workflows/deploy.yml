@@ -13,37 +13,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  preflight:
-    runs-on: ubuntu-latest
-    outputs:
-      deploy: ${{ steps.check.outputs.deploy }}
-    steps:
-      - id: check
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping deploy: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID are not configured."
-          fi
-
   deploy:
-    needs: preflight
-    if: needs.preflight.outputs.deploy == 'true'
+    # Only reviewed main can deploy, even when dispatched by hand. The
+    # `production` environment adds the maintainer approval gate.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production
 
     steps:
       - uses: actions/checkout@v7
-
-      - uses: actions/checkout@v7
-        with:
-          repository: athNdev/carbonpanel
-          path: carbonpanel
-          fetch-depth: 1
 
       - uses: actions/setup-node@v7
         with:
@@ -52,82 +30,174 @@ jobs:
 
       - run: npm ci
 
-      - name: Build knowledge
-        env:
-          CARBONPANEL_ROOT: ${{ github.workspace }}/carbonpanel
-        run: npm run build:knowledge
-
       - name: Test
         run: npm test
 
-      - name: Deploy Worker
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
-
-      - name: Register and verify slash commands
+      # Secrets live on the production environment, not the repository.
+      # Failing here is intentional: a deploy that cannot authenticate should
+      # be red, not a green no-op.
+      - name: Require environment credentials
         env:
-          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          if [ -z "$INTERNAL_TOKEN" ]; then
-            echo "INTERNAL_TOKEN is not configured; skipping command registration."
-            exit 0
-          fi
-          curl --fail-with-body -sS -X POST https://discord.carbonpanel.dev/internal/commands/register \
-            -H "Authorization: Bearer $INTERNAL_TOKEN"
+          missing=0
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID DEPLOY_TOKEN; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not configured in the production environment."
+              missing=1
+            fi
+          done
+          exit "$missing"
 
-      - name: Reconnect gateway
+      # Upload and promote separately. `wrangler versions upload` does not
+      # reconcile routes, custom domains or cron triggers, so the per-Worker
+      # Cloudflare token needs no zone-level Workers Routes permission and no
+      # zone edit happens here. The existing custom domain, KV, AI and Durable
+      # Object bindings are carried by the uploaded version unchanged.
+      #
+      # Use `wrangler deploy` only when triggers or Durable Object migrations
+      # actually change; that needs the broader reviewed token and a guarded
+      # window.
+      - name: Deploy Worker version
         env:
-          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$INTERNAL_TOKEN" ]; then
-            echo "INTERNAL_TOKEN is not configured; skipping gateway reconnect."
-            exit 0
-          fi
-          curl -fsS -X POST https://discord.carbonpanel.dev/connect \
-            -H "Authorization: Bearer $INTERNAL_TOKEN"
+          set -euo pipefail
+          export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+          npx wrangler versions upload
+          VERSION_ID="$(node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const records = readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH, "utf8")
+              .trim().split(/\n+/).map((line) => JSON.parse(line));
+            const upload = records.find((record) => record.type === "version-upload");
+            if (!upload?.version_id) throw new Error("No version-upload record was produced");
+            process.stdout.write(upload.version_id);
+          ')"
+          npx wrangler versions deploy "${VERSION_ID}@100%" --yes --message "GitHub ${GITHUB_SHA}"
 
-      - name: Verify search activation gate
+      # One smoke script instead of five near-identical shell steps. Every
+      # check asserts the response contract, not just the exit code: a
+      # mistyped path falls through to the browser 302 redirect, and /connect
+      # answers HTTP 200 even when it reports an error. Read-only checks poll
+      # for a bounded propagation/reconnect window; writes run once.
+      - name: Verify production
         env:
-          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          if [ -z "$INTERNAL_TOKEN" ]; then
-            echo "INTERNAL_TOKEN is not configured; skipping search gate check."
-            exit 0
-          fi
           node --input-type=module <<'NODE'
-          const headers = { Authorization: `Bearer ${process.env.INTERNAL_TOKEN}` };
-          const usageResponse = await fetch('https://discord.carbonpanel.dev/internal/usage', {
-            method: 'POST',
-            headers,
-          });
-          if (!usageResponse.ok) throw new Error(`Usage readiness returned HTTP ${usageResponse.status}`);
-          const usage = await usageResponse.json();
-          if (usage.search?.configured) {
-            console.log('Tavily secret is configured; no search credit used by this check.');
-          } else {
-            const response = await fetch('https://discord.carbonpanel.dev/internal/search', {
-              method: 'POST',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ query: 'Cloudflare Workers' }),
-            });
-            const result = await response.json();
-            if (response.status !== 503 || result.ok !== false || result.code !== 'not-configured') {
-              throw new Error('Missing-secret search gate did not return the expected HTTP 503 response');
-            }
-            console.log('Verified production missing-secret search gate (HTTP 503); no provider call made.');
-          }
-          NODE
+          const base = 'https://discord.carbonpanel.dev';
+          const deployToken = process.env.DEPLOY_TOKEN;
+          if (!deployToken) throw new Error('DEPLOY_TOKEN is not set.');
 
-      - name: Smoke test
-        env:
-          INTERNAL_TOKEN: ${{ secrets.INTERNAL_TOKEN }}
-        run: |
-          if [ -z "$INTERNAL_TOKEN" ]; then
-            echo "INTERNAL_TOKEN is not configured; skipping smoke test."
-            exit 0
-          fi
-          curl -fsS -X POST https://discord.carbonpanel.dev/gateway/status \
-            -H "Authorization: Bearer $INTERNAL_TOKEN"
+          async function call(path, { method = 'GET', bearer, timeoutMs = 15_000 } = {}) {
+            const headers = {};
+            if (bearer) headers.Authorization = `Bearer ${bearer}`;
+            return fetch(new URL(path, base), {
+              method,
+              headers,
+              redirect: 'manual',
+              signal: AbortSignal.timeout(timeoutMs),
+            });
+          }
+
+          async function readJson(response) {
+            try {
+              return JSON.parse(await response.text());
+            } catch {
+              return null;
+            }
+          }
+
+          async function expectJson(response, label) {
+            if (response.status === 302) throw new Error(`${label}: got HTTP 302 redirect (wrong path?)`);
+            if (response.status !== 200) throw new Error(`${label}: expected HTTP 200, got HTTP ${response.status}`);
+            const body = await readJson(response);
+            if (body === null) throw new Error(`${label}: HTTP 200 body was not JSON`);
+            return body;
+          }
+
+          function retryable(status) {
+            return status === 302 || status >= 500;
+          }
+
+          async function poll(label, attempt) {
+            const attempts = 12;
+            let last = 'no attempt made';
+            for (let i = 1; i <= attempts; i++) {
+              let result;
+              try {
+                result = await attempt();
+              } catch (error) {
+                result = { ok: false, detail: `network error: ${error.name}: ${error.message}` };
+              }
+              if (result.ok) return result.value;
+              if (result.fatal) throw new Error(`${label}: ${result.detail}`);
+              last = result.detail;
+              if (i < attempts) {
+                console.log(`${label} attempt ${i}/${attempts} not ready (${last}); retrying in 5s...`);
+                await new Promise((resolve) => setTimeout(resolve, 5_000));
+              }
+            }
+            throw new Error(`${label} did not become ready after ${attempts} attempts; last: ${last}`);
+          }
+
+          async function main() {
+            const readiness = await poll('readiness', async () => {
+              const response = await call('/internal/readiness', { bearer: deployToken });
+              if (response.status !== 200) {
+                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+              }
+              const body = await readJson(response);
+              if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
+              if (body.ok !== true) {
+                return { ok: false, detail: `ok=${body.ok}; missing=${(body.missing ?? []).join(',') || 'none'}` };
+              }
+              return { ok: true, value: body };
+            });
+            console.log(`readiness ok; search.configured=${Boolean(readiness.search?.configured)}; jira.configured=${Boolean(readiness.jira?.configured)}`);
+
+            const registration = await expectJson(
+              await call('/internal/commands/register', { method: 'POST', bearer: deployToken, timeoutMs: 60_000 }),
+              'command registration',
+            );
+            if (registration.ok !== true) throw new Error(`command registration failed: ${registration.error ?? 'ok was not true'}`);
+            console.log(`commands ok; changed=${registration.changed === true}; registered=${Array.isArray(registration.commands) ? registration.commands.length : 0}`);
+
+            const connect = await expectJson(
+              await call('/connect', { method: 'POST', bearer: deployToken, timeoutMs: 30_000 }),
+              'gateway connect',
+            );
+            if (connect.status !== 'connecting') throw new Error(`gateway connect failed: ${connect.error ?? `status ${connect.status}`}`);
+            console.log('gateway connect accepted; status=connecting');
+
+            const gateway = await poll('gateway status', async () => {
+              const response = await call('/gateway/status', { method: 'POST', bearer: deployToken });
+              if (response.status !== 200) {
+                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+              }
+              const body = await readJson(response);
+              if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
+              if (body.status !== 'connected') {
+                return { ok: false, detail: `status=${body.status ?? 'unknown'}; reconnectAttempts=${body.reconnectAttempts ?? 0}` };
+              }
+              return { ok: true, value: body };
+            });
+            console.log(`gateway connected; connectedAt=${gateway.connectedAt ?? 'unknown'}; reconnectAttempts=${gateway.reconnectAttempts ?? 0}`);
+
+            const usage = await call('/internal/usage', { bearer: deployToken });
+            if (usage.status !== 403) throw new Error(`deploy bearer on /internal/usage: expected HTTP 403, got HTTP ${usage.status}`);
+            console.log('deploy bearer on /internal/usage: HTTP 403');
+
+            const anonymous = await call('/internal/readiness');
+            if (anonymous.status !== 403) throw new Error(`no bearer on /internal/readiness: expected HTTP 403, got HTTP ${anonymous.status}`);
+            console.log('no bearer on /internal/readiness: HTTP 403');
+          }
+
+          await main().catch((error) => {
+            console.error(`::error::${error.message}`);
+            process.exitCode = 1;
+          });
+          NODE
