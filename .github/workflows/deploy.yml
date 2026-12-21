@@ -120,11 +120,10 @@ jobs:
           }
 
           function retryable(status) {
-            return status === 302 || status >= 500;
+            return status === 302 || status === 429 || status >= 500;
           }
 
-          async function poll(label, attempt) {
-            const attempts = 12;
+          async function poll(label, attempt, { attempts = 12, delayMs = 5_000 } = {}) {
             let last = 'no attempt made';
             for (let i = 1; i <= attempts; i++) {
               let result;
@@ -137,8 +136,8 @@ jobs:
               if (result.fatal) throw new Error(`${label}: ${result.detail}`);
               last = result.detail;
               if (i < attempts) {
-                console.log(`${label} attempt ${i}/${attempts} not ready (${last}); retrying in 5s...`);
-                await new Promise((resolve) => setTimeout(resolve, 5_000));
+                console.log(`${label} attempt ${i}/${attempts} not ready (${last}); retrying in ${delayMs / 1000}s...`);
+                await new Promise((resolve) => setTimeout(resolve, delayMs));
               }
             }
             throw new Error(`${label} did not become ready after ${attempts} attempts; last: ${last}`);
@@ -173,6 +172,8 @@ jobs:
             if (connect.status !== 'connecting') throw new Error(`gateway connect failed: ${connect.error ?? `status ${connect.status}`}`);
             console.log('gateway connect accepted; status=connecting');
 
+            // Reconnect backoff can take minutes, so this window is longer
+            // than the readiness propagation window.
             const gateway = await poll('gateway status', async () => {
               const response = await call('/gateway/status', { method: 'POST', bearer: deployToken });
               if (response.status !== 200) {
@@ -184,12 +185,16 @@ jobs:
                 return { ok: false, detail: `status=${body.status ?? 'unknown'}; reconnectAttempts=${body.reconnectAttempts ?? 0}` };
               }
               return { ok: true, value: body };
-            });
+            }, { attempts: 18, delayMs: 10_000 });
             console.log(`gateway connected; connectedAt=${gateway.connectedAt ?? 'unknown'}; reconnectAttempts=${gateway.reconnectAttempts ?? 0}`);
 
             const usage = await call('/internal/usage', { bearer: deployToken });
             if (usage.status !== 403) throw new Error(`deploy bearer on /internal/usage: expected HTTP 403, got HTTP ${usage.status}`);
             console.log('deploy bearer on /internal/usage: HTTP 403');
+
+            const anonymousUsage = await call('/internal/usage');
+            if (anonymousUsage.status !== 403) throw new Error(`no bearer on /internal/usage: expected HTTP 403, got HTTP ${anonymousUsage.status}`);
+            console.log('no bearer on /internal/usage: HTTP 403');
 
             const anonymous = await call('/internal/readiness');
             if (anonymous.status !== 403) throw new Error(`no bearer on /internal/readiness: expected HTTP 403, got HTTP ${anonymous.status}`);
