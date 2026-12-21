@@ -302,9 +302,9 @@ has an exact version with a publicly pullable GHCR digest. The guide includes
 client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 257 declared RPCs across 28 proto services and
-247 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 78 excluded operations
+controller has 264 declared RPCs across 28 proto services and
+254 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 85 excluded operations
 and their equivalents where available.
 
 Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
@@ -1609,6 +1609,22 @@ dark. Themes can also be previewed on a container with `data-carbon-theme`.
 The CSS fallback is written as `:where(:root)` to yield to those previews.
 Test contrast in the actual adjacent surfaces, including hover, selection and
 focus states.
+
+
+---
+
+# Source: docs/design-system/README.md — Status pie
+
+### Status pie
+
+Use the [status pie stylesheet](../../landing/roadmap/status-pie.css) for three
+mutually exclusive statuses in one population. The circle shows shares and
+the adjacent definition list shows the exact counts. Keep category order and
+colour consistent. Set `--planned-share` to the first category's percentage and
+`--active-end` to the cumulative percentage of the first two. Hide the circle
+when the total is zero and keep the known zero counts visible. If a snapshot
+is unavailable, show the failure and omit unknown values. Forced-colours mode
+uses the text legend.
 
 
 ---
@@ -4380,9 +4396,9 @@ The gateway's OCI package has its own version and release workflow.
 [Distribution decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 257 declared RPCs across 28 proto services and
-247 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 78 excluded operations
+controller has 264 declared RPCs across 28 proto services and
+254 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 85 excluded operations
 and their equivalents where available.
 
 Use `get_server` for per-server status and cached CPU, memory, disk, TPS and
@@ -6395,6 +6411,165 @@ apply again.
 ## Modpacks and modules
 
 A staged modpack task copies the fetched pack into the staging directory. When the batch applies, a changed module container spec triggers recreation of that module's container.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx
+
+---
+title: Two-factor authentication
+description: Protect local accounts with an authenticator app code and single-use recovery codes.
+---
+{/*
+SPDX-License-Identifier: MPL-2.0
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+*/}
+
+import { Aside } from '@astrojs/starlight/components';
+
+A local account can require a second factor at sign-in: a six-digit code
+from an authenticator app (any app that supports standard TOTP, such as
+1Password, Bitwarden, Google Authenticator or Aegis). Two-factor
+authentication is optional and set per account.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx — Signing in
+
+## Signing in
+
+With two-factor authentication on, sign-in has two steps:
+
+1. Enter your username and password as usual.
+2. Enter the six-digit code your authenticator app shows for Carbon Panel, or
+   one of your recovery codes.
+
+The code step expires after five minutes and accepts five attempts. After
+that, start again with your password. Wrong codes count towards the same
+sign-in lockout as wrong passwords.
+
+A code works once. If a sign-in fails straight after a successful one, wait
+for your app to show the next code.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx — Recovery codes
+
+## Recovery codes
+
+Turning two-factor authentication on gives you ten recovery codes, shown once.
+Store them somewhere safe, apart from your authenticator. Each code signs you
+in once in place of an authenticator code. The two-factor section of your
+profile shows how many remain and warns when three or fewer are left; through
+the API, `GetTwoFactorStatus` and the sign-in response report the count. If
+the count cannot be read when you sign in, sign-in still succeeds and the
+response leaves `recovery_codes_remaining` unset; clients should check that it
+is present and ask `GetTwoFactorStatus` later.
+Replacing your recovery codes needs your password and a current authenticator
+code, and the old codes stop working.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx — Turning it on and off
+
+## Turning it on and off
+
+Two-factor settings are on your profile page: open the account menu, choose
+**Profile**, then **Manage profile, password and API tokens**. The
+**Two-factor authentication** section is in the **Security and password**
+tile.
+
+Changing these settings needs a browser session signed in with your local
+password. Sessions signed in through SSO and API tokens cannot change them; the
+section says so when that is the case.
+
+To turn it on:
+
+1. Select **Turn on two-factor authentication** and enter your current
+   password.
+2. In your authenticator app, add an account by scanning the QR code shown,
+   or by entering the setup key below it. On a phone or a computer with an
+   authenticator installed, **Open in authenticator app** adds it directly.
+   Finish within ten minutes, or start again.
+3. Enter the six-digit code the app shows and select **Turn on**.
+4. Copy or download your ten recovery codes, confirm that you saved them, and
+   select **Done**. Your other sessions are signed out; the browser you used
+   stays signed in.
+
+The QR code is drawn in your browser, so the setup key is not sent to any
+other service to make it.
+
+To turn it off, select **Turn off** and enter your password and either an
+authenticator code or a recovery code.
+
+To replace your recovery codes, select **New recovery codes** and enter your
+password and an authenticator code. Your earlier codes stop working.
+
+Scripts can use the same operations through the `AuthService` API:
+`BeginTwoFactorEnrollment`, `ConfirmTwoFactorEnrollment`, `DisableTwoFactor`
+and `RegenerateRecoveryCodes`. See the [API reference](/api/) for the request
+fields.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx — If a user loses their authenticator
+
+## If a user loses their authenticator
+
+A user who still has recovery codes can sign in with one. Turning two-factor
+authentication off then needs their password and a second unused recovery
+code, because the first was spent signing in: on the profile, select **Turn
+off**, then **Use a recovery code**. Once it is off they can enroll a
+new authenticator; enrollment is refused while the old factor is on. A user
+who signs in with their last recovery code cannot turn it off themselves and
+needs an administrator reset.
+
+If a user has lost both their authenticator and their recovery codes, an
+administrator with the `users:update` permission can reset it. In
+**Settings → Users**, the **Two-factor** column shows who has it on. Select the
+reset action on that user's row and confirm. The same operation is available as
+`UserService/ResetUserTwoFactor`. It removes the user's second factor, signs
+out all of their sessions and records a `user.two_factor_reset` activity entry.
+Confirm the user's identity before resetting. Administrators cannot reset their
+own account this way; they turn it off from their profile with their password
+and a code instead.
+
+If the only administrator is locked out, the panel recovery key is the last
+resort. It resets every account and returns the panel to first-user setup.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx — What it does not cover
+
+## What it does not cover
+
+- **SSO sign-in.** Accounts that sign in through OIDC rely on the identity
+  provider for multi-factor authentication. A local account linked to SSO is
+  not asked for its code when it signs in through SSO.
+- **API tokens.** Tokens keep working without a code. A local account's tokens
+  can be created from a session signed in with its password, which has passed
+  two-factor authentication, or with one of its existing tokens. An SSO session
+  of a linked local account cannot create them.
+
+<Aside type="caution">
+The authenticator secret is stored in the panel database, like password
+hashes and the session signing key. Panel database backups therefore contain
+it. Protect backups as you would the database.
+</Aside>
+
+Two-factor sign-ins appear in the activity log as `auth.login` and
+`auth.login_failed` entries with a `factor` property. Turning it on or off and
+replacing recovery codes are recorded as `auth.two_factor.enable`,
+`auth.two_factor.disable` and `auth.two_factor.recovery_codes_regenerate`.
+Codes and secrets are never written to the log.
 
 
 ---
