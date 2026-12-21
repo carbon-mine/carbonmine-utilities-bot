@@ -1,4 +1,6 @@
 import nacl from 'tweetnacl';
+import { authorized, matchesSecret, tokenNameForRoute } from './auth.js';
+import { readinessReport } from './readiness.js';
 import { DiscordGatewayDO, getGatewayStub } from './discord-gateway-do.js';
 import { ReleaseAnnouncementsDO } from './release-announcements-do.js';
 import { LINKS, PRODUCTS, ROADMAP } from './data.js';
@@ -905,16 +907,26 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // One fail-closed gate for every internal route. Missing tokens, wrong
+    // tokens and the literal "Bearer undefined" all get the same 403.
+    const routeToken = tokenNameForRoute(url.pathname);
+    if (routeToken && !authorized(request, env[routeToken])) {
+      return new Response('Forbidden', { status: 403 });
+    }
+
     if (url.pathname === '/internal/releases/status') {
       if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       try {
         return json({ ok: true, ...(await releaseAnnouncementsStub(env).status()) });
       } catch (error) {
         return json({ ok: false, error: String(error) }, 500);
       }
+    }
+
+    if (url.pathname === '/internal/readiness') {
+      if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+      const report = readinessReport(env);
+      return json(report, report.ok ? 200 : 503);
     }
 
     if (request.method === 'GET') {
@@ -926,8 +938,9 @@ export default {
 
     if (url.pathname === '/webhook') {
       const token = request.headers.get('x-discord-gateway-token');
-      console.log('webhook', { hasToken: Boolean(token), matches: token === env.GATEWAY_SECRET });
-      if (token !== env.GATEWAY_SECRET) {
+      const matches = matchesSecret(token, env.GATEWAY_SECRET);
+      console.log('webhook', { hasToken: Boolean(token), matches });
+      if (!matches) {
         return new Response('Unauthorized', { status: 401 });
       }
       const event = await request.json().catch(() => null);
@@ -946,9 +959,6 @@ export default {
     }
 
     if (url.pathname === '/connect' && request.method === 'POST') {
-      if (request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       try {
         const gateway = getGatewayStub({ namespace: env.DISCORD_GATEWAY });
         return json(
@@ -964,17 +974,11 @@ export default {
     }
 
     if (url.pathname === '/gateway/status' && request.method === 'POST') {
-      if (request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       const gateway = getGatewayStub({ namespace: env.DISCORD_GATEWAY });
       return json(await gateway.status());
     }
 
     if (url.pathname === '/internal/commands/register') {
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       try {
         const result = await registerCommands({
           token: env.DISCORD_BOT_TOKEN,
@@ -988,9 +992,6 @@ export default {
     }
 
     if (url.pathname === '/internal/usage') {
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       const usage = usageStub(env);
       const status = await usage.status(dailyCap(env));
       const search = await usage.searchStatus();
@@ -1003,9 +1004,6 @@ export default {
     }
 
     if (url.pathname === '/internal/search') {
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       const payload = await request.json().catch(() => ({}));
       try {
         const result = await searchAnswer(env, payload.query, 'internal-smoke');
@@ -1025,9 +1023,6 @@ export default {
     }
 
     if (url.pathname === '/internal/ask') {
-      if (!env.INTERNAL_TOKEN || request.headers.get('authorization') !== `Bearer ${env.INTERNAL_TOKEN}`) {
-        return new Response('Forbidden', { status: 403 });
-      }
       const payload = await request.json().catch(() => ({}));
       const question = String(payload.question ?? '').trim();
       if (!question) {

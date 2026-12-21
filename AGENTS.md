@@ -21,7 +21,8 @@ export CARBONPANEL_ROOT=/path/to/carbonpanel   # or place carbonpanel next to th
 npm run build:knowledge
 ```
 
-`.github/workflows/knowledge-refresh.yml` does this daily and commits the result.
+`.github/workflows/knowledge-refresh.yml` does this daily and opens a reviewed
+pull request from the `knowledge-refresh` branch.
 
 ## Checks
 
@@ -44,5 +45,7 @@ npx wrangler deploy --dry-run --outdir dist           # validates the bundle
   Jira URL/cloud ID, project keys, guild ID, KV namespace ID, route.
 - The bot must never name the issue tracker or expose issue keys to Discord;
   `src/jira.js` sanitizes every answer before it is sent.
-- Deploys skip themselves when the Cloudflare secrets are absent, so a green
-  Deploy job does not always mean something shipped.
+- Deploy credentials come from the GitHub `production` environment, and the
+  workflow fails red when they are absent; a green Deploy job means it shipped.
+  `DEPLOY_TOKEN` is deploy-only, `INTERNAL_TOKEN` is operator-only, and every
+  internal route fails closed when its token is unset.

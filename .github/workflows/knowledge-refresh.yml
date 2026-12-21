@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
   actions: write
 
 concurrency:
@@ -44,8 +45,13 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Commit refreshed artifact
-        id: commit
+      # main is reviewed and protected, so the generated artifact never lands
+      # there directly. The refresh branch is the only place this job writes,
+      # and the pull request is the gate a maintainer reviews and merges.
+      - name: Open or update refresh pull request
+        id: refresh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -56,16 +62,33 @@ jobs:
             echo "Knowledge artifact is already current."
             exit 0
           fi
-          docs_sha="$(git -C carbonpanel rev-parse --short HEAD)"
-          git commit -m "Refresh knowledge from carbonpanel@${docs_sha}"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # Pushes made with GITHUB_TOKEN do not start other workflows, so the
-      # deploy has to be dispatched explicitly for the refreshed docs to ship.
-      - name: Deploy refreshed artifact
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY"
+          docs_sha="$(git -C carbonpanel rev-parse --short HEAD)"
+          branch="knowledge-refresh"
+          title="Refresh knowledge from carbonpanel@${docs_sha}"
+          body="$(cat <<EOF
+          Automated knowledge refresh from athNdev/carbonpanel@${docs_sha}.
+
+          - Rebuilt knowledge.md and src/knowledge-text.js with scripts/build-knowledge.mjs
+          - npm test passed in the refresh workflow
+          - Generated documentation only; do not hand edit these files
+
+          Merge only after review. Deploy ships the committed artifacts from main, so this pull request is the main gate for documentation changes.
+          EOF
+          )"
+
+          git commit -m "$title"
+          git push --force origin "HEAD:${branch}"
+
+          pr="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head "$branch" --title "$title" --body "$body"
+          fi
+
+          # Pull requests opened with GITHUB_TOKEN do not start pull_request
+          # workflows, so run CI on the refresh branch explicitly.
+          gh workflow run ci.yml --ref "$branch"
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
