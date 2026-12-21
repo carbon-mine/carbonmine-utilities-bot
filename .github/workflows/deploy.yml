@@ -78,30 +78,126 @@ jobs:
           ')"
           npx wrangler versions deploy "${VERSION_ID}@100%" --yes --message "GitHub ${GITHUB_SHA}"
 
-      - name: Verify readiness without provider calls
+      # One smoke script instead of five near-identical shell steps. Every
+      # check asserts the response contract, not just the exit code: a
+      # mistyped path falls through to the browser 302 redirect, and /connect
+      # answers HTTP 200 even when it reports an error. Read-only checks poll
+      # for a bounded propagation/reconnect window; writes run once.
+      - name: Verify production
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
-          curl -fsS https://discord.carbonpanel.dev/internal/readiness \
-            -H "Authorization: Bearer $DEPLOY_TOKEN"
+          node --input-type=module <<'NODE'
+          const base = 'https://discord.carbonpanel.dev';
+          const deployToken = process.env.DEPLOY_TOKEN;
+          if (!deployToken) throw new Error('DEPLOY_TOKEN is not set.');
 
-      - name: Register and verify slash commands
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: |
-          curl --fail-with-body -sS -X POST https://discord.carbonpanel.dev/internal/commands/register \
-            -H "Authorization: Bearer $DEPLOY_TOKEN"
+          async function call(path, { method = 'GET', bearer, timeoutMs = 15_000 } = {}) {
+            const headers = {};
+            if (bearer) headers.Authorization = `Bearer ${bearer}`;
+            return fetch(new URL(path, base), {
+              method,
+              headers,
+              redirect: 'manual',
+              signal: AbortSignal.timeout(timeoutMs),
+            });
+          }
 
-      - name: Reconnect gateway
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: |
-          curl -fsS -X POST https://discord.carbonpanel.dev/connect \
-            -H "Authorization: Bearer $DEPLOY_TOKEN"
+          async function readJson(response) {
+            try {
+              return JSON.parse(await response.text());
+            } catch {
+              return null;
+            }
+          }
 
-      - name: Verify gateway status
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: |
-          curl -fsS -X POST https://discord.carbonpanel.dev/gateway/status \
-            -H "Authorization: Bearer $DEPLOY_TOKEN"
+          async function expectJson(response, label) {
+            if (response.status === 302) throw new Error(`${label}: got HTTP 302 redirect (wrong path?)`);
+            if (response.status !== 200) throw new Error(`${label}: expected HTTP 200, got HTTP ${response.status}`);
+            const body = await readJson(response);
+            if (body === null) throw new Error(`${label}: HTTP 200 body was not JSON`);
+            return body;
+          }
+
+          function retryable(status) {
+            return status === 302 || status >= 500;
+          }
+
+          async function poll(label, attempt) {
+            const attempts = 12;
+            let last = 'no attempt made';
+            for (let i = 1; i <= attempts; i++) {
+              let result;
+              try {
+                result = await attempt();
+              } catch (error) {
+                result = { ok: false, detail: `network error: ${error.name}: ${error.message}` };
+              }
+              if (result.ok) return result.value;
+              if (result.fatal) throw new Error(`${label}: ${result.detail}`);
+              last = result.detail;
+              if (i < attempts) {
+                console.log(`${label} attempt ${i}/${attempts} not ready (${last}); retrying in 5s...`);
+                await new Promise((resolve) => setTimeout(resolve, 5_000));
+              }
+            }
+            throw new Error(`${label} did not become ready after ${attempts} attempts; last: ${last}`);
+          }
+
+          async function main() {
+            const readiness = await poll('readiness', async () => {
+              const response = await call('/internal/readiness', { bearer: deployToken });
+              if (response.status !== 200) {
+                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+              }
+              const body = await readJson(response);
+              if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
+              if (body.ok !== true) {
+                return { ok: false, detail: `ok=${body.ok}; missing=${(body.missing ?? []).join(',') || 'none'}` };
+              }
+              return { ok: true, value: body };
+            });
+            console.log(`readiness ok; search.configured=${Boolean(readiness.search?.configured)}; jira.configured=${Boolean(readiness.jira?.configured)}`);
+
+            const registration = await expectJson(
+              await call('/internal/commands/register', { method: 'POST', bearer: deployToken, timeoutMs: 60_000 }),
+              'command registration',
+            );
+            if (registration.ok !== true) throw new Error(`command registration failed: ${registration.error ?? 'ok was not true'}`);
+            console.log(`commands ok; changed=${registration.changed === true}; registered=${Array.isArray(registration.commands) ? registration.commands.length : 0}`);
+
+            const connect = await expectJson(
+              await call('/connect', { method: 'POST', bearer: deployToken, timeoutMs: 30_000 }),
+              'gateway connect',
+            );
+            if (connect.status !== 'connecting') throw new Error(`gateway connect failed: ${connect.error ?? `status ${connect.status}`}`);
+            console.log('gateway connect accepted; status=connecting');
+
+            const gateway = await poll('gateway status', async () => {
+              const response = await call('/gateway/status', { method: 'POST', bearer: deployToken });
+              if (response.status !== 200) {
+                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+              }
+              const body = await readJson(response);
+              if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
+              if (body.status !== 'connected') {
+                return { ok: false, detail: `status=${body.status ?? 'unknown'}; reconnectAttempts=${body.reconnectAttempts ?? 0}` };
+              }
+              return { ok: true, value: body };
+            });
+            console.log(`gateway connected; connectedAt=${gateway.connectedAt ?? 'unknown'}; reconnectAttempts=${gateway.reconnectAttempts ?? 0}`);
+
+            const usage = await call('/internal/usage', { bearer: deployToken });
+            if (usage.status !== 403) throw new Error(`deploy bearer on /internal/usage: expected HTTP 403, got HTTP ${usage.status}`);
+            console.log('deploy bearer on /internal/usage: HTTP 403');
+
+            const anonymous = await call('/internal/readiness');
+            if (anonymous.status !== 403) throw new Error(`no bearer on /internal/readiness: expected HTTP 403, got HTTP ${anonymous.status}`);
+            console.log('no bearer on /internal/readiness: HTTP 403');
+          }
+
+          await main().catch((error) => {
+            console.error(`::error::${error.message}`);
+            process.exitCode = 1;
+          });
+          NODE

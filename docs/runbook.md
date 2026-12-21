@@ -58,9 +58,10 @@ curl https://discord.carbonpanel.dev/internal/readiness \
   -H "Authorization: Bearer $DEPLOY_TOKEN"
 ```
 
-HTTP 200 means the core bindings and both role tokens are present; HTTP 503 lists
-what is missing in `missing`. Optional provider keys are reported under
-`search.configured` / `jira.configured` without being used.
+A missing or wrong bearer is rejected with HTTP 403 before the report runs. With a
+valid `DEPLOY_TOKEN`, HTTP 200 means the core bindings and both role tokens are
+present; HTTP 503 lists what is missing in `missing`. Optional provider keys are
+reported under `search.configured` / `jira.configured` without being used.
 
 ## Interactions endpoint monitor
 
