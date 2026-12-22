@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      # Re-run the post-deploy contracts against the running Worker without
+      # uploading or promoting a version. Still main-only and still behind
+      # the production environment approval.
+      verify_only:
+        description: Verify the running Worker without uploading or promoting a version.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,15 +43,21 @@ jobs:
 
       # Secrets live on the production environment, not the repository.
       # Failing here is intentional: a deploy that cannot authenticate should
-      # be red, not a green no-op.
+      # be red, not a green no-op. verify_only still needs DEPLOY_TOKEN for the
+      # post-deploy contracts but never touches Cloudflare.
       - name: Require environment credentials
         env:
+          VERIFY_ONLY: ${{ inputs.verify_only }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
           missing=0
-          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID DEPLOY_TOKEN; do
+          required="DEPLOY_TOKEN"
+          if [ "$VERIFY_ONLY" != "true" ]; then
+            required="CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID $required"
+          fi
+          for name in $required; do
             if [ -z "${!name}" ]; then
               echo "::error::$name is not configured in the production environment."
               missing=1
@@ -61,6 +75,8 @@ jobs:
       # actually change; that needs the broader reviewed token and a guarded
       # window.
       - name: Deploy Worker version
+        id: promote
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.verify_only != true }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -77,20 +93,27 @@ jobs:
             process.stdout.write(upload.version_id);
           ')"
           npx wrangler versions deploy "${VERSION_ID}@100%" --yes --message "GitHub ${GITHUB_SHA}"
+          echo "promoted=true" >> "$GITHUB_OUTPUT"
 
       # One smoke script instead of five near-identical shell steps. Every
       # check asserts the response contract, not just the exit code: a
       # mistyped path falls through to the browser 302 redirect, and /connect
       # answers HTTP 200 even when it reports an error. Read-only checks poll
-      # for a bounded propagation/reconnect window; writes run once.
+      # for a bounded propagation/reconnect window; writes run once, except
+      # command registration, which retries only a Worker auth rejection in
+      # the short window after a version promotion.
       - name: Verify production
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          VERSION_PROMOTED: ${{ steps.promote.outputs.promoted }}
         run: |
           node --input-type=module <<'NODE'
           const base = 'https://discord.carbonpanel.dev';
           const deployToken = process.env.DEPLOY_TOKEN;
           if (!deployToken) throw new Error('DEPLOY_TOKEN is not set.');
+          // The old Worker version can keep serving for a short window after
+          // promotion; a verify-only run promoted nothing.
+          const versionPromoted = process.env.VERSION_PROMOTED === 'true';
 
           async function call(path, { method = 'GET', bearer, timeoutMs = 15_000 } = {}) {
             const headers = {};
@@ -111,12 +134,39 @@ jobs:
             }
           }
 
+          // Minimal, safe diagnostics for a failed internal call: routing
+          // metadata plus whether the body is exactly the Worker auth gate's
+          // marker. Never print the body itself or a request header.
+          function describe(response, body) {
+            return [
+              `HTTP ${response.status}`,
+              `cf-ray=${response.headers.get('cf-ray') ?? 'none'}`,
+              `cf-mitigated=${response.headers.get('cf-mitigated') ?? 'none'}`,
+              `content-type=${response.headers.get('content-type') ?? 'none'}`,
+              `worker-auth-marker=${body === 'Forbidden'}`,
+            ].join('; ');
+          }
+
+          // The Worker's shared gate answers 403 with exactly `Forbidden`.
+          // A Cloudflare challenge is also a 403 but is HTML and carries
+          // cf-mitigated, so it must never be retried as an auth rejection.
+          function workerAuthRejection(response, body) {
+            const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
+            return response.status === 403
+              && body === 'Forbidden'
+              && response.headers.get('cf-mitigated') === null
+              && !contentType.includes('text/html');
+          }
+
           async function expectJson(response, label) {
-            if (response.status === 302) throw new Error(`${label}: got HTTP 302 redirect (wrong path?)`);
-            if (response.status !== 200) throw new Error(`${label}: expected HTTP 200, got HTTP ${response.status}`);
-            const body = await readJson(response);
-            if (body === null) throw new Error(`${label}: HTTP 200 body was not JSON`);
-            return body;
+            const text = await response.text();
+            if (response.status === 302) throw new Error(`${label}: got HTTP 302 redirect (wrong path?) (${describe(response, text)})`);
+            if (response.status !== 200) throw new Error(`${label}: expected HTTP 200, got ${describe(response, text)}`);
+            try {
+              return JSON.parse(text);
+            } catch {
+              throw new Error(`${label}: HTTP 200 body was not JSON (${describe(response, text)})`);
+            }
           }
 
           function retryable(status) {
@@ -144,11 +194,41 @@ jobs:
             throw new Error(`${label} did not become ready after ${attempts} attempts; last: ${last}`);
           }
 
+          // Registration is idempotent and a request rejected at the auth gate
+          // never reaches Discord, so this bounded retry makes no extra
+          // provider call. Only a Worker auth rejection right after promotion is
+          // retried; a Cloudflare challenge or any other failure is immediate.
+          async function registerCommands() {
+            const attempts = versionPromoted ? 4 : 1;
+            for (let attempt = 1; attempt <= attempts; attempt += 1) {
+              const response = await call('/internal/commands/register', { method: 'POST', bearer: deployToken, timeoutMs: 60_000 });
+              const text = await response.text();
+              if (response.status === 200) {
+                let registration;
+                try {
+                  registration = JSON.parse(text);
+                } catch {
+                  throw new Error(`command registration: HTTP 200 body was not JSON (${describe(response, text)})`);
+                }
+                if (registration.ok !== true) {
+                  throw new Error(`command registration failed: ${registration.error ?? 'ok was not true'} (${describe(response, text)})`);
+                }
+                return registration;
+              }
+              if (attempt < attempts && workerAuthRejection(response, text)) {
+                console.log(`command registration attempt ${attempt}/${attempts}: Worker auth rejection (${describe(response, text)}); retrying in 5s...`);
+                await new Promise((resolve) => setTimeout(resolve, 5_000));
+                continue;
+              }
+              throw new Error(`command registration: expected HTTP 200, got ${describe(response, text)}`);
+            }
+          }
+
           async function main() {
             const readiness = await poll('readiness', async () => {
               const response = await call('/internal/readiness', { bearer: deployToken });
               if (response.status !== 200) {
-                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+                return { ok: false, detail: describe(response, await response.text()), fatal: !retryable(response.status) };
               }
               const body = await readJson(response);
               if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
@@ -159,11 +239,7 @@ jobs:
             });
             console.log(`readiness ok; search.configured=${Boolean(readiness.search?.configured)}; jira.configured=${Boolean(readiness.jira?.configured)}`);
 
-            const registration = await expectJson(
-              await call('/internal/commands/register', { method: 'POST', bearer: deployToken, timeoutMs: 60_000 }),
-              'command registration',
-            );
-            if (registration.ok !== true) throw new Error(`command registration failed: ${registration.error ?? 'ok was not true'}`);
+            const registration = await registerCommands();
             console.log(`commands ok; changed=${registration.changed === true}; registered=${Array.isArray(registration.commands) ? registration.commands.length : 0}`);
 
             const connect = await expectJson(
@@ -176,7 +252,7 @@ jobs:
             const gateway = await poll('gateway status', async () => {
               const response = await call('/gateway/status', { method: 'POST', bearer: deployToken });
               if (response.status !== 200) {
-                return { ok: false, detail: `HTTP ${response.status}`, fatal: !retryable(response.status) };
+                return { ok: false, detail: describe(response, await response.text()), fatal: !retryable(response.status) };
               }
               const body = await readJson(response);
               if (body === null) return { ok: false, detail: 'HTTP 200 with non-JSON body' };
@@ -187,13 +263,23 @@ jobs:
             });
             console.log(`gateway connected; connectedAt=${gateway.connectedAt ?? 'unknown'}; reconnectAttempts=${gateway.reconnectAttempts ?? 0}`);
 
-            const usage = await call('/internal/usage', { bearer: deployToken });
-            if (usage.status !== 403) throw new Error(`deploy bearer on /internal/usage: expected HTTP 403, got HTTP ${usage.status}`);
-            console.log('deploy bearer on /internal/usage: HTTP 403');
+            // /internal/usage is operator-only, so the deploy bearer must be
+            // rejected by the shared gate. POST matches the command
+            // registration shape; the route is method-agnostic, so a 403 here
+            // is the gate, not a method handler.
+            const usage = await call('/internal/usage', { method: 'POST', bearer: deployToken });
+            const usageText = await usage.text();
+            if (usage.status !== 403 || usageText !== 'Forbidden') {
+              throw new Error(`deploy bearer on POST /internal/usage: expected HTTP 403 Forbidden, got ${describe(usage, usageText)}`);
+            }
+            console.log(`deploy bearer on POST /internal/usage: HTTP 403 (${describe(usage, usageText)})`);
 
             const anonymous = await call('/internal/readiness');
-            if (anonymous.status !== 403) throw new Error(`no bearer on /internal/readiness: expected HTTP 403, got HTTP ${anonymous.status}`);
-            console.log('no bearer on /internal/readiness: HTTP 403');
+            const anonymousText = await anonymous.text();
+            if (anonymous.status !== 403 || anonymousText !== 'Forbidden') {
+              throw new Error(`no bearer on /internal/readiness: expected HTTP 403 Forbidden, got ${describe(anonymous, anonymousText)}`);
+            }
+            console.log(`no bearer on /internal/readiness: HTTP 403 (${describe(anonymous, anonymousText)})`);
           }
 
           await main().catch((error) => {
