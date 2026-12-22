@@ -25,6 +25,20 @@ Use `npx wrangler deploy` only when triggers or Durable Object migrations
 change; that path needs the broader reviewed credential and a maintenance
 window.
 
+To re-check production without uploading or promoting anything, dispatch the
+same workflow on `main` with `verify_only=true`:
+
+```bash
+gh workflow run deploy.yml -f verify_only=true
+```
+
+It still needs the `production` approval and `DEPLOY_TOKEN`, skips the
+Cloudflare credential requirement, and runs every post-deploy check. Command
+registration retries only a Worker auth rejection (HTTP 403 with body exactly
+`Forbidden`) for a short bounded window right after a promotion; a Cloudflare
+challenge or any other failure fails immediately and prints `cf-ray`,
+`cf-mitigated`, `content-type` and whether the Worker auth marker was present.
+
 ## Connect the gateway
 
 Deploy-only route. Use `DEPLOY_TOKEN`, not the operator token.
