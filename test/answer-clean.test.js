@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { cleanAnswer, filterUnknownUrls, normalizeMarkdown, repairLinks } from '../src/answer-clean.js';
+import { cleanAnswer, filterUnknownUrls, normalizeMarkdown, repairLinks, splitDiscordMessage } from '../src/answer-clean.js';
 import { sanitizeInternal, stripUrls } from '../src/jira.js';
 
 test('sanitizeInternal removes tracker names, tracker URLs, and tracker keys only', () => {
@@ -27,7 +27,7 @@ test('normalizeMarkdown preserves inline backticks and repairs unbalanced fences
   );
   assert.equal(
     normalizeMarkdown('Example:\n```bash\necho hi'),
-    'Example:\n```bash\necho hi\n```',
+    'Example:\n\n```bash\necho hi\n```',
   );
   assert.equal(
     normalizeMarkdown('Keep ``double ticks`` inline.'),
@@ -61,4 +61,34 @@ test('cleanAnswer keeps valid Proxmox installer and rejects tracker leaks', () =
   assert.match(cleaned, /`curl -fsSLO https:\/\/raw\.githubusercontent\.com\/athNdev\/carbonpanel\/main\/scripts\/proxmox\/install-carbon-panel\.sh`/);
   assert.match(cleaned, /SHA-256/);
   assert.doesNotMatch(cleaned, /OSS-99|Jira|community-scripts/i);
+});
+
+test('normalizeMarkdown fixes glued fences, double-backtick closes, and stray URL backticks', () => {
+  const broken = [
+    'Run the script:```bash curl -fsSLO https://example.com/install.sh',
+    'sudo bash install.sh',
+    '`` 3. **Access Carbon Panel:**',
+    'Open http://<guest-ip>:8080`.',
+    'Env: ```yamlCARBONPANEL_AUTH_OIDC_SCOPES=openid',
+    'CARBONPANEL_AUTH_OIDC_ENABLED=true```',
+  ].join('\n');
+  const out = normalizeMarkdown(broken);
+  assert.match(out, /```bash\ncurl -fsSLO https:\/\/example\.com\/install\.sh/);
+  assert.match(out, /sudo bash install\.sh\n```/);
+  assert.match(out, /3\. \*\*Access Carbon Panel:\*\*/);
+  assert.match(out, /http:\/\/<guest-ip>:8080\./);
+  assert.match(out, /```yaml\nCARBONPANEL_AUTH_OIDC_SCOPES=openid/);
+  assert.match(out, /CARBONPANEL_AUTH_OIDC_ENABLED=true\n```/);
+});
+
+test('splitDiscordMessage closes and reopens code fences across chunks', () => {
+  const body = `\`\`\`yaml\n${Array.from({ length: 120 }, (_, i) => `KEY_${i}=value_${i}`).join('\n')}\n\`\`\``;
+  const parts = splitDiscordMessage(body, 600);
+  assert.ok(parts.length >= 2);
+  for (const part of parts) {
+    assert.ok(part.length <= 600, `chunk length ${part.length} > 600`);
+    const fences = (part.match(/^```/gm) ?? []).length;
+    assert.equal(fences % 2, 0, `unbalanced fence in chunk:\n${part}`);
+  }
+  assert.match(parts[1], /^```yaml\n/);
 });
