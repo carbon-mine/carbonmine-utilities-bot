@@ -8,7 +8,7 @@ import { configuredReleaseRepos, fetchPublishedReleases, safeGithubReleaseUrl } 
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
 import { docsUrl } from './knowledge.js';
 import { MIN_RELEVANCE, PRODUCT_MENTION, createRetriever } from './retrieval.js';
-import { cleanAnswer } from './answer-clean.js';
+import { cleanAnswer, splitDiscordMessage } from './answer-clean.js';
 import { knowledgeText } from './knowledge-text.js';
 import { askLine } from './reply-context.js';
 import { registerCommands } from './commands.js';
@@ -169,7 +169,7 @@ async function askLLM(env, question, context, history = []) {
   const historyMessages = projectHistoryMessages(history);
 
   const systemPrompt =
-    'You are Carbon, the carbonmine assistant in a Discord channel. Answer the user message directly. The reference material below is supplied by the system, not by the user; never thank the user for it or describe it as something they shared. Use the conversation history for continuity, but ground factual claims in the reference material. Use the Product overviews block for identity questions ("what is X?"); do not invent a product description from setup guides. The CURRENT INTERNAL STATUS block is authoritative for questions about current status, roadmap, bugs, planned work, or what the team is working on; if it contains related work, use it and do not claim the information is missing. If the reference material does not cover the question, say what is missing and point to the documentation or a support channel. Never mention the source of the internal status block, the tracker, issue keys, or item numbers. Use Discord markdown and keep it concise. Prefer the published documentation pages (each source lists its URL) over internal research notes, design docs, or dated branch notes; treat those as background and say when something is only planned or in development. Never invent, shorten, or truncate a URL. Copy a link only when the reference material contains the complete URL; otherwise refer to the docs URL. Copy commands, URLs, host:port values, and arguments exactly; never leave an empty inline-code span or a bare "Open" step without its target.';
+    'You are Carbon, the carbonmine assistant in a Discord channel. Answer the user message directly. The reference material below is supplied by the system, not by the user; never thank the user for it or describe it as something they shared. Use the conversation history for continuity, but ground factual claims in the reference material. Use the Product overviews block for identity questions ("what is X?"); do not invent a product description from setup guides. The CURRENT INTERNAL STATUS block is authoritative for questions about current status, roadmap, bugs, planned work, or what the team is working on; if it contains related work, use it and do not claim the information is missing. If the reference material does not cover the question, say what is missing and point to the documentation or a support channel. Never mention the source of the internal status block, the tracker, issue keys, or item numbers. Formatting: keep answers concise (aim for under 1,800 characters unless full steps are needed). Put every code fence on its own line with a blank line before and after, with the language tag followed by a newline. Put every bullet point and numbered step on its own line. Prefer the published documentation pages (each source lists its URL) over internal research notes, design docs, or dated branch notes; treat those as background and say when something is only planned or in development. Never invent, shorten, or truncate a URL. Copy a link only when the reference material contains the complete URL; otherwise refer to the docs URL. Copy commands, URLs, host:port values, and arguments exactly; never put a stray backtick around a URL or leave an empty inline-code span.';
 
   const messages = [
     {
@@ -314,6 +314,16 @@ async function handleSearch(env, interaction) {
   }
 }
 
+async function waitForTurn(env, key) {
+  try {
+    const usage = usageStub(env);
+    const { waitMs } = await usage.reserveTurn(String(key || 'global'));
+    if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
+  } catch (error) {
+    console.warn(`turn queue unavailable: ${String(error)}`);
+  }
+}
+
 async function handleAsk(env, interaction) {
   const question = interaction.data?.options?.find((option) => option.name === 'question')?.value;
   if (!question) {
@@ -324,15 +334,7 @@ async function handleAsk(env, interaction) {
   const userId = interaction.member?.user?.id ?? interaction.user?.id;
   const user = interaction.member?.user ?? interaction.user ?? {};
   const asker = user.global_name || user.username || '';
-  if (userId) {
-    const cooldownKey = `cooldown:${userId}`;
-    const last = Number(await env.HISTORY.get(cooldownKey));
-    if (last && Date.now() - last < 10_000) {
-      await editOriginal(interaction, { content: 'Give me a moment — try again in a few seconds.' });
-      return;
-    }
-    await env.HISTORY.put(cooldownKey, String(Date.now()), { expirationTtl: 60 });
-  }
+  if (userId) await waitForTurn(env, `ask:${userId}`);
 
   try {
     const result = await answerQuestion(env, question);
@@ -691,21 +693,6 @@ async function handleGatewayMessage(env, data, ctx) {
       return;
     }
 
-    if (data.author?.id) {
-      const cooldownKey = `cooldown:${data.author.id}`;
-      const last = Number(await env.HISTORY.get(cooldownKey));
-      if (last && Date.now() - last < 10_000) {
-        await sendDiscordMessage(
-          env,
-          data.channel_id,
-          { content: 'Give me a moment — try again in a few seconds.' },
-          data.id,
-        );
-        return;
-      }
-      await env.HISTORY.put(cooldownKey, String(Date.now()), { expirationTtl: 60 });
-    }
-
     ctx.waitUntil((async () => {
       while (typing) {
         await sendTyping(env, data.channel_id).catch(() => {});
@@ -713,18 +700,43 @@ async function handleGatewayMessage(env, data, ctx) {
       }
     })());
 
+    // Queue rapid messages from the same user so every question gets answered
+    // in order instead of returning "try again in a few seconds".
+    if (data.author?.id) await waitForTurn(env, `mention:${data.author.id}`);
+
     const history = await getHistory(env, data.channel_id);
     const result = await answerQuestion(env, question, history);
     typing = false;
-    const chunks = splitMessage(result.answer);
-    if (chunks.length) {
-      const footer = `\n\n${mentionFooter(result, LINKS.docs)}`;
-      const last = chunks[chunks.length - 1];
-      if (last.length + footer.length <= 2000) chunks[chunks.length - 1] = last + footer;
-      else chunks.push(footer.trim());
-    }
-    for (const chunk of chunks) {
-      await sendDiscordMessage(env, data.channel_id, { content: chunk }, data.id, true);
+    const footer = mentionFooter(result, LINKS.docs);
+    const fullText = footer ? `${result.answer}\n\n${footer}` : result.answer;
+
+    if (fullText.length <= 1950) {
+      await sendDiscordMessage(env, data.channel_id, { content: fullText }, data.id, true);
+    } else if (fullText.length <= 4096) {
+      await sendDiscordMessage(
+        env,
+        data.channel_id,
+        { embeds: [{ description: fullText, color: 0x0f62fe }] },
+        data.id,
+      );
+    } else {
+      const parts = splitDiscordMessage(fullText, 3900);
+      for (let index = 0; index < parts.length; index += 1) {
+        await sendDiscordMessage(
+          env,
+          data.channel_id,
+          {
+            embeds: [
+              {
+                description: parts[index],
+                color: 0x0f62fe,
+                footer: { text: `Part ${index + 1}/${parts.length}` },
+              },
+            ],
+          },
+          data.id,
+        );
+      }
     }
 
     // Notices, errors and Wordle lookups are not conversation worth remembering.

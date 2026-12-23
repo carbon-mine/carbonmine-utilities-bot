@@ -123,7 +123,7 @@ test('Wordle lookup uses only the fixed official endpoint and formats a spoiler 
   assert.equal(result.kind, 'wordle');
   assert.equal(result.puzzleDate, DATE);
   assert.match(result.answer, /Solution \(spoiler\): \|\|ABCDE\|\|/);
-  assert.match(result.answer, /UTC puzzle date/);
+  assert.match(result.answer, /UTC/);
   assert.match(result.answer, /New York Times/);
   assert.doesNotMatch(result.answer, /staged-update|carbonmine documentation/i);
   assert.deepEqual(result.sources, []);
@@ -205,14 +205,12 @@ test('slash embeds use truthful route-specific sources and footers', () => {
   assert.doesNotMatch(JSON.stringify(wordle), /staged-update|project docs/);
 });
 
-test('mention and reply footers do not mislabel general or Wordle answers as docs', () => {
-  assert.match(mentionFooter({ kind: 'project' }, LINKS.docs), /project docs/);
-  const general = mentionFooter({ kind: 'general' }, LINKS.docs);
-  assert.equal(general, 'Carbon assistant · general answer · no live sources');
-  assert.doesNotMatch(general, /docs\.carbonpanel|project docs/);
-  const wordle = mentionFooter({ kind: 'wordle' }, LINKS.docs);
-  assert.match(wordle, /New York Times Wordle/);
-  assert.match(wordle, /no AI/);
-  assert.ok(wordle.includes(WORDLE_GAME_URL));
-  assert.doesNotMatch(wordle, /docs\.carbonpanel|project docs/);
+test('mention and reply footers drop redundant labels and keep docs fallback when needed', () => {
+  assert.equal(mentionFooter({ kind: 'project', answer: 'Short answer' }, LINKS.docs), `Docs: <${LINKS.docs}>`);
+  assert.equal(
+    mentionFooter({ kind: 'project', answer: 'See https://carbonpanel.dev/docs/guides/backups/' }, LINKS.docs),
+    '',
+  );
+  assert.equal(mentionFooter({ kind: 'general', answer: 'Paris' }, LINKS.docs), '');
+  assert.equal(mentionFooter({ kind: 'wordle', answer: 'NYT Wordle' }, LINKS.docs), '');
 });

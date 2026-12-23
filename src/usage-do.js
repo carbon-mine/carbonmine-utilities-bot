@@ -26,6 +26,9 @@ export class UsageDO extends DurableObject {
          PRIMARY KEY (day, user_id)
        )`,
     );
+    this.ctx.storage.sql.exec(
+      'CREATE TABLE IF NOT EXISTS turn_queue (key TEXT PRIMARY KEY, next_at INTEGER NOT NULL)',
+    );
   }
 
   // The cap arrives with each call: a Durable Object keeps the env it was
@@ -113,6 +116,29 @@ export class UsageDO extends DurableObject {
     const { day, used } = this.readToday();
     const cap = this.cap(limit);
     return { day, used, cap, remaining: Math.max(0, cap - used) };
+  }
+
+  // Atomically reserve the next response slot for a user (or queue key) so
+  // rapid messages wait their turn and get answered in order instead of being
+  // rejected with "try again in a few seconds".
+  async reserveTurn(key, gapMs = 2500, maxWaitMs = 30000) {
+    const id = String(key || 'global').slice(0, 120);
+    const gap = Math.max(0, Math.min(10000, Math.trunc(Number(gapMs) || 0)));
+    const maxWait = Math.max(0, Math.min(60000, Math.trunc(Number(maxWaitMs) || 0)));
+    const now = Date.now();
+    const row = this.ctx.storage.sql
+      .exec('SELECT next_at FROM turn_queue WHERE key = ?', id)
+      .toArray()[0];
+    const startAt = Math.max(now, Number(row?.next_at) || 0);
+    const waitMs = Math.min(maxWait, Math.max(0, startAt - now));
+    const nextAt = Math.min(now + maxWait + gap, startAt + gap);
+    this.ctx.storage.sql.exec(
+      `INSERT INTO turn_queue (key, next_at) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET next_at = excluded.next_at`,
+      id,
+      nextAt,
+    );
+    return { waitMs, startAt };
   }
 
   async searchStatus() {

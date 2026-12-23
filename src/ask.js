@@ -177,9 +177,9 @@ export async function wordleAnswer({ now = new Date(), fetchImpl = fetch, timeou
     return {
       kind: 'wordle',
       answer: sanitizeInternal([
-        `**NYT Wordle — ${puzzle.date} (UTC puzzle date)**`,
+        `**NYT Wordle — ${puzzle.date} (UTC)**`,
         `Solution (spoiler): ||${puzzle.solution.toUpperCase()}||`,
-        'Source: New York Times Wordle, direct official JSON lookup; no AI used.',
+        `Source: [New York Times Wordle](${WORDLE_GAME_URL}) (direct official lookup, no AI)`,
       ].join('\n')),
       sources: [],
       jira: false,
@@ -247,9 +247,8 @@ export function askEmbed(result, links) {
 
 export function mentionFooter(result, docsUrl) {
   const kind = result.kind ?? 'project';
-  if (kind === 'wordle') {
-    return `Source: New York Times Wordle · direct official lookup, no AI · <${WORDLE_GAME_URL}>`;
-  }
-  if (kind === 'general') return 'Carbon assistant · general answer · no live sources';
-  return `Source: carbonmine project docs · Docs: <${docsUrl}>`;
+  // General and Wordle answers already stand on their own; avoid redundant lines.
+  if (kind !== 'project') return '';
+  if (/https?:\/\/carbonpanel\.dev\b/i.test(String(result.answer ?? ''))) return '';
+  return `Docs: <${docsUrl}>`;
 }
