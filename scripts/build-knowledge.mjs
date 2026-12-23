@@ -2,6 +2,9 @@ import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from '
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { LINKS, PRODUCTS, ROADMAP } from '../src/data.js';
+import { chunkDocument } from './knowledge-lib.mjs';
+
 const here = dirname(fileURLToPath(import.meta.url));
 const botDir = join(here, '..');
 const workspace = join(botDir, '..');
@@ -37,7 +40,7 @@ const extraRoots = [
 ];
 
 function walk(dir, acc) {
-  for (const name of readdirSync(dir)) {
+  for (const name of readdirSync(dir).sort()) {
     const full = join(dir, name);
     const st = statSync(full);
     if (st.isDirectory()) walk(full, acc);
@@ -46,60 +49,65 @@ function walk(dir, acc) {
   return acc;
 }
 
-function splitSections(text) {
-  const lines = text.trim().split(/\r?\n/);
-  const sections = [];
-  let current = { heading: 'intro', lines: [] };
-
-  for (const line of lines) {
-    if (/^##\s+/.test(line) || /^###\s+/.test(line)) {
-      if (current.lines.some((value) => value.trim())) sections.push(current);
-      current = { heading: line.replace(/^#+\s+/, '').trim(), lines: [line] };
-    } else {
-      current.lines.push(line);
-    }
+// Curated overview chunks: the one place the umbrella project and the products
+// that have little public documentation (Desktop, Registry) are described.
+function overviewChunks() {
+  const chunks = [];
+  for (const [key, product] of Object.entries(PRODUCTS)) {
+    const lines = [`${product.name}: ${product.description}`, ''];
+    for (const field of product.fields) lines.push(`- ${field.name}: ${field.value}`);
+    if (ROADMAP[key]) lines.push('', `Status: ${ROADMAP[key]}`);
+    chunks.push({ label: `carbonmine/overview.md — ${product.name}`, text: lines.join('\n') });
   }
-  if (current.lines.some((value) => value.trim())) sections.push(current);
-
-  return sections
-    .map((section) => ({
-      heading: section.heading,
-      text: section.lines.join('\n').trim(),
-    }))
-    .filter((section) => section.text.length > 40);
+  chunks.push({
+    label: 'carbonmine/overview.md — Links and support',
+    text: [
+      `Website: ${LINKS.website}`,
+      `Documentation: ${LINKS.docs}`,
+      `GitHub (Carbon Panel): ${LINKS.github}`,
+      `Issues and bug reports: ${LINKS.issues}`,
+      `Community Discord: ${LINKS.discord}`,
+      'Support channels: #carbon-panel-support, #carbon-desktop-support, #carbon-mod-registry-support.',
+      'Slash commands: /ask, /search, /panel, /desktop, /registry, /carbonmine, /docs, /links, /releases, /roadmap, /status.',
+    ].join('\n'),
+  });
+  return chunks;
 }
 
 const docs = walk(join(panelRoot, 'docs/carbon-panel/src/content/docs'), []);
-const all = [...extraRoots.map((path) => join(panelRoot, path)), ...docs];
+const sources = [
+  ...extraRoots.map((path) => ({ file: join(panelRoot, path), rel: path })),
+  ...docs.map((file) => ({ file, rel: relative(panelRoot, file).replaceAll('\\', '/') })),
+];
 
 // Include the public Desktop README when a checkout is available.
 const desktopReadme =
   process.env.CARBON_DESKTOP_README || join(workspace, 'carbon-desktop-public', 'README.md');
-if (existsSync(desktopReadme)) all.push(desktopReadme);
+if (existsSync(desktopReadme)) sources.push({ file: desktopReadme, rel: 'carbon-desktop/README.md' });
+else console.warn(`::warning::Carbon Desktop README not found at ${desktopReadme}; Desktop answers rely on the overview chunk.`);
 
-const chunks = [];
-let skipped = 0;
-for (const file of all) {
+const chunks = [...overviewChunks()];
+const missing = [];
+for (const { file, rel } of sources) {
   let text;
   try {
     text = readFileSync(file, 'utf8');
   } catch {
-    skipped += 1;
+    missing.push(rel);
     continue;
   }
-  const rel = relative(panelRoot, file).replaceAll('\\', '/');
-  for (const section of splitSections(text)) {
-    const label = section.heading === 'intro' ? rel : `${rel} — ${section.heading}`;
-    chunks.push(`\n\n---\n\n# Source: ${label}\n\n${section.text}\n`);
-  }
+  const markdown = /\.(md|mdx)$/i.test(rel);
+  chunks.push(...chunkDocument(rel, text, { markdown }));
 }
+for (const rel of missing) console.warn(`::warning::Knowledge source missing: ${rel}`);
 
+const body = chunks.map((chunk) => `\n\n---\n\n# Source: ${chunk.label}\n\n${chunk.text}\n`).join('');
 const header = `# carbonmine knowledge base\n\nThis file is a generated, section-split snapshot of the carbonmine product documentation. It covers carbonmine, carbon-panel, carbon-desktop, and carbon-mod-registry. The Discord worker uses it for /ask retrieval.\n\nGenerated from the repository. Do not edit by hand; run \`npm run build:knowledge\`.\n`;
-const content = header + chunks.join('');
+const content = header + body;
 
 writeFileSync(knowledgeFile, content, 'utf8');
 writeFileSync(moduleFile, `export const knowledgeText = ${JSON.stringify(content)};\n`, 'utf8');
 
 console.log(
-  `wrote ${knowledgeFile} (${(statSync(knowledgeFile).size / 1024).toFixed(1)} KiB) and ${moduleFile} (${chunks.length} chunks, ${skipped} missing sources)`,
+  `wrote ${knowledgeFile} (${(statSync(knowledgeFile).size / 1024).toFixed(1)} KiB) and ${moduleFile} (${chunks.length} chunks, ${missing.length} missing sources)`,
 );

@@ -7,42 +7,86 @@ Generated from the repository. Do not edit by hand; run `npm run build:knowledge
 
 ---
 
+# Source: carbonmine/overview.md — carbonmine
+
+carbonmine: carbonmine is the overarching project behind Carbon Panel, Carbon Desktop, Carbon Mod Registry, and future Minecraft infrastructure tools.
+
+- Carbon Panel: Self-hosted Minecraft server management.
+- Carbon Desktop: A protected Minecraft Java launcher.
+- Carbon Mod Registry: A self-hosted mod and modpack registry.
+- Future projects: More Minecraft infrastructure tools as the project grows.
+
+Status: Active — shared platform, design system, and community infrastructure.
+
+
+---
+
+# Source: carbonmine/overview.md — Carbon Panel
+
+Carbon Panel: Self-hosted Minecraft server management, built around the way you play. Create and share modpacks, find and add datapacks, stage updates, and let idle servers rest.
+
+- Modpack Studio: Create, export, and share packs in .mrpack, packwiz, CurseForge, and more.
+- Staged updates: Prepare changes, then apply on the next restart, a scheduled time, or an idle window.
+- Sleep & wake: Let empty servers rest. Wake on join when a player connects.
+- Backups: World-aware backups with retention and S3-compatible offsite storage.
+
+Status: Active development — staged updates, backups, access control, and multi-node support.
+
+
+---
+
+# Source: carbonmine/overview.md — Carbon Desktop
+
+Carbon Desktop: A native Minecraft Java launcher in development for Windows, Linux, and macOS. Organize local instances, review what each version needs, and prepare its game files and Java runtime from one desktop workspace.
+
+- Instances: Create, edit, and clone vanilla profiles. Search the library, set memory and window size, and open the instance folder.
+- Review: Review the download size first, then fetch game files from Mojang and install a matching Temurin JDK.
+- Import: Review a Modrinth .mrpack before creating its own instance.
+- Workspace: Native file pickers, keyboard navigation, and System, Light, and Dark appearance.
+
+Status: In development — launcher core, instance lifecycle, content management, and protected instances.
+
+
+---
+
+# Source: carbonmine/overview.md — Carbon Mod Registry
+
+Carbon Mod Registry: A self-hosted registry for mods, modpacks, and community releases. Share one link; players see exactly what to install, update, and join.
+
+- Publish: Prepare a release, preview the player files, and mark it current.
+- Subscribe: Players open one link and review the community, versions, content, and download size.
+- Verify: Signed releases, digests, and publisher trust on first use.
+- Self-host: Run an independent registry without a Carbon account or game server dependency.
+
+Status: In development — signed releases, publisher trust, and self-hosted registry.
+
+
+---
+
+# Source: carbonmine/overview.md — Links and support
+
+Website: https://carbonpanel.dev/
+Documentation: https://carbonpanel.dev/docs/
+GitHub (Carbon Panel): https://github.com/athNdev/carbonpanel
+Issues and bug reports: https://github.com/athNdev/carbonpanel/issues
+Community Discord: https://discord.gg/b2BmBHbMZK
+Support channels: #carbon-panel-support, #carbon-desktop-support, #carbon-mod-registry-support.
+Slash commands: /ask, /search, /panel, /desktop, /registry, /carbonmine, /docs, /links, /releases, /roadmap, /status.
+
+
+---
+
 # Source: README.md
 
-<!--
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
--->
+A home for the worlds you make.
+  Build your modpacks, look after your servers, and keep every block on your own terms.
+  Free, open-source Minecraft server management. Your machines. Your data.
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/carbon-mine/carbonpanel/main/assets/readme/hero.png?v=20261220" alt="Carbon Panel. Beautiful, production-grade Minecraft server management. Self-hosted and open-source." width="100%" />
-
-  <p><strong>A home for the worlds you make.</strong></p>
-  <p>Build your modpacks, look after your servers, and keep every block on your own terms.<br />
-  Free, open-source Minecraft server management. Your machines. Your data.</p>
-
-  <p>
-    <a href="#quick-start"><strong>Get started ↗</strong></a> &nbsp; · &nbsp;
-    <a href="https://carbonpanel.dev/">Explore the website</a> &nbsp; · &nbsp;
-    <a href="https://carbonpanel.dev/docs/">Documentation</a> &nbsp; · &nbsp;
-    <a href="https://github.com/carbon-mine/carbonpanel/releases">Releases</a> &nbsp; · &nbsp;
-    <a href="https://hub.docker.com/r/carbonmine/carbon-panel">Docker image</a>
-  </p>
-
-  <p>
-    <a href="https://github.com/carbon-mine/carbonpanel/actions/workflows/ci.yml"><img src="https://github.com/carbon-mine/carbonpanel/actions/workflows/ci.yml/badge.svg" alt="Continuous Integration" /></a>
-    <a href="https://github.com/carbon-mine/carbonpanel/releases"><img src="https://img.shields.io/github/v/release/carbon-mine/carbonpanel?include_prereleases&label=release&color=555555" alt="Latest release" /></a>
-    <a href="LICENSE.MPL-2.0"><img src="https://img.shields.io/badge/license-MPL--2.0-555555" alt="License: MPL-2.0" /></a>
-  </p>
-
-</div>
-
-[![Full Carbon Panel dashboard in dark mode with navigation, host resources and named Minecraft servers](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png)
+    [Get started ↗](#quick-start) &nbsp; · &nbsp;
+    [Explore the website](https://carbonpanel.dev/) &nbsp; · &nbsp;
+    [Documentation](https://carbonpanel.dev/docs/) &nbsp; · &nbsp;
+    [Releases](https://github.com/carbon-mine/carbonpanel/releases) &nbsp; · &nbsp;
+    [Docker image](https://hub.docker.com/r/carbonmine/carbon-panel)
 
 [Open the full-resolution dashboard ↗](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard-full.png) · [View it in light mode ↗](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
 
@@ -63,8 +107,6 @@ with your players. **Modpack Studio** keeps the workflow in one place.
 - **Take it with you.** Export `.mrpack`, CurseForge or packwiz formats, share
   with friends, or deploy to a server.
 
-[![Modpack Studio with installed mods, version and side settings, and export controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-studio.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-studio.png)
-
 [Explore Modpack Studio ↗](https://carbonpanel.dev/docs/guides/modpack-studio/)
 
 
@@ -78,13 +120,7 @@ Give each server its own Docker container. Keep the console, live logs, files,
 backups and settings within reach. Run on a machine at home, a dedicated host,
 or compatible remote Docker nodes, all through one panel.
 
-[![Server overview in dark mode with the running status, rendered World View, resource telemetry and server tabs](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-worlds-list.png)
-
-[![Live server console with filtered startup logs and command controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-detail.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-detail.png)
-
 Export a stopped server as a portable ZIP or tar.gz archive, with the prepared filename, size and credential disclosure shown before you download.
-
-[![Export server archive dialog in dark mode for the stopped review-creative server, with ZIP and tar.gz format choices, stopped-server consistency, the prepared archive filename and size, and the credential disclosure](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-archive.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-archive.png)
 
 
 ---
@@ -96,10 +132,6 @@ Export a stopped server as a portable ZIP or tar.gz archive, with the prepared f
 Keep a world snapshot as an immutable library revision, then review its
 provenance before binding it to a server.
 
-[![World Library list with a seeded real revision entry](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-library.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library.png)
-
-[![Immutable world revision with version, size and provenance](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-library-revisions.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-library-revisions.png)
-
 
 ---
 
@@ -108,8 +140,6 @@ provenance before binding it to a server.
 ### Look inside a world.
 
 Open a rendered map of a world in the panel, with real terrain tiles and the renderer's own pan and zoom controls.
-
-[![In-app World View with real rendered BlueMap terrain and renderer controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-world-view.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
 
 [View the full-resolution World View capture ↗](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-world-view.png)
 
@@ -122,20 +152,12 @@ Open a rendered map of a world in the panel, with real terrain tiles and the ren
 
 Review the players a server has observed and manage access from its Players tab.
 
-[![Server Players tab showing the observed ReviewGuest fixture and player access controls](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-players.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-players.png)
-
 Look up an exact Minecraft username or UUID from the panel-wide Players page.
-
-[![Player lookup showing Notch's public Minecraft username, UUID, and skin](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-player-lookup.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-lookup.png)
 
 Open a player's profile for identity details, presence, and server-scoped moderation history.
 
-[![Notch's server-scoped player profile showing his 3D skin, identity, and presence](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-server-player-profile.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-server-player-profile.png)
-
 Add a player to a server's allowlist before they have joined, with a typed,
 auditable action.
-
-[![Add player to allowlist dialog with a username or UUID field](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-player-allowlist.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-player-allowlist.png)
 
 
 ---
@@ -147,8 +169,6 @@ auditable action.
 Prepare compatible configuration and content changes in one batch. Review
 them together, then choose the next restart, a scheduled time or an idle window.
 Staging leaves the live files alone; applying to a running server includes a restart.
-
-[![Server Configuration in dark mode with a staged MOTD edit and the shared Schedule changes dialog offering Next restart, When empty and Pick a time, with the unchanged live-server statement](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-schedule-dialog.png)](https://github.com/carbon-mine/carbonpanel/blob/showcase-assets/assets/showcase/showcase-schedule-dialog.png)
 
 [Read the update guide ↗](https://carbonpanel.dev/docs/guides/staged-updates/)
 
@@ -186,17 +206,12 @@ depend on the server version, host and idle-mode configuration.
 
 [How sleep and wake work ↗](https://carbonpanel.dev/docs/guides/sleep-and-wake/)
 
-<details>
-<summary><strong>A closer look: dashboard and modpack library</strong></summary>
-
 
 ---
 
-# Source: README.md — Dashboard in light mode
+# Source: README.md — A closer look: dashboard and modpack library
 
-### Dashboard in light mode
-
-![Full Carbon Panel dashboard in light mode with navigation, server state and host resources](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-dashboard.png)
+### A closer look: dashboard and modpack library
 
 
 ---
@@ -205,11 +220,7 @@ depend on the server version, host and idle-mode configuration.
 
 ### A home for your packs
 
-![Modpack browser with provider filters and real catalog results](https://raw.githubusercontent.com/carbon-mine/carbonpanel/showcase-assets/assets/showcase/showcase-modpacks.png)
-
-</details>
-
-<sub>UI captures come from a packaged build in an isolated installation with seeded review data. Images are published to a dedicated `showcase-assets` branch so these URLs stay stable; [capture notes, manifest and source revision](assets/showcase/README.md).</sub>
+UI captures come from a packaged build in an isolated installation with seeded review data. Images are published to a dedicated `showcase-assets` branch so these URLs stay stable; [capture notes, manifest and source revision](assets/showcase/README.md).
 
 
 ---
@@ -290,7 +301,7 @@ See [release downloads](docs/releases.md) for release tags and checksums.
 
 ---
 
-# Source: README.md — AI assistant integration (MCP)
+# Source: README.md — AI assistant integration (MCP) (part 1)
 
 ## AI assistant integration (MCP)
 
@@ -312,6 +323,11 @@ of the account that owns the API token. The compatibility matrix identifies
 the evidence for each published panel build. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx#compatibility-matrix)
 
 Copy this into your assistant once the public package is available.
+
+
+---
+
+# Source: README.md — AI assistant integration (MCP) (part 2)
 
 ```text
 Connect my assistant to an authentication-enabled Carbon Panel using the
@@ -382,8 +398,12 @@ The backend is Go; the console is SvelteKit with Bun. See
 [the contributing guide](https://carbonpanel.dev/docs/contributing/) for contribution and verification guidance.
 Current CI uses Go 1.26 and Bun 1.4.2.
 
-<details>
-<summary><strong>Build and run from source</strong></summary>
+
+---
+
+# Source: README.md — Build and run from source
+
+### Build and run from source
 
 Build the frontend before compiling a binary that embeds it:
 
@@ -405,8 +425,6 @@ requests to the backend at <http://localhost:8080>.
 The default development profile binds to loopback. Use `bun run dev --lan` for
 intentional LAN exposure, and Ctrl+C to stop only that session's process trees.
 See [development commands](docs/development.md) for tool selection and shutdown.
-
-</details>
 
 
 ---
@@ -437,14 +455,6 @@ Material inherited from DiscoPanel remains under the **MIT License**
 ---
 
 # Source: DESIGN.md
-
-<!--
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
--->
-
 
 # Carbon Panel System Architecture & Design Specification
 
@@ -584,6 +594,11 @@ graph TD
     UI --> Views
 ```
 
+
+---
+
+# Source: DESIGN.md — A. Design Tokens & Geometry
+
 #### A. Design Tokens & Geometry
 - **Zero Border Radius**: In accordance with IBM Carbon v11, every UI element enforces sharp, rectangular geometry (`--radius: 0px`, `rounded-none`). Rounded pills, soft bubbles, and floating card dropshadows are prohibited.
 - **Color Palette (Carbon Gray 100 Dark Theme)**:
@@ -597,8 +612,18 @@ graph TD
   - **Support Warning**: `#f1c21b` (Carbon Yellow 30)
 - **Typography**: IBM Plex Sans for UI controls and IBM Plex Mono for code, metrics, ports, and console output.
 
+
+---
+
+# Source: DESIGN.md — B. Component Layering & CSS Cascade Strategy
+
 #### B. Component Layering & CSS Cascade Strategy
 To avoid CSS specificity regressions, all styling is strictly compiled inside Tailwind CSS v4's `@layer utilities` and `@theme inline`. Monolithic legacy CSS bundles (such as unlayered `g100.css`) are excluded to prevent unlayered CSS resets from overriding utility classes.
+
+
+---
+
+# Source: DESIGN.md — C. Custom Carbon Components (`$lib/components/carbon/`)
 
 #### C. Custom Carbon Components (`$lib/components/carbon/`)
 1. **`CarbonShell.svelte`**: 48px fixed top header with brand logo, cluster indicator, and 64-column collapsible navigation drawer with active blue indicator.
@@ -608,6 +633,11 @@ To avoid CSS specificity regressions, all styling is strictly compiled inside Ta
 5. **`CarbonDataTable.svelte`**: Structured data table with `#393939` headers, `#353535` row hover states, and integrated action toolbars.
 6. **`CarbonTabs.svelte`**: Flat horizontal navigation with 2px `#0f62fe` active underline indicators.
 7. **`CarbonPageHeader.svelte`**: Canonical page header: 2xl light title, optional status tag, small `#8d8d8d` description, right-aligned action row, 1px bottom rule, and a responsive single-column fallback below `sm`.
+
+
+---
+
+# Source: DESIGN.md — D. Page composition rules
 
 #### D. Page composition rules
 - Every primary route starts with one `CarbonPageHeader`; routes must not hand-roll title/description/action rows. This keeps title scale, header rule and action placement identical across the app.
@@ -663,7 +693,7 @@ carbon-panel/
 # Source: DESIGN.md — 4.1 Intelligent Minecraft TCP Reverse Proxy (`internal/proxy`)
 
 ### 4.1 Intelligent Minecraft TCP Reverse Proxy (`internal/proxy`)
-Minecraft clients connect over TCP using the Minecraft Protocol handshake. Standard HTTP reverse proxies (like NGINX or Traefik in HTTP mode) cannot parse Minecraft packets. 
+Minecraft clients connect over TCP using the Minecraft Protocol handshake. Standard HTTP reverse proxies (like NGINX or Traefik in HTTP mode) cannot parse Minecraft packets.
 
 Carbon Panel implements a high-performance raw TCP proxy:
 1. **Handshake Parsing**: When a client initiates a connection on port `25565`, the proxy reads the initial variable-length `Handshake` packet (`0x00`).
@@ -727,6 +757,11 @@ Carbon Panel supports a distributed, multi-node topology. The architecture disti
 - **Control plane — single controller with SQLite**: the system-of-record database (users, roles, servers, tasks, node registration) remains a single SQLite file on the controller node (DESIGN.md §6). The `20260307_001_multinode_default_node` migration in `internal/db/migrations.go` backfills a `node_id` column on `servers`/`modules` so control-plane records can be bound to a specific remote node.
 - **Remote nodes are Docker Engine API endpoints**: `internal/docker/pool.go`'s `ClientPool` dials remote Docker daemons per `node_id`, with TLS client key/cert support, so server/module containers can be scheduled onto any registered node. Node registration and health are modeled by `node.proto` and served by `NodeService`.
 - **Proxy routing sync via Valkey/Dragonfly**: `internal/proxy/valkey_sync.go` implements a Valkey/Dragonfly-backed (Redis RESP protocol) pub/sub + KV layer so the proxy route table stays consistent across nodes without round-tripping through SQLite. This means the Minecraft data plane can keep routing traffic even while control-plane writes are unavailable.
+
+
+---
+
+# Source: DESIGN.md — Known limitations and HA decision
 
 #### Known limitations and HA decision
 
@@ -897,7 +932,7 @@ erDiagram
 
 ---
 
-# Source: DESIGN.md — 8. Continuous Integration & Deployment Pipeline
+# Source: DESIGN.md — 8. Continuous Integration & Deployment Pipeline (part 1)
 
 ## 8. Continuous Integration & Deployment Pipeline
 
@@ -924,6 +959,11 @@ flowchart LR
         RelDocker["Docker image + GitHub Release + Discord notify"]
     end
 ```
+
+
+---
+
+# Source: DESIGN.md — 8. Continuous Integration & Deployment Pipeline (part 2)
 
 - **`ci.yml` — Backend Test Suite**: runs on every push to `main` and every PR into `main` against **Go 1.25.0**. It runs the full backend test suite (`make test`, i.e. `go test ./...`), so CI, the Makefile, and local dev all agree on what "the test suite" means. It also runs `go vet ./...` and `golangci-lint` (scoped to changed lines via `--new-from-rev` against the PR base SHA or the previous push commit, since the codebase has a pre-existing baseline of findings that are out of scope to fix en masse).
 - **`ci.yml` — Proto Lint**: runs `buf lint` against the proto schemas.
@@ -987,7 +1027,7 @@ Accessible at:
 
 ---
 
-# Source: DESIGN.md — 10.1 Findings
+# Source: DESIGN.md — 10.1 Findings (part 1)
 
 ### 10.1 Findings
 
@@ -995,16 +1035,32 @@ Accessible at:
 `internal/rpc/server.go`'s `authInterceptor` (around line 315) checks a procedure against three maps in sequence: `rbac.PublicProcedures`, `rbac.AuthenticatedOnlyProcedures`, then `rbac.ProcedurePermissions` (defined in `internal/rbac/mapping.go`). If a procedure string is present in none of the three, the interceptor authenticates the caller and then falls straight through to `next(ctx, req)` — no resource/action check is performed at all. Concretely: any new Connect-RPC method added to a `.proto` file and wired into a handler is reachable by **any authenticated user**, regardless of role, until someone remembers to add a matching entry to `ProcedurePermissions`. There is no test in the (zero-coverage) `internal/rbac` package that asserts every registered procedure has a permission entry, so this can regress silently. This is the opposite of the "deny by default, allow what you recognize" posture generally recommended for RPC authorization interceptors — see the fail-closed pattern used by connect-rpc authorization libraries such as `connectrpc-authz-go` and `rbacconnect` (pkg.go.dev), and the general principle that the risk here is a handler being "ungated, not denied" when a permission entry is missing.
 - The route-table approach (a hand-maintained Go map keyed by procedure path string) is also a maintainability risk independent of the fail-open bug: procedure names are free-form strings with no compile-time link back to the generated Connect service interfaces, so a typo or a renamed RPC silently drops out of enforcement rather than failing to build.
 
+
+---
+
+# Source: DESIGN.md — 10.1 Findings (part 2)
+
 **2. `DockerOverrides` lets scoped operators pass capabilities, bind mounts, and AppArmor overrides straight to the Docker Engine API (high severity). `[Resolved]`**
 `internal/docker/client.go`'s `ApplyOverrides` (around line 276) applies `overrides.GetCapAdd()`, `overrides.GetVolumes()` (including arbitrary host bind-mount sources/targets), `overrides.GetDevices()`, and `overrides.GetSecurityOpt()` (which can include `apparmor:unconfined`) verbatim onto the `container.HostConfig` used to create a per-server container, with no allowlist, denylist, or validation. `DockerOverrides` is reachable through `ConfigService/UpdateServerConfig`, which RBAC scopes to `server_config.update.<server_id>` — i.e. exactly the kind of narrowly-scoped, single-server "operator" role the RBAC model (DESIGN.md §7.2) is designed to support. In the current implementation, an operator scoped to one server can potentially request `CAP_SYS_ADMIN`/`SYS_PTRACE`, mount the host filesystem into their container, or disable AppArmor confinement for it — any of which are well-documented container-breakout primitives. Combined with the fact that the Carbon Panel daemon itself holds a mounted `/var/run/docker.sock` (DESIGN.md §7.1), a breakout from a single scoped operator's container reaches a process with full Docker Engine API access, and from there the host. The blast radius of a single compromised or malicious per-server operator is therefore effectively "the whole host and every other tenant's server," which is disproportionate to the permission they were granted. `internal/docker` has 8 test files but none assert that dangerous overrides are rejected.
 - General guidance on Docker socket exposure is consistent with this: mounting `docker.sock` into a container/daemon grants the equivalent of root on the host, so the operations reachable *through* that daemon on behalf of lower-privileged users need their own allowlist — the socket access itself is not the only control point.
+
+
+---
+
+# Source: DESIGN.md — 10.1 Findings (part 3)
 
 **3. Multi-node clustering keeps a single SQLite file as the system of record; only proxy routing has been offloaded (medium severity). `[Resolved — documented in §4.4]`**
 The codebase already contains real multi-node plumbing: `internal/docker/pool.go`'s `ClientPool` dials remote Docker daemons per `node_id` (with TLS config support), and `internal/proxy/valkey_sync.go` implements a Valkey/Dragonfly-backed (Redis RESP protocol) pub/sub + KV layer so proxy route tables stay in sync across nodes without going through SQLite. However, the actual system-of-record data — users, roles, servers, tasks, node registration (see the `20260307_001_multinode_default_node` migration in `internal/db/migrations.go`, which backfills `node_id` on `servers`/`modules`) — still lives in one SQLite file on the controller node (DESIGN.md §6). Remote nodes are Docker API endpoints only; there is no replica or shard of the control-plane database. That means:
   - The controller node's SQLite file is a single point of failure for the *entire cluster's* control plane, not just one node — losing it or its disk takes down management of every node, even though the Minecraft proxy layer (via Valkey) could in principle keep routing traffic.
   - SQLite's single-writer model caps how many concurrent RPC writes (server CRUD, task scheduling, RBAC changes) the controller can absorb as node/server count grows; this is a real scaling ceiling once the cluster is large enough that control-plane writes (not proxy traffic) become the bottleneck.
   - DESIGN.md documents almost none of this: the only clustering mentions in the whole document are a UI "cluster indicator" label (§3) and one line in the proto file listing (`node.proto`, §5). The multi-node architecture that already exists in code (`ClientPool`, `valkey_sync.go`, `node_id` columns) has no corresponding architecture section.
-  - This is consistent with general guidance on SQLite at scale: SQLite remains an excellent choice for single-writer, embedded workloads, but common signals for outgrowing it are multiple processes needing concurrent writes and a need for HA/failover — both of which a multi-node *controller* implies once more than one control-plane instance is expected to be able to accept writes. Tools like `rqlite`/`dqlite` (Raft-replicated SQLite) or `Litestream` (streaming backup/PITR to object storage) are natural fits if the goal is HA and durability for the existing single-writer model without a rewrite to a client/server RDBMS; a full move to PostgreSQL is the more conventional path if genuine multi-writer/horizontal write scaling is needed.
+
+
+---
+
+# Source: DESIGN.md — 10.1 Findings (part 4)
+
+- This is consistent with general guidance on SQLite at scale: SQLite remains an excellent choice for single-writer, embedded workloads, but common signals for outgrowing it are multiple processes needing concurrent writes and a need for HA/failover — both of which a multi-node *controller* implies once more than one control-plane instance is expected to be able to accept writes. Tools like `rqlite`/`dqlite` (Raft-replicated SQLite) or `Litestream` (streaming backup/PITR to object storage) are natural fits if the goal is HA and durability for the existing single-writer model without a rewrite to a client/server RDBMS; a full move to PostgreSQL is the more conventional path if genuine multi-writer/horizontal write scaling is needed.
 
 **4. CI validates a small fraction of the backend, with no Go linter (medium severity). `[Resolved]`**
 As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `internal/scheduler`, and a filtered subset of `internal/rpc/handlers`. Thirteen of the twenty-one `internal/` packages have zero test files at all (`alias`, `auth`, `cache`, `command`, `config`, `events`, `indexers`, `metrics`, `rbac`, `rcon`, `rpc`, `webhook`, `ws`), and none of the packages that do have tests (`docker`, `proxy`, `db`, `minecraft`, `module`, `snapshot`) are exercised in CI. Given finding #1 above, `internal/rbac` — the package enforcing every authorization decision in the system — has neither test coverage nor a CI gate. There is also no `go vet`/`golangci-lint` step; `make lint` only covers proto and frontend.
@@ -1012,21 +1068,37 @@ As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `int
 **5. Frontend has no automated test coverage (medium severity). `[Resolved — baseline]`**
 `web/carbon-panel/package.json` has no Vitest, Jest, Playwright, or `@testing-library` dependency, and `ci.yml`'s frontend job only runs type-checking (`bun run check`) and a production build (`bun run build`) — neither of which exercises component behavior or catches regressions in RBAC-gated UI logic, form validation, or the WebSocket-driven realtime views.
 
+
+---
+
+# Source: DESIGN.md — 10.1 Findings (part 5)
+
 **6. CD can push a new `main` image independently of CI's result (low severity). `[Resolved]`**
 `cd.yml` triggers on the same `push` to `main` that `ci.yml` does, but the two workflows are not chained — `cd.yml` has no `needs`/`workflow_run` dependency on `ci.yml`. A backend change that fails even the narrow test scope in finding #4 can still result in a new `:latest` image being built and pushed to Docker Hub from the same commit.
 
 
 ---
 
-# Source: DESIGN.md — 10.2 Recommendations (prioritized)
+# Source: DESIGN.md — 10.2 Recommendations (prioritized) (part 1)
 
 ### 10.2 Recommendations (prioritized)
 
 *Status as of the 2026-09 resolution pass: recommendations 1–4 and the CD half of 6 are complete; the frontend-component-test half of 6 and the controller-HA decision in 5 remain open (see §4.4).*
 
+
+---
+
+# Source: DESIGN.md — 10.2 Recommendations (prioritized) (part 2)
+
 1. **Make RBAC fail closed, and add a CI gate that keeps it that way.** Change `authInterceptor` so that a procedure absent from all three maps is *rejected* (`connect.CodePermissionDenied`) rather than passed through — "deny by default, allow what you recognize." Then add a table-driven test in `internal/rbac` that walks every procedure registered in the generated Connect service handlers (reflection over the service descriptors, or a small codegen step) and asserts each one appears in exactly one of `PublicProcedures`, `AuthenticatedOnlyProcedures`, or `ProcedurePermissions`. Wire that test into `ci.yml` so a forgotten mapping entry fails the build instead of shipping. This is the single highest-leverage fix in this review: it closes a live authorization gap and makes the same class of bug structurally hard to reintroduce.
 2. **Constrain `DockerOverrides` to a safe subset before it reaches the Docker Engine API.** Introduce an explicit allowlist (or denylist of genuinely dangerous values) for `CapAdd`, `SecurityOpt`, and `Volumes.Source` in `ApplyOverrides`, and require a separate, more privileged RBAC action (e.g. a distinct `server_config.privileged_update` scoped only to superadmins) for anything outside the safe subset. At minimum, reject `CapAdd` entries outside a small known-safe set (e.g. `SYS_NICE`, `NET_BIND_SERVICE`), reject `apparmor:unconfined`/`seccomp:unconfined`, and reject bind-mount sources outside the server's own data directory. Add tests asserting dangerous overrides are rejected — `internal/docker/hardening_test.go` already exercises `ApplyOverrides` and is the natural home for this coverage.
 3. **Expand CI to cover the packages RBAC and container-isolation correctness depend on.** At minimum add `./internal/rbac/...`, `./internal/docker/...`, `./internal/auth/...`, and `./internal/proxy/...` to `ci.yml` (all but `auth` and `rbac` already have test files ready to run) — a one-line change with immediate signal, plus incentive to backfill `auth`/`rbac` tests given finding #1. Add `go vet ./...` and a `golangci-lint run` step; both are low-effort, high-signal additions to a Go CI pipeline that currently has neither.
+
+
+---
+
+# Source: DESIGN.md — 10.2 Recommendations (prioritized) (part 3)
+
 4. **Pin one Go version and reference it everywhere.** Set `go.mod`, `ci.yml`, `release.yml`, and the dev-environment docs/`.air.toml` reference to the same version (ideally via a single source of truth, e.g. `go.mod`'s directive consumed by `actions/setup-go@v5`'s `go-version-file: go.mod` input in every workflow, so there is only one place to bump).
 5. **Document the multi-node architecture that already exists, and decide deliberately whether the controller's SQLite needs HA.** Add a real "Multi-Node Clustering" section to DESIGN.md describing the current model (single controller with SQLite system-of-record + remote `ClientPool` Docker connections + Valkey-synced proxy routing) so the gap between "what's documented" and "what's built" (found in `internal/proxy/valkey_sync.go`, `internal/docker/pool.go`, and the `node_id` migration) closes. Separately, make an explicit call on controller HA: if multi-controller failover is a real near-term goal, evaluate `rqlite`/`dqlite` (Raft-replicated SQLite, minimal application changes) before a heavier move to PostgreSQL; if it isn't, `Litestream`-style continuous backup to object storage is a much cheaper way to bound data loss from the existing single-writer setup.
 6. **Chain CD to CI's result and add minimal frontend test coverage.** Add a `workflow_run`/`needs` dependency (or fold both jobs into one workflow) so `cd.yml` cannot publish an image from a commit that failed `ci.yml`. Separately, introduce Vitest + `@testing-library/svelte` for at least the RBAC-gated UI components and form validation, since the frontend currently ships with zero automated coverage of user-facing behavior.
@@ -1045,7 +1117,7 @@ As corrected in §8 above, `ci.yml` only runs tests for `internal/packwiz`, `int
 
 ---
 
-# Source: docker-compose.yml
+# Source: docker-compose.yml — services
 
 # SPDX-License-Identifier: MIT AND MPL-2.0
 # This file includes DiscoPanel material under the MIT License,
@@ -1102,7 +1174,7 @@ services:
 
 ---
 
-# Source: config.example.yaml
+# Source: config.example.yaml — server
 
 # SPDX-License-Identifier: MIT AND MPL-2.0
 # This file includes DiscoPanel material under the MIT License,
@@ -1112,12 +1184,11 @@ services:
 # If a copy of the MPL was not distributed with this file, You can obtain
 # one at https://mozilla.org/MPL/2.0/.
 
-
 # Carbon Panel Configuration File
 # This file contains all configuration options for Carbon Panel
-# 
+#
 # These can all be set via env, like we do in our docker compose example(s). For example:
-# 
+#
 # server:
 #   port: "8080"
 #
@@ -1157,6 +1228,11 @@ database:
   panel_backup: daily
   panel_backup_keep: 7
 
+
+---
+
+# Source: config.example.yaml — docker
+
 # Docker configuration
 docker:
   host: "unix:///var/run/docker.sock"
@@ -1195,7 +1271,7 @@ storage:
   # or exceed this many MiB. 0 disables. Not an xfs/project or volume quota,
   # and not the writable-layer cap above.
   world_quota_mb: 0
-  # S3-compatible offsite backup upload (MINE-138). Credentials can also come
+  # S3-compatible offsite backup upload. Credentials can also come
   # from env: CARBONPANEL_STORAGE_S3_ACCESS_KEY / CARBONPANEL_STORAGE_S3_SECRET_KEY.
   s3:
     enabled: false
@@ -1208,6 +1284,11 @@ storage:
     force_path_style: false  # needed for MinIO / path-style endpoints
     delete_local_copy: false  # remove local archive after successful upload
 
+
+---
+
+# Source: config.example.yaml — auth
+
 # Authentication configuration
 auth:
   session_timeout: 86400  # default: 24 hours
@@ -1219,7 +1300,12 @@ auth:
     enabled: true  # Enable local
     allow_registration: false  # Allow new users to register themselves via login
 
-  # OIDC authentication (standards-based confidential RP: Authorization Code + PKCE S256).
+
+---
+
+# Source: config.example.yaml — part 4
+
+# OIDC authentication (standards-based confidential RP: Authorization Code + PKCE S256).
   # Provider profiles/examples: oidc/ and docs guides for Keycloak, Authelia, Okta, authentik, Google, Discord.
   oidc:
     enabled: false
@@ -1244,6 +1330,11 @@ auth:
     # Raw claim values only apply with explicit opt-in and never grant privileged role names.
     allow_raw_claim_roles: false
     cookie_secure: false  # Set true behind a TLS-terminating proxy; forwarded headers are never trusted as proof of TLS
+
+
+---
+
+# Source: config.example.yaml — upload
 
 # Upload configuration
 upload:
@@ -1281,6 +1372,11 @@ module:
   port_range_min: 8100
   port_range_max: 8199
 
+
+---
+
+# Source: config.example.yaml — proxy
+
 # Proxy configuration - ENABLE THIS FOR MINECRAFT ROUTING
 proxy:
   enabled: true
@@ -1308,11 +1404,15 @@ proxy:
 # - Server named "modded" â†’ Connect via: modded.mc.example.com:25565
 #
 # All servers use the same port (25565) and are routed based on hostname!
-# 
+#
 # DNS Setup Required:
 # Add a wildcard DNS record: *.mc.example.com â†’ Your server's IP
 # Or add individual A records for each server subdomain
 
+
+---
+
+# Source: config.example.yaml — minecraft
 
 # Minecraft server global configuration defaults
 minecraft:
@@ -1399,7 +1499,12 @@ minecraft:
     useFlareFlags: false
     useSimdFlags: false
 
-    # Custom Resource Pack
+
+---
+
+# Source: config.example.yaml — part 8
+
+# Custom Resource Pack
     resourcePack: ""
     resourcePackSha1: ""
     resourcePackEnforce: false
@@ -1493,6 +1598,11 @@ minecraft:
     # Additional Whitelist Options
     existingWhitelistFile: "SYNC_FILE_MERGE_LIST"
     enforceWhitelist: false
+
+
+---
+
+# Source: config.example.yaml — logging
 
 # First-class world viewing (ADR 0015).
 # Empty by default: every world reports ABSENT/onboarding rather than probing a
@@ -1730,7 +1840,7 @@ decorative animation before proceeding. The stored reduced-motion preference
 
 ---
 
-# Source: docs/design-system/README.md — Component inventory
+# Source: docs/design-system/README.md — Component inventory (part 1)
 
 ## Component inventory
 
@@ -1746,6 +1856,12 @@ decorative animation before proceeding. The stored reduced-motion preference
 | Dialog | CarbonModal / CarbonConfirm | Name, focus lifecycle, keyboard support and an explicit cancellation path. Confirm irreversible actions. |
 | Navigation | CarbonShell / CarbonTabs / CarbonBreadcrumbs | Identify current location and keep navigation predictable; do not expose inaccessible actions as usable. Tab selection uses an accent bar that paints above the active tab background; tabs support arrow-key travel. |
 | Feedback | CarbonInlineLoading / CarbonSpinner / CarbonErrorState / CarbonEmptyState | Explain what happened, whether data may be stale, and the next available step. |
+
+
+---
+
+# Source: docs/design-system/README.md — Component inventory (part 2)
+
 | Pending changes | CarbonFloatingActionBar | Use one bar across a page of unsaved edits. Enable Save for eligible fields and use Save available when other drafts remain. Use Schedule changes or Add to scheduled batch for eligible deferred writes. The bar announces lifecycle refusals and skips the shake under reduced motion. |
 
 These are separate Svelte implementations, not a shared component package.
@@ -1762,9 +1878,7 @@ complete propagation or theme/accessibility conformance.
 
 ---
 
-# Source: docs/design-system/README.md — Interaction patterns
-
-## Interaction patterns
+# Source: docs/design-system/README.md — Interaction patterns (part 2)
 
 - **Navigation:** group by user goals, highlight the current destination and
   preserve a route back. Permission-aware navigation supplements server-side
@@ -1800,6 +1914,12 @@ complete propagation or theme/accessibility conformance.
 - **Destructive or expensive actions:** name the affected resource and
   consequences, require proportionate confirmation and make cancellation easy.
   Do not imply completion until the backend confirms it.
+
+
+---
+
+# Source: docs/design-system/README.md — Interaction patterns (part 3)
+
 - **Blocked actions:** refuse a gated action in one motion — shake the floating
   action bar, announce the reason politely, and toast the sections that must be
   saved or undone. Shake is reserved for that refusal; it never decorates
@@ -1852,13 +1972,6 @@ design as proof that the running applications have changed.
 ---
 
 # Source: docs/adr/0008-carbon-panel-brand-identity.md
-
-<!--
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
--->
 
 # ADR 0008 — Carbon Panel brand identity
 
@@ -1969,13 +2082,6 @@ Existing direct color literals are migration debt, not evidence of propagation.
 
 # Source: docs/research/staged-update-application.md
 
-<!--
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
--->
-
 # Staging and applying Minecraft server changes
 
 Date: 2026-10-28. Branch read: `feat/lifecycle-reliability` (includes `origin/main`). Primary sources are this tree's Go, proto, and Svelte. `docs/research/minecraft-sleep-deep-sleep.md` (2026-09-17) and `docs/runbook-sleep-baseline.md` are cited where they still match the code, and called out where this branch has moved on.
@@ -1992,14 +2098,14 @@ How can an admin stage updates to a Minecraft server's config, mods, datapacks, 
 
 ---
 
-# Source: docs/research/staged-update-application.md — 1. Staged ServerConfig records
+# Source: docs/research/staged-update-application.md — 1. Staged ServerConfig records (part 1)
 
 ### 1. Staged ServerConfig records
 
 `StagedConfigChange` is a SQLite row (`internal/db/migrations.go` auto-migrates `&StagedConfigChange{}`). The model is `internal/db/models.go` `StagedConfigChange`:
 
 - `Payload` is a JSON object of `ServerConfig` JSON names to new values. The struct comment says it is the diff against the live config at stage time, one-shot.
-- `PreviousPayload` is filled at apply time with the previous values of those keys (`Store.ApplyStagedConfigChange` in `internal/db/staged_config.go`). `RolledBackAt` records a later rollback. This is the SCH-1 snapshot described in `docs/issues/016-SCH-1-staged-config-rollback.md`.
+- `PreviousPayload` is filled at apply time with the previous values of those keys (`Store.ApplyStagedConfigChange` in `internal/db/staged_config.go`). `RolledBackAt` records a later rollback. This is the snapshot described in `docs/issues/016--staged-config-rollback.md`.
 - `ApplyMode` is only `on_restart` (`StagedApplyOnRestart`) or `scheduled` (`StagedApplyScheduled`).
 - `CronExpr` is required for `scheduled`. `ValidateCronExpr` accepts a 5-field cron expression (`internal/db/staged_config.go`).
 - `Status` constants are `staged`, `applied`, `discarded`, and `rolled_back`. Apply and rollback also write the literals `"applying"` and `"rolling_back"` as in-transaction claims. Those two strings are not `StagedStatus` constants. The claim and the config merge share one GORM transaction, so a failed apply returns the row to `staged` (`TestStagedConfigChange` corrupt-payload case in `internal/db/staged_config_test.go`).
@@ -2008,13 +2114,18 @@ How can an admin stage updates to a Minecraft server's config, mods, datapacks, 
 
 The only production caller of `StageConfigChange` is `StagedConfigHandler.handleStage` (`internal/rpc/handlers/staged_config.go`). Routes, mounted in `internal/rpc/server.go` at `/api/v1/staged-config/`:
 
+
+---
+
+# Source: docs/research/staged-update-application.md — 1. Staged ServerConfig records (part 2)
+
 | Method | Path | Store call |
 | --- | --- | --- |
-| GET | `/{serverID}/staged` | `ListStagedConfigChanges` |
-| POST | `/{serverID}/staged` | `StageConfigChange` (default mode `on_restart`) |
-| POST | `/{serverID}/staged/{id}/apply` | `ApplyStagedConfigChange` |
-| POST | `/{serverID}/staged/{id}/rollback` | `RollbackStagedConfigChange` |
-| DELETE | `/{serverID}/staged/{id}` | `DiscardStagedConfigChange` (only from `staged`) |
+| GET | `/current/staged` | `ListStagedConfigChanges` |
+| POST | `/current/staged` | `StageConfigChange` (default mode `on_restart`) |
+| POST | `/current/staged/current/apply` | `ApplyStagedConfigChange` |
+| POST | `/current/staged/current/rollback` | `RollbackStagedConfigChange` |
+| DELETE | `/current/staged/current` | `DiscardStagedConfigChange` (only from `staged`) |
 
 There is no staged-config message in `proto/`. A search of `proto/**/*.proto` for `staged` returns no matches. Auth on the HTTP handler, when any auth is enabled, checks `rbac.ResourceServerConfig`: read for GET, create for every other method. The model comment lists RBAC-gated approvals and audit linkage as remaining work. The handler does not write an activity-log event.
 
@@ -2027,7 +2138,7 @@ There is no staged-config message in `proto/`. A search of `proto/**/*.proto` fo
 
 ---
 
-# Source: docs/research/staged-update-application.md — What triggers an apply
+# Source: docs/research/staged-update-application.md — What triggers an apply (part 1)
 
 ### What triggers an apply
 
@@ -2041,6 +2152,11 @@ There is no staged-config message in `proto/`. A search of `proto/**/*.proto` fo
 
 `scheduled` rows are applied by `Scheduler.applyDueStagedConfigs`, invoked at the start of every `checkAndRunDueTasks` tick (`internal/scheduler/scheduler.go`). `ListDueScheduledStagedChanges` selects `staged` + `scheduled` rows whose first cron fire after `CreatedAt` is not after now. The tick calls `ApplyStagedConfigChange` and releases a process-local transition. It does not recreate, start, or restart. The struct comment says a scheduled change applies once, then stays `applied`. Recurring schedules are listed as remaining work.
 
+
+---
+
+# Source: docs/research/staged-update-application.md — What triggers an apply (part 2)
+
 `ConfigService.UpdateServerConfig` (`internal/rpc/services/config.go`) is a different path. It writes the live `ServerConfig` immediately. If `Server.ContainerID` is non-empty it calls `recreateContainer` in the same RPC. `CreateContainer` (`internal/docker/client.go`) builds the process environment with `buildEnvFromConfig`, which emits every `ServerConfig` field that has an `env` tag, and always sets `DUMP_SERVER_PROPERTIES=true`. A plain `RestartContainer` stops and starts the same container id. It does not read `ServerConfig`.
 
 The settings UI disables edits and save while `server.status === RUNNING` and shows "Server must be stopped to modify configuration. Changes will take effect after restart." (`server-configuration.svelte`). The RPC itself has no running-status guard: any caller that hits `UpdateServerConfig` while a container id exists recreates. Paused and deep-sleep statuses are not `RUNNING`, so the form allows save. `statusAfterContainerRecreation` (`internal/rpc/services/server.go`) keeps `deepsleep` when the replacement was not running, and maps every other non-running previous status, including `paused`, to `stopped`.
@@ -2052,11 +2168,16 @@ Auto-rollback of the rows just applied runs when recreate or the following start
 
 ---
 
-# Source: docs/research/staged-update-application.md — 2. Restart, recreate, start, stop, freeze, deep sleep, wake
+# Source: docs/research/staged-update-application.md — 2. Restart, recreate, start, stop, freeze, deep sleep, wake (part 1)
 
 ### 2. Restart, recreate, start, stop, freeze, deep sleep, wake
 
 ADR 0006 (`docs/adr/0006-idle-modes-are-data.md`, accepted 2026-10-25) says freeze and deep sleep share `idleTracker`, `idleMode`, and `idleRunner` (`internal/docker/idle.go`). The modes differ in which column opts in, the timeout, and the container action: pause/unpause versus stop/start. It explicitly did not merge those container operations.
+
+
+---
+
+# Source: docs/research/staged-update-application.md — 2. Restart, recreate, start, stop, freeze, deep sleep, wake (part 2)
 
 | Word in this code | What the function does |
 | --- | --- |
@@ -2066,6 +2187,11 @@ ADR 0006 (`docs/adr/0006-idle-modes-are-data.md`, accepted 2026-10-25) says free
 | Recreate | `RecreateContainer` (`internal/docker/client.go`): preflight ports and image, stop a running, unhealthy, or paused container, rename the old container aside, `CreateContainer` from the current `Server` and `ServerConfig`, start the replacement only when the old one was running or unhealthy. A paused container is treated as not-running, so the replacement stays stopped. `RecreateServer` always starts a stopped replacement afterward. |
 | Freeze | `HibernationManager.HibernateServer`: `PauseContainer` (Docker cgroup freeze), require Docker status `paused`, persist `StatusPaused`. `WakeServer` unpauses and persists `running`. It does not call `PrepareDeepSleepWake`. Sweep interval in `main.go` is 30s. Eligible when `Server.AutoHibernate` is set. Timeout is `IdleTimeoutMinutes`, default 10 (`HibernationManager.idleMode`). |
 | Deep sleep | `DeepSleepManager.SleepServer`: persist `StatusDeepSleep` and refresh the proxy route before the stop, set Docker restart policy to `no`, RCON `save-all` then RCON `stop`, wait, then `StopContainer` if still running. `WakeServer` runs `WakePreparer`, restores `DefaultRestartPolicy` (`on-failure`, maximum 5, `internal/docker/restart_policy_test.go`), starts, waits until Docker reports running, persists `running` and `LastStarted`. Sweep interval in `main.go` is 60s. Eligible when `AutoDeepSleep` is set. Timeout is `DeepSleepTimeoutMinutes`, default 30. |
+
+
+---
+
+# Source: docs/research/staged-update-application.md — 2. Restart, recreate, start, stop, freeze, deep sleep, wake (part 3)
 
 `docs/runbook-sleep-baseline.md` says status becomes `deepsleep` only after the container exits. `SleepServer` writes `StatusDeepSleep` before the stop so the reconciler will not treat the exit as an unexpected stop (comment in that function). The same runbook says auto-hibernate and auto-deep-sleep have no UI toggle. `web/carbon-panel/src/lib/components/server-settings.svelte` has checkboxes and timeout fields for both, and `UpdateServer` persists them without setting `needsRecreation`.
 
@@ -2078,7 +2204,7 @@ ADR 0005 (`docs/adr/0005-lifecycle-transitions.md`) is the in-process lease `doc
 
 ---
 
-# Source: docs/research/staged-update-application.md — 3. Mods, datapacks, files, properties, JVM flags, image, port, env, modules
+# Source: docs/research/staged-update-application.md — 3. Mods, datapacks, files, properties, JVM flags, image, port, env, modules (part 1)
 
 ### 3. Mods, datapacks, files, properties, JVM flags, image, port, env, modules
 
@@ -2092,8 +2218,14 @@ ADR 0005 (`docs/adr/0005-lifecycle-transitions.md`) is the in-process lease `doc
 | JVM flags | `jvmOpts` / `jvmXxOpts` / `jvmDdOpts` are `ServerConfig` fields. `applyConfigUpdates` rejects values that fail `docker.ValidateJVMOptions`. They become container env at create time. | Same as other `ServerConfig` env: recreate, not an in-place restart. |
 | Properties file | `server-configuration.svelte` labels the screen "Minecraft server environment variables". The image is told `DUMP_SERVER_PROPERTIES=true` at create. `FileService.UpdateFile` writes bytes through the node storage accessor and returns. No status check, no RCON, no recreate. | The file RPC does not restart. Whether the running JVM reloads `server.properties` is not decided in this code. |
 | Docker image, host port, memory, mod loader, MC version, extra ports, Docker overrides (including `environment` on `DockerOverrides` in `proto/carbonpanel/v1/common.proto`) | `UpdateServer` sets `needsRecreation` and calls `RecreateContainer` in the same RPC. Proxy-enabled servers cannot change port. | Recreate now. Not stageable: these are `Server` fields, not `StagedConfigChange` keys. Idle flags and timeouts on `UpdateServer` do not set `needsRecreation`. |
+
+
+---
+
+# Source: docs/research/staged-update-application.md — 3. Mods, datapacks, files, properties, JVM flags, image, port, env, modules (part 2)
+
 | Mods and plugins | `ModService.ImportUploadedMod`, `UpdateMod`, and `DeleteMod` (`internal/rpc/services/mod.go`) move or delete files under `minecraft.GetModsPath`. `GetModLoaderInfo` (`internal/minecraft/modloader.go`): vanilla has an empty mods directory and the import rejects that; Forge, NeoForge, Fabric, and Quilt use `mods/` and `.jar`; Bukkit, Spigot, Paper, Purpur, Pufferfish, and Folia use `plugins/` and `.jar`. `InspectModSide` reads Fabric/Quilt `environment` and rejects `client`. Its comment says Forge and NeoForge have no reliable equivalent, so those return `SideUnknown` and are installed anyway. | No restart and no RCON in these RPCs. |
-| Datapacks | `DatapackService.InstallDatapack`, `UploadDatapack`, and `DeleteDatapack` write or remove a zip under `GetDatapacksPath`, which is `{data}/{level}/datapacks` (default level `world`). The comment says datapacks are world data, not mods. | No restart and no reload command in `datapack.go`. |
+| Datapacks | `DatapackService.InstallDatapack`, `UploadDatapack`, and `DeleteDatapack` write or remove a zip under `GetDatapacksPath`, which is `current/current/datapacks` (default level `world`). The comment says datapacks are world data, not mods. | No restart and no reload command in `datapack.go`. |
 | Modpack file sync | `executeModpackUpdateTask` rsyncs (or copies) the git tree into `server.DataPath` before it decides whether to restart. `StageConfigUpdates` writes `.carbon-panel_modpack_staged/staged_manifest.json` and then still syncs. A search for `staged_manifest` hits that writer, the snapshot exclude list, and `modpack_update_test.go` (which expects the synced file on disk and the manifest). Restart is `RestartImmediately`, or a maintenance cron if `isWithinMaintenanceWindow` (the previous fire of that cron within 30 minutes). Graceful restart sends `say` warnings and `save-all` at the 5-second mark, then `executeRestartTask`. | Optional restart after the files are already copied. |
 | Modules | `ModuleService.CreateModule` starts a module container in the background. `UpdateModule` recreates the module container when env, volumes, memory, ports, command, uid, or gid change. | The module container, not the Minecraft server, and not via `StagedConfigChange`. |
 
@@ -2151,7 +2283,7 @@ The staged recreate inside `StartServer` calls `RecreateContainer` and, when the
 
 ---
 
-# Source: docs/research/staged-update-application.md — 8. Minecraft-specific behavior the code and the sleep docs already state
+# Source: docs/research/staged-update-application.md — 8. Minecraft-specific behavior the code and the sleep docs already state (part 1)
 
 ### 8. Minecraft-specific behavior the code and the sleep docs already state
 
@@ -2160,12 +2292,18 @@ The staged recreate inside `StartServer` calls `RecreateContainer` and, when the
 - World save before a panel stop is not one shared helper. `applyStopLadder` (`internal/docker/stop.go`) runs `rcon-cli stop` (or the injected game-stop hook), then Docker stop, waiting `StopDuration` seconds (default 60, cap 180) before SIGKILL. It does not send `save-all`. Deep sleep does send RCON `save-all` and then RCON `stop` before the Docker backstop (`SleepServer`). The modpack graceful restart sends `save-all` once, at five seconds remaining. Snapshot quiesce (`internal/snapshot/quiesce.go`) sends `save-off`, `save-all flush`, and later `save-on`. Migrate sends `save-all flush` (`migrate_transfer.go`).
 - Freeze is a paused container: RAM stays resident. The September research note and `docs/runbook-sleep-baseline.md` say a freeze makes one tick span the pause, and that Paper/Purpur need `max-tick-time=-1` and `JVM_DD_OPTS=disable.watchdog:true` or the watchdog can kill the server on resume. Those flags are operator `ServerConfig` values, not something `HibernateServer` sets. The runbook also says not to freeze while players are online. The sweep enforces that by player count. `HibernateServer` itself does not send `save-all` before `PauseContainer`.
 - Deep sleep is a stopped container. The runbook calls that zero RAM and CPU. `SleepServer` refuses a status other than `running`. The sweep will not select a server with a positive player count. Players already online therefore block the automatic transition. A direct TCP or UDP route does not carry hibernation or the activity callback, so a join that never hits `MinecraftProxy` resets the idle clock only when a later RCON or SLP sample reports players.
+
+
+---
+
+# Source: docs/research/staged-update-application.md — 8. Minecraft-specific behavior the code and the sleep docs already state (part 2)
+
 - `PAUSE_WHEN_EMPTY_SECONDS` is inside the JVM and is independent of both panel idle modes. The runbook says it pauses ticking about 60 seconds after the last player leaves, keeps RAM, and does not involve the watchdog.
 
 
 ---
 
-# Source: docs/research/staged-update-application.md — What is explicitly absent
+# Source: docs/research/staged-update-application.md — What is explicitly absent (part 1)
 
 ## What is explicitly absent
 
@@ -2183,6 +2321,12 @@ Searches below were run on this branch. "No matches" means the search returned n
 - `RecreateServer` does not apply `on_restart` rows.
 - The modpack manifest is not an apply queue. Nothing reads `staged_manifest.json` except the test that checks it was written. The file sync always follows the write.
 - `knowledge/` does not describe staging. A search of `knowledge/**/*.md` for `staged`, `StageConfig`, and `on_restart` returns no matches. `knowledge/architecture/scheduler.md` lists cron and start, stop, restart, and backup. `knowledge/operations/deep-sleep.md` points at `freezer.go`, `sleep.go`, `idle.go`, and the sleep runbooks. `knowledge/operations/lifecycle-journal.md` describes the operation lock and does not mention staged config. `knowledge/glossary/terms.md` does not define a staged change or an idle mode.
+
+
+---
+
+# Source: docs/research/staged-update-application.md — What is explicitly absent (part 2)
+
 - The September research note's "hibernation unwired" and "autopause env still passed through" claims are not true of this branch (`main.go` wiring; no `ENABLE_AUTOPAUSE` in `*.go`). The runbook's "no UI toggle" and "deepsleep status only after exit" sentences do not match `server-settings.svelte` and `SleepServer`.
 
 
@@ -2206,11 +2350,16 @@ Searches below were run on this branch. "No matches" means the search returned n
 
 ---
 
-# Source: docs/research/staged-update-application.md — Implications for a later plan
+# Source: docs/research/staged-update-application.md — Implications for a later plan (part 1)
 
 ## Implications for a later plan
 
 These are consequences of the paths above, not a design.
+
+
+---
+
+# Source: docs/research/staged-update-application.md — Implications for a later plan (part 2)
 
 - An admin can record a `ServerConfig` diff during deep sleep or freeze without the stage call waking the server, because that call does not touch Docker. Publishing that diff into the running or stopped container is a different call, and today only the `on_restart` apply sites recreate.
 - A cron fire of a `scheduled` row changes the database while the existing container keeps the environment it was created with. A later stop/start restart does not reload that environment. Deep-sleep wake recreates only for pending `on_restart` rows. Freeze wake does not recreate at all.
@@ -2224,7 +2373,7 @@ These are consequences of the paths above, not a design.
 
 ---
 
-# Source: docs/research/staged-update-application.md — Implementation note
+# Source: docs/research/staged-update-application.md — Implementation note (part 1)
 
 ## Implementation note
 
@@ -2232,9 +2381,14 @@ These are consequences of the paths above, not a design.
 
 On `feat/stage-content-files`, `ImportUploadedMod`, `UploadDatapack`, `InstallDatapack`, `UpdateFile`, and `DeleteFile` accept `stage=true`. Install and replace bytes are written through node storage at `.carbon-panel/staged/<id>/`. The live mods directory, datapacks directory, world, and server status stay as they are, including while the server is frozen or in deep sleep. A staged delete records the path and does not remove the live file. Discard removes the staged bytes. Client-only jars and non-datapack archives are rejected before a staged file is kept. A remote node without reachable storage refuses the stage. The sentences above that say mods, datapacks, and files land on the live tree describe the code before this branch.
 
-On `feat/stage-apply-window`, the scheduler publishes an open batch when its UTC timestamp has passed, including a timestamp missed while the panel was down, or when the stored idle stretch reaches its minutes with zero players. A missing player-count provider does not start or fire that stretch. An incidental restart publishes only a next-restart batch. Deep sleep does not start the JVM. Running and frozen servers are restarted once, after `save-all` when the server is running and RCON accepts it. A failed publish restores the previous files and config. Modpack and module updates are still outside the batch (OSS-287).
+On `feat/stage-apply-window`, the scheduler publishes an open batch when its UTC timestamp has passed, including a timestamp missed while the panel was down, or when the stored idle stretch reaches its minutes with zero players. A missing player-count provider does not start or fire that stretch. An incidental restart publishes only a next-restart batch. Deep sleep does not start the JVM. Running and frozen servers are restarted once, after `save-all` when the server is running and RCON accepts it. A failed publish restores the previous files and config. Modpack and module updates are still outside the batch.
 
 On `feat/stage-batch-ui`, the server configuration screen lists the open batch, discards one item or the whole batch, and sends the chosen window with a staged config save: next restart, a UTC timestamp taken from the admin's local time, or a number of idle minutes.
+
+
+---
+
+# Source: docs/research/staged-update-application.md — Implementation note (part 2)
 
 On `feat/stage-modpack-batch`, a modpack task with `stage_into_batch` copies the fetched tree into the open batch and does not write the live pack or restart. A module config or container-spec change can join that same batch and leaves the live module row alone until the window. The window still publishes the rest of the batch once. A task or module update that does not ask to stage keeps the immediate behavior.
 
@@ -2245,17 +2399,9 @@ On `codex/stable-220-scheduling-flow`, the Configuration form has no scheduling 
 
 # Source: docs/research/minecraft-sleep-deep-sleep.md
 
-<!--
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
--->
-
-
 # Sleep vs Deep Sleep for Minecraft servers — research + proposal
 
-Date: 2026-09-17. Context: DiscoPanel `autopause` wake-loop log + carbon-panel `MINE-18` cgroup-freezer hibernation (`internal/docker/freezer.go`, `internal/proxy/minecraft.go`).
+Date: 2026-09-17. Context: DiscoPanel `autopause` wake-loop log + carbon-panel  cgroup-freezer hibernation (`internal/docker/freezer.go`, `internal/proxy/minecraft.go`).
 
 
 ---
@@ -2272,7 +2418,7 @@ Date: 2026-09-17. Context: DiscoPanel `autopause` wake-loop log + carbon-panel `
 
 ---
 
-# Source: docs/research/minecraft-sleep-deep-sleep.md — 1. What the DiscoPanel log is actually showing
+# Source: docs/research/minecraft-sleep-deep-sleep.md — 1. What the DiscoPanel log is actually showing (part 1)
 
 ## 1. What the DiscoPanel log is actually showing
 
@@ -2290,10 +2436,21 @@ Plus the screenshot: `MEMORY 1.92 / 2.0 GB, 96.0% used` while "paused", `CPU 0.2
 
 Diagnosis, confirmed against itzg upstream docs/discussions:
 
+
+---
+
+# Source: docs/research/minecraft-sleep-deep-sleep.md — 1. What the DiscoPanel log is actually showing (part 2)
+
 1. **Wake happens on any TCP knock, including server-list pings and internet scanners.** itzg autopause wakes via `knockd` at the network-interface level (`AUTOPAUSE_KNOCK_INTERFACE`, default `eth0`); the knocked timeout (`AUTOPAUSE_TIMEOUT_KN`, default 120s) exists precisely because "knocking of the port (e.g. by the main menu ping)" is a known false-wake source. A public 25565 receives constant background scanning, so pause → knock → pause loops every ~2 min forever. A parallel upstream report (#3873, GTNH + `itzg/minecraft-server:java25`) shows the identical loop shape and concludes autopause "wakes the server on any inbound TCP activity, including unauthenticated status/handshake probes, even when no player actually joins", making it "ineffective for publicly exposed servers".
 2. **`Can't keep up! N ticks behind` on every resume is inherent to STOP/freeze.** itzg docs state pausing "causes a single tick to take as long as the process is stopped", so the watchdog must be disabled (`MAX_TICK_TIME=-1`, and `-Ddisable.watchdog=true` / `JVM_DD_OPTS=disable.watchdog:true` on Paper). The shrinking-then-growing behind-values in the log (12275ms → 9641ms → 14379ms sawtooth) are the wall-clock debt accumulated while frozen being observed on unfreeze.
 3. **RAM never drops because freezer/SIGSTOP cannot free RAM.** `docker pause` (cgroup freezer v1 `freezer.subsystem` / v2 `cgroup.freeze`) only stops scheduling threads so quiesced tasks can be checkpointed; pages stay resident. Swap-out happens only under host memory pressure, slowly. So `1.92/2.0 GB` while paused is expected, not a bug.
 4. **The pre-pause `Rcon: Saved the game` line is the autopause flush, not the waker.** In #3873 the maintainer clarifies "Rcon is used immediately before pausing to flush the world data to disk" — the reporter saw `Rcon connection from: /::1` + `Saved the world` immediately before each pause. If panel-side RCON polling (`list`, `save-all`) runs against a frozen JVM it can additionally look like "activity" to naive idle detectors.
+
+
+---
+
+# Source: docs/research/minecraft-sleep-deep-sleep.md — 1. What the DiscoPanel log is actually showing (part 3)
+
 5. **`pause-when-empty` deprecation context.** itzg docs now state: "As of 1.21.2 it is not recommended to use this feature since Minecraft server natively auto-pauses when the server is empty… configured via `PAUSE_WHEN_EMPTY_SECONDS`". Carbon-panel still passes the old `ENABLE_AUTOPAUSE/AUTOSTOP` env set through (`internal/db/models.go:261-274`, `internal/rpc/services/config.go:609-614`) — running both layers invites stop→start→freeze flapping ("auto-stop servers keep restarting" symptom: a stopped container that still has a proxy route + a watchdog that sees "no ping response" as "should start", or overlapping autostop/autopause timers fighting).
 
 
@@ -2571,15 +2728,7 @@ Finished rows are deleted after 30 days. A row that still holds a lock is kept.
 
 # Source: docs/runbook-sleep-baseline.md
 
-<!--
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
--->
-
-
-# Sleep baseline runbook — pause-when-empty + freeze watchdog (MINE-119)
+# Sleep baseline runbook — pause-when-empty + freeze watchdog
 
 
 ---
@@ -2621,9 +2770,9 @@ Background: `docs/research/minecraft-sleep-deep-sleep.md`.
 
 ---
 
-# Source: docs/runbook-sleep-baseline.md — Deep sleep (MINE-121, opt-in per server)
+# Source: docs/runbook-sleep-baseline.md — Deep sleep (opt-in per server)
 
-## Deep sleep (MINE-121, opt-in per server)
+## Deep sleep (opt-in per server)
 
 Zero RAM/CPU idle: the container is fully stopped, the proxy retains the
 route and serves a cached MOTD (`Server is asleep - join to wake it up!`,
@@ -2641,16 +2790,16 @@ the loading MOTD meanwhile).
 - Wake: container start → Docker running → status `running` → route refresh
   → proxy SLP gate → relay. The reconciler treats `deepsleep` as stable and
   never heals it; `stopped` still means "operator-stopped, no route".
-- Slow/modded boots past ~25s need Tier-B limbo hold (MINE-123); Tier A
+- Slow/modded boots past ~25s need Tier-B limbo hold; Tier A
   covers vanilla/Paper. On hold timeout the client gets a Login Disconnect
   message ("still waking up, join again") instead of a bare hangup.
 
 
 ---
 
-# Source: docs/runbook-sleep-baseline.md — Tier-B limbo: deferred, with trigger criteria (MINE-123)
+# Source: docs/runbook-sleep-baseline.md — Tier-B limbo: deferred, with trigger criteria
 
-## Tier-B limbo: deferred, with trigger criteria (MINE-123)
+## Tier-B limbo: deferred, with trigger criteria
 
 A Velocity+Limbo sidecar (LimboAutoServer pattern) would hold logins past
 the ~30s client timeout for slow boots, but costs an always-on JVM (~300MB
@@ -2665,9 +2814,9 @@ plug in (hold there instead of hang up).
 
 ---
 
-# Source: docs/runbook-sleep-baseline.md — Anti-flap (MINE-122)
+# Source: docs/runbook-sleep-baseline.md — Anti-flap
 
-## Anti-flap (MINE-122)
+## Anti-flap
 
 - **Restart policy is `on-failure:5`, not `unless-stopped`.** Docker
   resurrects every clean exit (code 0) under `unless-stopped` — operator
@@ -2783,7 +2932,7 @@ make snapshot-panel-db
 `make snapshot-panel-db` uses those same defaults, so it is only correct when
 `database.path` is `./data/carbon-panel.db`.
 
-The script writes `carbon-panel-db-<UTC timestamp>.sqlite` **beside** the data
+The script writes `carbon-panel-db-.sqlite` **beside** the data
 directory (sibling of `data/`, not inside it). Worlds, backups and other bind
 mounts are not read or written.
 
@@ -2954,7 +3103,7 @@ Or with Python 3's built-in `sqlite3` module (no CLI install needed):
 
 ```sh
 python3 - /path/to/snapshot.sqlite <<'PY'
-import sqlite3, sys
+
 from pathlib import Path
 path = Path(sys.argv[1])
 if not path.is_file() or path.stat().st_size == 0:
@@ -2984,7 +3133,7 @@ automatically at the next backup.
 
 # Source: docs/deep-sleep-tier-b.md
 
-# Deep sleep Tier-B limbo hold (MINE-120)
+# Deep sleep Tier-B limbo hold
 
 Optional. Only if modded boots exceed the 30s Java client timeout. Uses a shared
 Velocity+Limbo hold (LimboAutoServer pattern) that completes login at the proxy
@@ -2995,21 +3144,9 @@ and parks players until the backend is ready. Tier A (current) remains default.
 
 # Source: docs/carbon-panel/src/content/docs/api.mdx
 
----
-title: API Reference
-description: Interactive Carbon Panel API documentation powered by Scalar.
-tableOfContents: false
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# API Reference
 
+Interactive Carbon Panel API documentation powered by Scalar.
 
 This spec is auto-generated from the protobuf definitions and stays in sync with the latest release.
 
@@ -3032,31 +3169,27 @@ This spec is auto-generated from the protobuf definitions and stays in sync with
   }
 `}</style>
 
-<div class="api-frame-wrapper">
   <iframe src="/api-reference.html" title="Carbon Panel API Reference"></iframe>
-</div>
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/changelog.md
 
----
-title: Changelog
-description: Release history for Carbon Panel.
----
+# Changelog
+
+Release history for Carbon Panel.
 
 # Changelog
 
 See the project [CHANGELOG.md](https://github.com/carbon-mine/carbonpanel/blob/main/CHANGELOG.md) for the full release history.
 
-:::note[Versioned documentation]
+**Versioned documentation:**
 Published `/docs/` and `/docs/versions/<version>/` pages are built from the exact
 peeled commit named in the shared version index; this working-tree changelog is
 a development preview only. `v3.0.0-beta.4` is an excluded upstream name collision (not a Carbon Panel release) and `v1.0.38` is excluded because its
 local and authoritative remote tag ancestry differ. The verified stable is
 `1.0.40` (`v1.0.40`).
-:::
 
 
 ---
@@ -3110,23 +3243,9 @@ local and authoritative remote tag ancestry differ. The verified stable is
 
 # Source: docs/carbon-panel/src/content/docs/configuration.mdx
 
----
-title: Configuration
-description: Carbon Panel settings, config files, and environment variables.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Configuration
 
-
-import YamlExample from '../../components/YamlExample.astro';
-import configExample from '../../../../../config.example.yaml?raw';
+Carbon Panel settings, config files, and environment variables.
 
 
 ---
@@ -3185,7 +3304,7 @@ Add the override to your existing list of environment values. In bridge mode, al
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults
+# Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults (part 1)
 
 ## Settings to review before changing defaults
 
@@ -3200,6 +3319,12 @@ Add the override to your existing list of environment values. In bridge mode, al
 | `auth.session_timeout`, `upload.session_ttl` | Session timeout is in seconds. Upload session TTL is in minutes. Upload sizes are in bytes. |
 | `security.allow_private_archive_egress` | Enable only for a trusted LAN archive host and a destination on a configured node. Loopback and link-local targets stay blocked. |
 | `provider_egress_proxy_url` | Routes Modrinth, Hangar and CurseForge requests handled by the provider clients through an explicit proxy. See the [provider proxy decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0043-egress-policy-enforcement.md#addendum--explicit-proxy-egress-oss-493) for its scope. |
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults (part 2)
+
 | `minecraft.reset_global` | Listed Minecraft defaults apply when the global settings are created. Set this only if you intend to replace existing global defaults. |
 
 For world renderer settings, see the [renderer configuration boundary](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0015-world-viewing-renderer-proxy.md). Keep the renderer on the node or loopback and publish the panel URL.
@@ -3215,32 +3340,14 @@ For sign-in, start with [OIDC administrator linking](/guides/oidc/admin-linking/
 
 The reference file includes settings for several deployment modes. Copy the keys you need and keep the defaults for the rest.
 
-<details>
-<summary>Show the full configuration example</summary>
-
-<YamlExample code={configExample} title="config.example.yaml" />
-
-</details>
-
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/contributing.md
 
----
-title: Contributing
-description: Build, test and submit changes to Carbon Panel.
----
-<!--
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
--->
+# Contributing
 
+Build, test and submit changes to Carbon Panel.
 
 Carbon Panel is an open-source project. Contributions, bug reports and
 documentation fixes are welcome.
@@ -3267,7 +3374,7 @@ documentation fixes are welcome.
 | Path | Contents |
 | --- | --- |
 | `cmd/`, `internal/`, `pkg/` | Go backend: RPC services, Docker runtime, storage, scheduler, proxy. |
-| `proto/` | Protobuf definitions and the generated Connect surface. |
+| `proto/` | Protobuf definitions. The Go and TypeScript code is generated from them. |
 | `web/carbon-panel/` | SvelteKit console (Svelte 5, Bun, Carbon design tokens). |
 | `landing/`, `docs/` | Website and documentation sources. |
 | `knowledge/` | Agent-facing context base. |
@@ -3280,34 +3387,22 @@ documentation fixes are welcome.
 
 ## Build and verify
 
-Run the narrowest check while iterating, then every affected surface before
-opening a pull request.
-
-```bash
-go build ./...
-go vet ./...
-make test
-
-cd web/carbon-panel
-bun install --frozen-lockfile
-bun run check
-bun run test
-```
+Run the narrowest check while iterating, then the checks for every area you
+changed before opening a pull request.
+[CONTRIBUTING.md](https://github.com/carbon-mine/carbonpanel/blob/main/CONTRIBUTING.md#checks-to-run)
+lists them by area, including the Go and console lint that CI runs.
 
 Build the embedded console before producing a binary:
 
 ```bash
+(cd web/carbon-panel && bun install --frozen-lockfile)
 bash scripts/web-build.sh
 go build -o carbon-panel ./cmd/carbon-panel
 ```
 
-Protobuf changes also need `make proto` and `make proto-lint`. The knowledge
-base has its own lint:
-
-```bash
-make knowledge-index
-make knowledge-lint
-```
+After changing protobuf definitions, run `make proto` to regenerate the code. It
+needs Docker and the console dependencies installed above. After changing
+`knowledge/`, run `make knowledge-index` to regenerate its indexes.
 
 
 ---
@@ -3346,9 +3441,7 @@ across unrelated checkouts. Test the launcher with `bun test scripts/dev.test.ts
 - Container privileges stay at what the server image needs, including operator
   overrides.
 - Configuration instead of machine-specific paths or addresses.
-- Compose, Docker, Helm, Terraform and release documentation updated when their
-  behavior changes. OSS does not currently ship Helm or Terraform; see
-  `docs/deployment-modes.md`.
+- Compose, Docker and release documentation updated when their behavior changes.
 
 
 ---
@@ -3360,18 +3453,45 @@ across unrelated checkouts. Test the launcher with `bun test scripts/dev.test.ts
 - Stable architectural decisions go in `docs/adr/`; user-facing operations go in
   `docs/`.
 - Agent-facing context lives in `knowledge/`. Update the governing concept in the
-  same commit as a behavior change, then run the knowledge lint.
-- The published documentation under `docs/carbon-panel/src/content/docs/` is
-  pinned to an application commit in `docs/website-source.json`. The site build
-  takes most documentation content from that commit and the presentation from
-  the current branch, so a content change needs the pin advanced by a
-  maintainer. Website changes are validated with:
+  same commit as a behavior change, then run `make knowledge-lint`.
+- The site takes most pages under `docs/carbon-panel/src/content/docs/` from an
+  application commit and the presentation from the current branch. `/docs/`
+  follows the Stable release and `/docs/nightly/` the Nightly build, so an edit
+  usually appears on each when that channel next moves to a commit that includes
+  it.
+
+Validate changes to the website or this docs site with the commands below. The
+[publishing guide](https://github.com/carbon-mine/carbonpanel/blob/main/docs/website-publishing.md#build-and-verify)
+lists the tools they need.
 
 ```bash
-python3 -m unittest scripts.test_website scripts.test_landing_page scripts.test_design_system_page
+python3 -m unittest scripts.test_website scripts.test_version_contract scripts.test_maintained_guides scripts.test_landing_page scripts.test_design_system_page
+python3 scripts/version_bump.py prepare --check
 python3 scripts/build_website.py
 python3 scripts/check_website.py
 ```
+
+By default the build uses the commits recorded in `docs/website-source.json`, so
+it does not render most page edits. CI runs a few more checks, listed in
+[docs.yml](https://github.com/carbon-mine/carbonpanel/blob/main/.github/workflows/docs.yml).
+
+Because it uses those commits, a broken link in an edited page can pass these
+commands and **Website Checks**. Preview the edit with the development server,
+which needs a copy of the version index:
+
+```bash
+cd docs/carbon-panel
+npm ci
+mkdir -p src/generated
+cp ../version-index.json src/generated/
+npm run dev
+```
+
+Open <http://localhost:4321/docs/> and follow each link you changed. A missing
+page shows a 404, but a missing section does not, so check that the link lands on
+the right heading. Write links to other pages without `/docs/`, as in `/api/`:
+publishing adds the prefix, so `/docs/api/` works in the preview and breaks on
+the site. Do not commit `src/generated/`.
 
 
 ---
@@ -3381,9 +3501,15 @@ python3 scripts/check_website.py
 ## Pull requests
 
 - Keep commits focused and use an imperative subject line.
-- Say what changed for users and how you verified it.
-- Let CI finish; backend, frontend, prototype and website checks all gate the
-  merge.
+- Fill in the template. Say what changed for users and how you verified it.
+- Let CI finish. **Merge Queue Gate** is the only required status check on
+  `main`. It covers the backend, console, protobuf, landing page and knowledge
+  jobs, among others.
+- Changes to the website, this docs site and some console files also start
+  **Website Checks**. It is not part of the gate, so check its result yourself.
+
+[CONTRIBUTING.md](https://github.com/carbon-mine/carbonpanel/blob/main/CONTRIBUTING.md)
+covers pull request size, review and the merge queue.
 
 
 ---
@@ -3401,35 +3527,27 @@ from the DiscoPanel project remain under the MIT License; see `LICENSE` and
 
 # Source: docs/carbon-panel/src/content/docs/faq.mdx
 
----
-title: FAQ
-description: Frequently asked questions.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# FAQ
 
+Frequently asked questions.
 
 Quick answers for installing, updating and operating Carbon Panel.
 
-<details>
-  <summary>How do I update Carbon Panel?</summary>
 
-  <details>
-    <summary>Docker Compose</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I update Carbon Panel? — Docker Compose
+
+### How do I update Carbon Panel? — Docker Compose
 
 Use the [Compose upgrade steps](/getting-started/docker-compose/#upgrade-the-image) to snapshot the controller database and recreate the panel with the image selected in your Compose file. Keep your data and backup bind mounts. If you built a local image, see [Building from source](/getting-started/build-from-source/) before switching your image reference.
 
-  </details>
 
-  <details>
-    <summary>Proxmox (existing guest, first-party script)</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I update Carbon Panel? — Proxmox (existing guest, first-party script)
+
+### How do I update Carbon Panel? — Proxmox (existing guest, first-party script)
 
 If you installed the controller inside an existing Proxmox guest using Carbon Panel's [first-party installer script](/getting-started/proxmox/), run from the guest in the directory that holds the script:
 
@@ -3443,25 +3561,30 @@ sudo bash install-carbon-panel.sh update --dir /opt/carbon-panel
 
 For a prepared Debian 13 system CT, verify the archive with `sha256sum -c carbonpanel-controller-ct.tar.zst.sha256`, then create an unprivileged CT with `--ostype debian`, `nesting` and `keyctl` enabled. The `carbon-panel-ct-firstboot.service` unit installs the controller and pins the Stable image digest from the release receipt/manifest in `compose.yml`; check readiness with `docker compose -f /opt/carbon-panel/compose.yml ps carbon-panel`. To change that pin, back up `compose.yml`, edit its image value to the newly verified digest, then run the bundled `/usr/local/share/carbon-panel/install-carbon-panel.sh update --dir /opt/carbon-panel` — the updater itself preserves the existing compose file. The CT assets are attached to the matching Stable product release; see the [Proxmox guide](/getting-started/proxmox/) for the exact archive/checksum links, the receipt command, full commands and a VM-isolation note.
 
-  </details>
 
-  <details>
-    <summary>Source or prebuilt binary</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Source or prebuilt binary
+
+### Source or prebuilt binary
 
 Follow the [binary upgrade steps](/getting-started/prebuilt-binaries/#keep-your-data-during-upgrades) to snapshot and verify the configured database. Then stop the panel, replace the binary, and restart from the same working directory. See [Building from source](/getting-started/build-from-source/) if you build your own executable.
 
-  </details>
-</details>
 
-<details>
-  <summary>I'm using host networking but something is already on port 8080. How do I change the port?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — I'm using host networking but something is already on port 8080. How do I change the port?
+
+### I'm using host networking but something is already on port 8080. How do I change the port?
 
 Set `CARBONPANEL_SERVER_PORT=8081` in the Compose service or set `server.port` to `"8081"` in your configuration file. Recreate the panel with `docker compose up -d --force-recreate carbon-panel` and open port 8081 on the Docker host. For bridge deployments, see [Choose a network mode](/getting-started/docker-compose/#choose-a-network-mode).
 
-</details>
 
-<details>
-  <summary>How do I set up the proxy for my servers?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I set up the proxy for my servers?
+
+### How do I set up the proxy for my servers?
 
 Enable the proxy block in `config.yaml`, point `base_url` at your domain, and add a wildcard DNS record for it. Each server then gets `<server-name>.<base_url>` on the proxy port, which you can change on its **Routing** tab.
 
@@ -3474,81 +3597,105 @@ proxy:
 
 See [Proxy routing](/guides/proxy-routing/) for DNS, transfers, rate limiting and troubleshooting.
 
-</details>
 
-<details>
-  <summary>How do I add datapacks, resource packs or shaders to a modpack?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I add datapacks, resource packs or shaders to a modpack?
+
+### How do I add datapacks, resource packs or shaders to a modpack?
 
 Open the pack in [Modpack Studio](/guides/modpack-studio/) and use the **Datapacks**, **Resource Packs** or **Shaders** tab. Each tab can search Modrinth, take a direct URL, or accept an uploaded archive. Installed entries expose the full packwiz option set: side, pin, optional, default and description.
 
 To install a datapack into one server without a pack, use the server's **Datapacks** tab instead. See [Server datapacks](/guides/server-datapacks/).
 
-</details>
 
-<details>
-  <summary>What is the difference between sync and bake when deploying a pack?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — What is the difference between sync and bake when deploying a pack?
+
+### What is the difference between sync and bake when deploying a pack?
 
 - **Sync** sets `PACKWIZ_URL` on the server; the server image fetches the pack on every start. Mods, datapacks, resource packs, shaders and overrides all arrive, and `side` is honored.
 - **Bake** downloads the pack into the server's data directory. Mods go to `mods/` and datapacks to `<world>/datapacks/`. Client-side content is not written to the server.
 
 See [Deploy to a server](/guides/modpack-studio/#deploy-to-a-server).
 
-</details>
 
-<details>
-  <summary>Why did CurseForge export refuse to build?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Why did CurseForge export refuse to build?
+
+### Why did CurseForge export refuse to build?
 
 CurseForge manifests need numeric project and file IDs. If any mod or content entry has no CurseForge ID, Carbon Panel refuses instead of shipping a partial pack and lists every item it cannot carry. Remove those entries or export as `.mrpack`, packwiz or an instance archive, which do not need CurseForge IDs.
 
-</details>
 
-<details>
-  <summary>Why does my empty server freeze or stop?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Why does my empty server freeze or stop?
+
+### Why does my empty server freeze or stop?
 
 That is the sleep configuration on the server's **Settings** page. **Freeze on Idle** suspends the container in memory; **Deep Sleep on Idle** stops it and releases the memory. Both wake on a player join through the proxy. Disable the option or raise the timeout if you want the server to stay up. See [Sleep and wake](/guides/sleep-and-wake/).
 
-</details>
 
-<details>
-  <summary>How do I back up my servers?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I back up my servers?
+
+### How do I back up my servers?
 
 Create a **Backup** task in your server's Tasks tab. It archives your world data on a schedule (safely, even while the server is running) and prunes old backups based on the retention rules you set. See the [Server Backups guide](/guides/backups/) for full details, including how to restore.
 
-</details>
 
-<details>
-  <summary>How do I get an API key from Curseforge?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I get an API key from Curseforge?
+
+### How do I get an API key from Curseforge?
 
 Go to https://console.curseforge.com/#/api-keys
 
-</details>
 
-<details>
-  <summary>Why can't I change my RAM allocation in the server JVM config?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Why can't I change my RAM allocation in the server JVM config?
+
+### Why can't I change my RAM allocation in the server JVM config?
 
 RAM maximums are adjusted via the Memory field in the overview section. It is done this way so that the minecraft docker container can have some amount of RAM available to handle all the other things it needs to do other than just run a minecraft server. The JVM allocation is then computed from the Memory value it is given to have enough space.
 
-</details>
 
-<details>
-  <summary>Where do I find my logs?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Where do I find my logs?
+
+### Where do I find my logs?
 
 In Settings → Logs.
 
-</details>
 
-<details>
-  <summary>I'm using Simple Voice Chat or Square/Dynmap and I want to expose that port. How do I do that?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — I'm using Simple Voice Chat or Square/Dynmap and I want to expose that port. How do I do that?
+
+### I'm using Simple Voice Chat or Square/Dynmap and I want to expose that port. How do I do that?
 
 This is best done using the 'Additional Ports' section of the overview tab of the server you want to adjust. At current there is no reverse proxy built into Carbon Panel for these, but Simple Voice Chat does have its own implementation that you should check out.
 
-</details>
 
-<details>
-  <summary>How do I stop Carbon Panel from updating my servers?</summary>
+---
 
-  <details>
-    <summary>Curseforge</summary>
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I stop Carbon Panel from updating my servers?
+
+### How do I stop Carbon Panel from updating my servers?
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I stop Carbon Panel from updating my servers? — Curseforge
+
+### How do I stop Carbon Panel from updating my servers? — Curseforge
 
 Jump to the Curseforge config options of the desired server and edit the `CF_URL`, `CF_FILE_ID`, or `CF_FILENAME_MATCHER` fields to pin a specific version.
 
@@ -3559,21 +3706,28 @@ For example, to pin ATM10 to v2.42:
 
 More info in the [itzg/docker-minecraft docs](https://docker-minecraft-server.readthedocs.io/en/latest/).
 
-  </details>
 
-  <details>
-    <summary>Modrinth</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — How do I stop Carbon Panel from updating my servers? — Modrinth
+
+### How do I stop Carbon Panel from updating my servers? — Modrinth
 
 Refer to the [itzg/docker-minecraft docs](https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/mod-platforms/modrinth-modpacks/#modpack-version).
 
-  </details>
-</details>
 
-<details>
-  <summary>Carbon Panel keeps deleting the mods I upload. How do I stop it?</summary>
+---
 
-  <details>
-    <summary>Curseforge</summary>
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Carbon Panel keeps deleting the mods I upload. How do I stop it?
+
+### Carbon Panel keeps deleting the mods I upload. How do I stop it?
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Carbon Panel keeps deleting the mods I upload. How do I stop it? — Curseforge
+
+### Carbon Panel keeps deleting the mods I upload. How do I stop it? — Curseforge
 
 If you're uploading a new mod, you can do it via:
 
@@ -3583,45 +3737,59 @@ If you're uploading a new mod, you can do it via:
 
 Both options are configured in the **Docker Container Overrides** section of the Overview tab. They are not currently exposed in the normal config options but are useful nonetheless.
 
-  </details>
 
-  <details>
-    <summary>Modrinth</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Carbon Panel keeps deleting the mods I upload. How do I stop it? — Modrinth
+
+### Carbon Panel keeps deleting the mods I upload. How do I stop it? — Modrinth
+
     Check [here](https://docker-minecraft-server.readthedocs.io/en/latest/types-and-platforms/mod-platforms/modrinth-modpacks/).
-  </details>
-</details>
 
-<details>
-  <summary>Failed to start server: [failed_precondition] ... etc</summary>
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Failed to start server: [failed_precondition] ... etc
+
+### Failed to start server: [failed_precondition] ... etc
 
 This is usually a permissions issue. Carbon Panel runs Minecraft server containers as `PUID:GID 1000:1000` by default, so if that user/group doesn't have access to Carbon Panel's install directory, you'll hit this error. Use `ls -la` to check permissions, `chown` to change ownership, and `chmod` to adjust permissions.
 
-</details>
 
-<details>
-  <summary>Issues related to Fuego, Curseforge API, or download errors in the server console</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Issues related to Fuego, Curseforge API, or download errors in the server console
+
+### Issues related to Fuego, Curseforge API, or download errors in the server console
 
 These are likely not something we can help with. Either your DNS isn't working properly, Curseforge's API is having issues, or your connection to Curseforge is otherwise blocked (e.g. by a firewall).
 
-</details>
 
-<details>
-  <summary>My curseforge API key isn't working.</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — My curseforge API key isn't working.
+
+### My curseforge API key isn't working.
 
 Sometimes it takes a day or two for the key to start working in Carbon Panel when it works fine via curl or Postman. Sometimes it helps remaking the key once or twice too.
-</details>
 
-<details>
-  <summary>Carbon Panel ran out of memory or failed when uploading a file</summary>
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Carbon Panel ran out of memory or failed when uploading a file
+
+### Carbon Panel ran out of memory or failed when uploading a file
 
 Try uploading the file using `scp` or `ftp` to move it directly into the folder it needs to be in.
 
 **Make sure the file has the right permissions so Carbon Panel can read and write to it.**
 
-</details>
 
-<details>
-  <summary>Does Carbon Panel have a widget?</summary>
+---
+
+# Source: docs/carbon-panel/src/content/docs/faq.mdx — Does Carbon Panel have a widget?
+
+### Does Carbon Panel have a widget?
 
 Yep! We have a Glance widget. It's in the community repo but not yet merged at time of writing.
 
@@ -3629,26 +3797,14 @@ Yep! We have a Glance widget. It's in the community repo but not yet merged at t
 
 See the community widget link above for its current appearance and setup instructions.
 
-</details>
-
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/getting-started/build-from-source.mdx
 
----
-title: Building from Source
-description: Build Carbon Panel from source code.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Building from Source
+
+Build Carbon Panel from source code.
 
 
 ---
@@ -3761,7 +3917,7 @@ When `-config` is given, the panel reads only that location and stops with an er
 
 All config options can also be set via environment variables with the `CARBONPANEL_` prefix. For example, `server.port` becomes `CARBONPANEL_SERVER_PORT`. Environment variables take precedence over the config file.
 
-:::tip[Host path mapping]
+**Host path mapping:**
 When running the binary directly on a host (not in a Docker container), no path translation is needed: the Docker daemon sees the same filesystem the panel does, and the directories are used as-is. `CARBONPANEL_DATA_DIR` and `CARBONPANEL_HOST_DATA_PATH` are legacy overrides and are not required.
 
 The default data directory is `./data` relative to the working directory. To change it, set `CARBONPANEL_STORAGE_DATA_DIR` or add this setting to `config.yaml`:
@@ -3770,7 +3926,6 @@ The default data directory is `./data` relative to the working directory. To cha
 storage:
   data_dir: /your/path
 ```
-:::
 
 For all available configuration options, see [Configuration](/configuration/).
 
@@ -3779,26 +3934,9 @@ For all available configuration options, see [Configuration](/configuration/).
 
 # Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx
 
----
-title: Docker Compose
-description: Deploy Carbon Panel using Docker Compose.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Docker Compose
 
-
-import { Steps } from '@astrojs/starlight/components';
-import YamlExample from '../../../components/YamlExample.astro';
-import dockerCompose from '../../../../../../docker-compose.yml?raw';
-
-<span id="prerequisites" />
+Deploy Carbon Panel using Docker Compose.
 
 Run Carbon Panel on a Linux Docker host with [Docker Engine](https://docs.docker.com/engine/install/) and the [Docker Compose plugin](https://docs.docker.com/compose/install/linux/). The example pulls the published Stable image and uses host networking. You can change the paths and networking before starting it.
 
@@ -3811,10 +3949,6 @@ Run Carbon Panel on a Linux Docker host with [Docker Engine](https://docs.docker
 
 Save the example as `compose.yaml` in a dedicated directory. Run the Compose commands from that directory.
 
-<span id="compose-file" />
-<YamlExample code={dockerCompose} title="compose.yaml" />
-
-<Steps>
 1. Check the host paths under `volumes`. The defaults store server worlds and the panel database in `/opt/carbon-panel/data` and backups in `/opt/carbon-panel/backups`. See [Volume paths](#volume-paths) if you need to change them.
 
 2. Validate the file, start the panel, and check its status.
@@ -3826,7 +3960,6 @@ Save the example as `compose.yaml` in a dedicated directory. Run the Compose com
    ```
 
 3. Open `http://YOUR-HOST:8080` in a browser, using the Docker host's address, and create the first local administrator. If the panel does not start, run `docker compose logs --tail 100 carbon-panel` and see [Troubleshooting](/troubleshooting/#the-panel-does-not-start).
-</Steps>
 
 The Docker socket gives the panel control of the daemon so it can manage Minecraft containers. Run the panel on a Docker host you trust. Restrict access to a trusted network for first-time setup and serve the admin UI over HTTPS before exposing it externally.
 
@@ -3938,22 +4071,9 @@ To revert an image change, set the image to the previous release tag or digest y
 
 # Source: docs/carbon-panel/src/content/docs/getting-started/prebuilt-binaries.mdx
 
----
-title: Prebuilt Binaries
-description: Install Carbon Panel from prebuilt release binaries.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Prebuilt Binaries
 
-<span id="prerequisites" />
-<span id="download" />
+Install Carbon Panel from prebuilt release binaries.
 
 
 ---
@@ -3969,14 +4089,12 @@ The panel uses Docker to manage Minecraft servers. Install [Docker Engine](https
 
    | Platform | Archive name |
    | --- | --- |
-   | Linux (x86-64 or ARM64) | `carbon-panel_v<VERSION>_linux_<ARCH>.tar.gz` |
-   | macOS (Intel or Apple silicon) | `carbon-panel_v<VERSION>_darwin_<ARCH>.tar.gz` |
-   | Windows (x86-64) | `carbon-panel_v<VERSION>_windows_amd64.zip` |
+   | Linux (x86-64 or ARM64) | `carbon-panel_v_linux_.tar.gz` |
+   | macOS (Intel or Apple silicon) | `carbon-panel_v_darwin_.tar.gz` |
+   | Windows (x86-64) | `carbon-panel_v_windows_amd64.zip` |
 
-   Use `amd64` for x86-64 and Intel, or `arm64` for ARM64 and Apple silicon. Replace `<VERSION>` with the chosen release version.
+   Use `amd64` for x86-64 and Intel, or `arm64` for ARM64 and Apple silicon. Replace `` with the chosen release version.
 3. [Verify the archive checksum](https://github.com/carbon-mine/carbonpanel/blob/main/docs/releases.md#downloads) before extracting it.
-
-<span id="running" />
 
 
 ---
@@ -4019,19 +4137,9 @@ Stop the panel, replace the executable, then restart from the same working direc
 
 # Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx
 
----
-title: Proxmox (prepared CT or existing guest)
-description: Install the Carbon Panel controller in an existing Proxmox LXC or VM or in a prepared Debian system CT, using the first-party installer script.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Proxmox (prepared CT or existing guest)
+
+Install the Carbon Panel controller in an existing Proxmox LXC or VM or in a prepared Debian system CT, using the first-party installer script.
 
 This guide covers two paths: a **prepared Debian 13 system CT** that you import and boot, and an **existing Linux guest** (Proxmox LXC or VM, including Ubuntu) where you run Carbon Panel's first-party installer script yourself. Both use the same installer and the same data-preserving update flow. This guide does **not** provision a Proxmox host, create the guest, or change host security settings; you prepare and secure the guest yourself.
 
@@ -4049,13 +4157,11 @@ This guide covers two paths: a **prepared Debian 13 system CT** that you import 
   - Persistent storage for `/opt/carbon-panel` (or your chosen install directory)
   - Permission to run Docker commands (typically root or a user in the `docker` group)
 
-:::note[Docker inside LXC]
+**Docker inside LXC:**
 Running Docker inside an LXC depends on your Proxmox/LXC configuration and kernel features. Carbon Panel does not require or apply privileged LXC settings, nesting changes, or AppArmor/seccomp relaxations. Use a guest configuration that meets your security requirements and supports Docker.
-:::
 
-:::caution[Guest-local Docker socket]
+**Guest-local Docker socket:**
 The generated `compose.yml` mounts `/var/run/docker.sock` because Carbon Panel manages Minecraft server containers through the guest-local Docker daemon. Control of the panel container therefore implies control of Docker on that guest. Keep the panel on a trusted network, set strong credentials, and treat the guest as dedicated to Carbon Panel.
-:::
 
 
 ---
@@ -4066,7 +4172,7 @@ The generated `compose.yml` mounts `/var/run/docker.sock` because Carbon Panel m
 
 A prebuilt **system container template** is an ordinary Debian 13 amd64 LXC root filesystem archive, not an OCI application image. The current controller CT ships with a **pinned Stable controller image**, not a moving tag. The embedded `metadata.json` records the exact controller image digest and the CT artifact version; it does not declare a Stable release number field. Read that receipt for the build you downloaded instead of relying on a digest copied into a guide. A VM remains the stronger-isolation choice when you need live migration, a different kernel or storage layout, or maximum separation. Docker and Proxmox configurations vary — verify the feature requirements below against your own host rather than assuming every combination is supported.
 
-:::note[Template availability]
+**Template availability:**
 The prepared template is a **preview** that pins the Carbon Panel 2.2.1 Stable controller. The build verifies the archive and first-boot behavior in fixtures. Native Proxmox import and boot qualification is pending. Download the template files from the [Carbon Panel 2.2.1 release](https://github.com/carbon-mine/carbonpanel/releases/tag/carbonpanel-v2.2.1):
 
 - [Template archive](https://github.com/carbon-mine/carbonpanel/releases/download/carbonpanel-v2.2.1/carbonpanel-controller-ct.tar.zst)
@@ -4078,12 +4184,11 @@ To fetch the template from GHCR, pull the verified CT attachment.
 ```bash
 oras pull ghcr.io/carbon-mine/carbonpanel@sha256:bf624c9b08884dffccae3c20e7e36b35f1e7d2681794bdecb444c3cf04170657
 ```
-:::
 
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Verify and import the template
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Verify and import the template (part 1)
 
 ### Verify and import the template
 
@@ -4110,6 +4215,11 @@ Expand the advanced options, select **SHA-256**, and paste the digest from the s
 In the GUI create a CT from that template with **Unprivileged** enabled and **Nesting** and **keyctl** enabled in *Options → Features* before first start, set an SSH public key for root, attach the network, then start the CT. These two features are required for Docker inside an unprivileged LXC; do not enable privileged mode, do not disable AppArmor or seccomp, and do not add broad mount or FUSE permissions.
 
 Equivalent CLI. Assign the four variables for your site, then the commands are pasteable:
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx — Verify and import the template (part 2)
 
 ```bash
 CTID=100                       # your unique, cluster-wide CT ID (>= 100)
@@ -4253,22 +4363,9 @@ For all available configuration options, see [Configuration](/configuration/).
 
 # Source: docs/carbon-panel/src/content/docs/guides/backups.mdx
 
----
-title: Server Backups
-description: Schedule automatic world backups with retention policies using the built-in Backup task.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Server Backups
 
-
-import { Aside } from '@astrojs/starlight/components';
+Schedule automatic world backups with retention policies using the built-in Backup task.
 
 Use a **Backup** task to archive a Minecraft world on demand or on a schedule. Retention settings control when old archives are removed.
 
@@ -4306,9 +4403,7 @@ world, world_nether, world_the_end, server.properties, config
 
 Paths that don't exist yet (for example, a dimension that hasn't generated) are skipped and noted in the task output rather than failing the backup.
 
-<Aside type="note">
 For a running server, the task reports **verified quiesced** when it confirms both save pause and flush, or **crash-consistent** when it cannot. It reports failures to resume saving. Turn off **Require Server Online** to back up an offline server.
-</Aside>
 
 
 ---
@@ -4348,9 +4443,7 @@ volumes:
   - ./backups:/app/backups
 ```
 
-<Aside type="caution">
 Keep your backup directory on different storage than your server data if you can — a backup on the same failing disk isn't much of a backup.
-</Aside>
 
 
 ---
@@ -4365,31 +4458,21 @@ Keep your backup directory on different storage than your server data if you can
 
 If Carbon Panel finds an active binding, it refuses the restore before stopping the server or changing world files. After unbinding, retry the same backup.
 
-<Aside type="note">
 Backups created with default settings contain the world folder(s) at the archive root, so extracting into the server directory puts everything back where it belongs.
-</Aside>
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/guides/mcp-server.mdx
 
----
-title: AI assistant integration (MCP)
-description: Connect an AI assistant to a self-hosted Carbon Panel with a pinned MCP image and an expiring API token.
----
-{/*
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
-*/}
+# AI assistant integration (MCP)
 
-:::caution[Public installation pending]
+Connect an AI assistant to a self-hosted Carbon Panel with a pinned MCP image and an expiring API token.
+
+**Public installation pending:**
 The public registry listing and an anonymous GHCR pull must both be available
 before you can use the official setup template below. Check the exact registry
 name `io.github.athNdev/carbon-panel`.
-:::
 
 Carbon Panel includes a read-first Model Context Protocol (MCP) stdio gateway.
 The gateway's OCI package has its own version and release workflow.
@@ -4636,12 +4719,9 @@ describe. [Documentation version](../../versions/)
 
 # Source: docs/carbon-panel/src/content/docs/guides/modpack-studio.mdx
 
----
-title: Modpack Studio
-description: Create a modpack, add mods and content, export it for launchers, and deploy it to a server.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { Aside } from '@astrojs/starlight/components';
+# Modpack Studio
+
+Create a modpack, add mods and content, export it for launchers, and deploy it to a server.
 
 Modpack Studio is a packwiz project editor. A project records its Minecraft
 version, mod loader and content, and can either be exported in a launcher format
@@ -4713,10 +4793,8 @@ The **Mods** tab is the main working surface:
 - **Check Updates** queries Modrinth for compatible newer builds. Pinned mods
   and non-Modrinth entries are skipped.
 
-<Aside type="note">
 Bake mode never writes client-only mods into a server. Keep client mods on
 `client` so they are delivered to players through packwiz sync or an export.
-</Aside>
 
 
 ---
@@ -4834,12 +4912,10 @@ Export options include client mods, how optional entries are treated, override
 inclusion, and a summary. The tab also shows the raw `pack.toml` and a manifest
 inspector.
 
-<Aside type="caution">
 CurseForge export refuses to produce a partial pack. When an entry has no
 numeric CurseForge project and file ID, the export stops and lists every item
 it cannot carry. Remove those entries, or export as `.mrpack`, packwiz or an
 instance archive instead.
-</Aside>
 
 
 ---
@@ -4927,21 +5003,9 @@ backup.
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/admin-linking.mdx
 
----
-title: Link a local admin to OIDC
-description: Explicitly bind a verified OIDC identity to an existing local admin account.
----
-{/*
-SPDX-License-Identifier: MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Link a local admin to OIDC
 
-import { Steps } from '@astrojs/starlight/components';
+Explicitly bind a verified OIDC identity to an existing local admin account.
 
 Use this flow to sign in with SSO on an existing local admin account while
 keeping its local break-glass access.
@@ -4967,14 +5031,12 @@ keeping its local break-glass access.
 
 ## Link your account
 
-<Steps>
 1. Open **Settings → Auth → OIDC / Single Sign-On** and select **Link SSO account**.
 2. Sign in at the identity provider using the account you intend to link.
    Complete the flow within five minutes in the same browser. Keep the
    initiating local session active until you return to Settings.
 3. Confirm the success message. Sign out and use **Sign in with SSO** to
    verify the linked account and its mapped roles.
-</Steps>
 
 The link binds the issuer and subject from the verified ID token to your
 existing account. Your password and local grants stay available. Local
@@ -5006,32 +5068,13 @@ and support tickets.
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/authelia.mdx
 
----
-title: Authelia (OIDC)
-description: Set up Carbon Panel with Authelia as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Authelia (OIDC)
 
-
-import { Aside } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/authelia/docker-compose.yaml?raw';
-import configYml from '../../../../../../../oidc/authelia/config/configuration.yml?raw';
-import usersYml from '../../../../../../../oidc/authelia/config/users_database.yml?raw';
+Set up Carbon Panel with Authelia as an OpenID Connect identity provider.
 
 This guide walks through running Carbon Panel with [Authelia](https://www.authelia.com/) as an OIDC identity provider using a ready-made Docker Compose stack. Authelia provides a file-based user store, so no external database is needed.
 
-<Aside>
 Authelia is typically deployed behind a reverse proxy like Traefik. The included configuration uses self-signed TLS certificates and the `traefik.me` wildcard domain for development. See the [Authelia docs](https://www.authelia.com/integration/proxies/) for production proxy integration.
-</Aside>
 
 
 ---
@@ -5062,8 +5105,6 @@ docker compose config --quiet
 docker compose up -d --build
 ```
 
-<YamlExample code={composeFile} title="oidc/authelia/docker-compose.yaml" />
-
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
 
@@ -5085,15 +5126,6 @@ Open `http://localhost:8080` and create the first local administrator if needed.
 
 ---
 
-# Source: docs/carbon-panel/src/content/docs/guides/oidc/authelia.mdx — Authelia configuration
-
-## Authelia configuration
-
-<YamlExample code={configYml} title="oidc/authelia/config/configuration.yml" />
-
-
----
-
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/authelia.mdx — Notable sections
 
 ### Notable sections
@@ -5111,8 +5143,6 @@ Open `http://localhost:8080` and create the first local administrator if needed.
 ## User database
 
 Authelia stores users in `config/users_database.yml`. Each key under `users` is a username. The development example contains one administrator. Replace the sample password hash before production use.
-
-<YamlExample code={usersYml} title="oidc/authelia/config/users_database.yml" />
 
 
 ---
@@ -5148,9 +5178,7 @@ docker run --rm authelia/authelia:latest \
 
 ## Production notes
 
-<Aside type="caution">
 The included configuration uses development secrets and self-signed certificates. Before deploying to production:
-</Aside>
 
 - **Use a trusted TLS certificate**: configure the provider or reverse proxy with a trusted certificate and remove the development certificate mount from the panel service
 - **Change all secrets**: the HMAC secret, session secret, storage encryption key, JWT reset secret, and the OIDC client secret (both the hash in `configuration.yml` and the plaintext in the compose file)
@@ -5164,23 +5192,9 @@ The included configuration uses development secrets and self-signed certificates
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/authentik.mdx
 
----
-title: authentik (OIDC)
-description: Configure Carbon Panel with authentik as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# authentik (OIDC)
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/authentik/docker-compose.yaml?raw';
+Configure Carbon Panel with authentik as an OpenID Connect identity provider.
 
 This guide shows a tenant-independent Carbon Panel configuration profile for [authentik](https://goauthentik.io/docs/providers/oauth2/) using standard OpenID Connect Authorization Code with a confidential client.
 
@@ -5202,7 +5216,6 @@ This guide shows a tenant-independent Carbon Panel configuration profile for [au
 
 ## authentik provider/application settings
 
-<Steps>
 1. Create an **OAuth2/OpenID Provider** and attach it to an **Application** in authentik.
 2. Configure the Carbon Panel callback URL as a redirect URI:
    - Local example: `http://localhost:8080/api/v1/auth/oidc/callback`
@@ -5210,7 +5223,6 @@ This guide shows a tenant-independent Carbon Panel configuration profile for [au
 3. Copy the provider **Client ID** and **Client Secret** into Carbon Panel config.
 4. Set `issuer_uri` to the exact issuer URL authentik advertises (commonly an application/provider path such as `https://auth.example.com/application/o/<slug>/`).
 5. Ensure the provider issues the scopes/claims Carbon Panel needs (`openid`, `profile`, `email`, and any group claim you map).
-</Steps>
 
 
 ---
@@ -5230,8 +5242,6 @@ cd oidc/authentik
 docker compose config --quiet
 docker compose up -d --build
 ```
-
-<YamlExample code={composeFile} title="oidc/authentik/docker-compose.yaml" />
 
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
@@ -5254,9 +5264,7 @@ Open `http://localhost:8080` and create the first local administrator if needed.
 | `CARBONPANEL_AUTH_OIDC_ROLE_CLAIM` | Claim containing groups/roles to map (optional) |
 | `CARBONPANEL_AUTH_OIDC_ROLE_MAPPING` | Maps IdP group/role values to Carbon Panel roles (case-insensitive key match) |
 
-<Aside type="note">
 Carbon Panel currently validates ID tokens through provider discovery and JWKS-backed verification. Some authentik signing configurations (notably client-secret-signed/HS256 setups without JWKS-backed verification semantics) may require additional implementation evidence beyond this profile. Treat HS256 as operator-configured only where the full verification path is proven in your environment.
-</Aside>
 
 
 ---
@@ -5290,9 +5298,7 @@ Carbon Panel currently validates ID tokens through provider discovery and JWKS-b
 
 ## Production notes
 
-<Aside type="caution">
 Before production use:
-</Aside>
 
 - Use HTTPS for Carbon Panel and register the exact HTTPS callback URI in authentik.
 - Keep `issuer_uri` exactly equal to the issuer emitted by authentik; trailing-slash/path differences can cause verification failure.
@@ -5304,30 +5310,13 @@ Before production use:
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/discord.mdx
 
----
-title: Discord (OIDC)
-description: Set up Carbon Panel with Discord as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Discord (OIDC)
 
-
-import { Aside, Steps } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/discord/docker-compose.yaml?raw';
+Set up Carbon Panel with Discord as an OpenID Connect identity provider.
 
 This guide walks through running Carbon Panel with [Discord](https://discord.com/developers/docs/topics/oauth2) as an OIDC identity provider. Discord supports OpenID Connect natively — no IdP container is needed.
 
-<Aside>
 By default, any Discord user can log in. To restrict access to members of a specific server, see [Guild restriction](#guild-restriction) below.
-</Aside>
 
 
 ---
@@ -5346,7 +5335,6 @@ By default, any Discord user can log in. To restrict access to members of a spec
 
 ## Create a Discord application
 
-<Steps>
 1. Go to the [Discord Developer Portal — Applications](https://discord.com/developers/applications)
 
 2. Click **New Application**, give it a name, and save
@@ -5357,7 +5345,6 @@ By default, any Discord user can log in. To restrict access to members of a spec
    - For production: use your public URL with HTTPS, e.g. `https://panel.example.com/api/v1/auth/oidc/callback`
 
 5. Copy the **Client ID** and **Client Secret** (click "Reset Secret" if you don't have one yet)
-</Steps>
 
 
 ---
@@ -5377,8 +5364,6 @@ cd oidc/discord
 docker compose config --quiet
 docker compose up -d --build
 ```
-
-<YamlExample code={composeFile} title="oidc/discord/docker-compose.yaml" />
 
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
@@ -5459,8 +5444,6 @@ Non-members are also rejected — Discord's API returns a 403 for users who aren
 
 To find role IDs: go to Server Settings → Roles, right-click a role, and select **Copy Role ID** (requires Developer Mode).
 
-<span id="default-credentials" />
-
 
 ---
 
@@ -5477,30 +5460,13 @@ To find role IDs: go to Server Settings → Roles, right-click a role, and selec
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/google.mdx
 
----
-title: Google (OIDC)
-description: Set up Carbon Panel with Google as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Google (OIDC)
 
-
-import { Aside, Steps } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/google/docker-compose.yaml?raw';
+Set up Carbon Panel with Google as an OpenID Connect identity provider.
 
 This guide walks through running Carbon Panel with [Google](https://developers.google.com/identity/openid-connect/openid-connect) as an OIDC identity provider. Unlike Keycloak or Authelia, Google is an external cloud provider — no IdP container is needed.
 
-<Aside>
 Google does not include a `groups` claim in its OIDC tokens. Users are assigned Carbon Panel's default roles on first login and can be promoted to admin via the Carbon Panel UI. See [Role mapping](#role-mapping) below for Google Workspace options.
-</Aside>
 
 
 ---
@@ -5519,7 +5485,6 @@ Google does not include a `groups` claim in its OIDC tokens. Users are assigned 
 
 ## Create Google OAuth credentials
 
-<Steps>
 1. Go to the [Google Cloud Console — Credentials](https://console.cloud.google.com/apis/credentials)
 
 2. Create or select a project
@@ -5536,7 +5501,6 @@ Google does not include a `groups` claim in its OIDC tokens. Users are assigned 
    - For production: add your public URL (must be HTTPS), e.g. `https://panel.example.com/api/v1/auth/oidc/callback`
 
 5. Copy the **Client ID** and **Client Secret**
-</Steps>
 
 
 ---
@@ -5556,8 +5520,6 @@ cd oidc/google
 docker compose config --quiet
 docker compose up -d --build
 ```
-
-<YamlExample code={composeFile} title="oidc/google/docker-compose.yaml" />
 
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
@@ -5597,8 +5559,6 @@ Google's OIDC tokens include standard claims (`sub`, `email`, `name`, `picture`,
 
 This assigns the `admin` role to everyone who logs in from `yourdomain.com`.
 
-<span id="default-credentials" />
-
 
 ---
 
@@ -5617,25 +5577,9 @@ This assigns the `admin` role to everyone who logs in from `yourdomain.com`.
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/keycloak.mdx
 
----
-title: Keycloak (OIDC)
-description: Set up Carbon Panel with Keycloak as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Keycloak (OIDC)
 
-
-import { Code, Aside } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/keycloak/docker-compose.yaml?raw';
-import realmJson from '../../../../../../../oidc/keycloak/config/realm.json?raw';
+Set up Carbon Panel with Keycloak as an OpenID Connect identity provider.
 
 This guide walks through running Carbon Panel with [Keycloak](https://www.keycloak.org/) as an OIDC identity provider using a ready-made Docker Compose stack. The included realm config pre-creates a client, roles, groups, protocol mappers, and a default admin user so everything works out of the box.
 
@@ -5666,8 +5610,6 @@ cd oidc/keycloak
 docker compose config --quiet
 docker compose up -d --build
 ```
-
-<YamlExample code={composeFile} title="oidc/keycloak/docker-compose.yaml" />
 
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
@@ -5704,8 +5646,6 @@ The fixture configures:
 - **Protocol mappers**: a `groups` mapper that puts group membership into the `groups` claim on all tokens, and a `realm-roles` mapper for the `roles` claim
 - **Default user**: `admin` / `admin` with both `admin` and `user` groups
 
-<Code code={realmJson} lang="json" title="oidc/keycloak/config/realm.json" />
-
 
 ---
 
@@ -5726,9 +5666,7 @@ The fixture configures:
 
 ## Production notes
 
-<Aside type="caution">
 The included configuration uses development secrets and has no TLS. Before deploying to production:
-</Aside>
 
 - **Change the development credentials**: update the administrator and PostgreSQL credentials. Keep `CARBONPANEL_AUTH_OIDC_CLIENT_SECRET` in sync with the secret set in the active Keycloak client. For a new realm, set the client secret in the seed JSON before first start.
 - **Enable TLS**: put Keycloak behind a reverse proxy with a real certificate and update `CARBONPANEL_AUTH_OIDC_ISSUER_URI` to `https://`
@@ -5740,23 +5678,9 @@ The included configuration uses development secrets and has no TLS. Before deplo
 
 # Source: docs/carbon-panel/src/content/docs/guides/oidc/okta.mdx
 
----
-title: Okta (OIDC)
-description: Configure Carbon Panel with Okta as an OpenID Connect identity provider.
----
-{/*
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
-*/}
+# Okta (OIDC)
 
-import { Aside, Steps } from '@astrojs/starlight/components';
-import YamlExample from '../../../../components/YamlExample.astro';
-import composeFile from '../../../../../../../oidc/okta/docker-compose.yaml?raw';
+Configure Carbon Panel with Okta as an OpenID Connect identity provider.
 
 This guide shows a tenant-independent Carbon Panel configuration profile for [Okta](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/) using standard OpenID Connect Authorization Code with a confidential client.
 
@@ -5778,7 +5702,6 @@ This guide shows a tenant-independent Carbon Panel configuration profile for [Ok
 
 ## Okta application settings
 
-<Steps>
 1. In your Okta admin/developer console, create or select an **OIDC Web Application**.
 2. Add the Carbon Panel callback URL as a **Sign-in redirect URI**:
    - Local example: `http://localhost:8080/api/v1/auth/oidc/callback`
@@ -5788,7 +5711,6 @@ This guide shows a tenant-independent Carbon Panel configuration profile for [Ok
    - `https://dev-123456.okta.com/oauth2/default` (custom/default authorization server)
    - `https://dev-123456.okta.com` (org authorization server, if that is the issuer you intend to use)
 5. If you want Carbon Panel roles from Okta groups, configure a groups claim in Okta and map it with `role_claim` / `role_mapping`.
-</Steps>
 
 
 ---
@@ -5808,8 +5730,6 @@ cd oidc/okta
 docker compose config --quiet
 docker compose up -d --build
 ```
-
-<YamlExample code={composeFile} title="oidc/okta/docker-compose.yaml" />
 
 Open `http://localhost:8080` and create the first local administrator if needed. [Link your local administrator to SSO](/guides/oidc/admin-linking/) before using that account with the provider. When changing hosts, update the callback URL in Compose and at the provider.
 
@@ -5863,9 +5783,7 @@ Open `http://localhost:8080` and create the first local administrator if needed.
 
 ## Production notes
 
-<Aside type="caution">
 Before production use:
-</Aside>
 
 - Use HTTPS for Carbon Panel and register the exact HTTPS callback URI in Okta.
 - Keep `issuer_uri` exactly equal to the issuer emitted by Okta; trailing-slash/path differences can cause verification failure.
@@ -5877,12 +5795,9 @@ Before production use:
 
 # Source: docs/carbon-panel/src/content/docs/guides/proxy-routing.mdx
 
----
-title: Proxy routing
-description: Give every server its own hostname on one port with the built-in Minecraft proxy.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { Aside } from '@astrojs/starlight/components';
+# Proxy routing
+
+Give every server its own hostname on one port with the built-in Minecraft proxy.
 
 Carbon Panel can route players by hostname. Instead of publishing a port per
 server, players connect to `<server>.<your-domain>:<port>` and the panel sends
@@ -5945,11 +5860,9 @@ Hostnames must be unique across servers. The tab rejects duplicates and invalid
 names before saving, and shows whether a route is active. Changing a hostname
 takes effect immediately for new connections.
 
-<Aside type="note">
 A deep-sleeping or frozen server still has a route. The proxy wakes it on a
 player login (never on a server-list ping) and holds the connection while it
 starts. See [Sleep and wake](/guides/sleep-and-wake/).
-</Aside>
 
 
 ---
@@ -6017,12 +5930,9 @@ port:
 
 # Source: docs/carbon-panel/src/content/docs/guides/server-datapacks.mdx
 
----
-title: Server datapacks
-description: Browse, upload and remove datapacks in a server's world.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { Aside } from '@astrojs/starlight/components';
+# Server datapacks
+
+Browse, upload and remove datapacks in a server's world.
 
 The **Datapacks** tab on a server manages the world's own datapacks. Use it when
 you want to install a datapack on one server. Use [Modpack Studio](/guides/modpack-studio/)
@@ -6046,11 +5956,9 @@ that keeps the vanilla datapack folder.
 The archive is installed into the world's `datapacks/` folder. The Datapacks tab
 uses the default `world` folder for every server.
 
-<Aside type="note">
 If your server sets a custom `level-name` in `server.properties`, the Datapacks
 tab still writes to `world/datapacks/`. Move the archive into your custom world's
 `datapacks/` folder with the Files tab instead.
-</Aside>
 
 
 ---
@@ -6080,11 +5988,9 @@ warning so you can spot a datapack that will be ignored.
 Delete removes the archive from the world's `datapacks/` folder. It does not
 touch anything else in the world.
 
-<Aside type="caution">
 Datapacks are world data. They live inside the world folder and are included in
 a default [server backup](/guides/backups/). Deleting a datapack does not remove
 data it generated in the world.
-</Aside>
 
 
 ---
@@ -6109,11 +6015,9 @@ See [Modpack Studio](/guides/modpack-studio/) for the pack-side editor.
 
 # Source: docs/carbon-panel/src/content/docs/guides/server-setup.mdx
 
----
-title: Configure a new server
-description: Choose a modpack, add compatible content, and attach optional services when creating a server.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
+# Configure a new server
+
+Choose a modpack, add compatible content, and attach optional services when creating a server.
 
 
 ---
@@ -6179,12 +6083,9 @@ listings, hidden files, and symbolic links. See the [upstream Static Web Server 
 
 # Source: docs/carbon-panel/src/content/docs/guides/sleep-and-wake.mdx
 
----
-title: Sleep and wake
-description: Let idle servers rest, and wake them automatically when a player joins.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { Aside } from '@astrojs/starlight/components';
+# Sleep and wake
+
+Let idle servers rest, and wake them automatically when a player joins.
 
 An empty server does not have to hold CPU and memory. Carbon Panel can pause a
 server in place or stop it entirely, then bring it back when a player joins.
@@ -6248,11 +6149,9 @@ the memory is returned to the host. On a join, the panel starts the container
 and holds the connection while the server boots (up to about 25 seconds). The
 default timeout is 30 minutes; a value of `0` uses the default.
 
-<Aside type="note">
 Wake-on-join needs the [proxy](/guides/proxy-routing/) to be listening: a direct
 connection to a stopped container has nothing to accept it. Without the proxy,
 start a deep-sleeping server from the panel or the dashboard first.
-</Aside>
 
 
 ---
@@ -6296,23 +6195,18 @@ and the panel's own monitoring do not reset the idle clock either.
 | Return memory to the host on a quiet server | Deep sleep. |
 | Keep a server reachable from voice chat or map mods | Do not deep sleep it; those ports are published directly and cannot wake it. |
 
-<Aside type="caution">
 Deep sleep adds a cold start to the first join after idling. Players see a
 connection hold while the server boots, and a client may need to retry. Say so
 in your server's MOTD or community rules if players are not used to it.
-</Aside>
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/guides/staged-updates.mdx
 
----
-title: Staged updates
-description: Prepare configuration, mod, datapack and module changes and apply them in one window.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { Aside } from '@astrojs/starlight/components';
+# Staged updates
+
+Prepare configuration, mod, datapack and module changes and apply them in one window.
 
 Stage related changes as one batch and apply them in a scheduled window. The running server is untouched until the batch applies.
 
@@ -6334,10 +6228,8 @@ Staged file bytes are kept on the server's node under
 `.carbon-panel/staged/<id>/` inside the data root. A staged delete records the
 path and removes nothing until it is applied. Discard deletes the staged bytes.
 
-<Aside type="caution">
 A server on a remote node with unreachable storage refuses to stage instead of
 keeping a controller-local copy. Fix the node storage first, then stage again.
-</Aside>
 
 
 ---
@@ -6368,10 +6260,8 @@ Available windows depend on the items in the batch. A section that only offers *
 A future timestamp, or an idle stretch that has not finished, stays staged if
 the panel restarts in between. The batch is not lost.
 
-<Aside type="note">
 The idle window uses the same player-count source as [freeze and deep
 sleep](/guides/sleep-and-wake/). It does not fire on server-list pings.
-</Aside>
 
 
 ---
@@ -6417,18 +6307,9 @@ A staged modpack task copies the fetched pack into the staging directory. When t
 
 # Source: docs/carbon-panel/src/content/docs/guides/two-factor-authentication.mdx
 
----
-title: Two-factor authentication
-description: Protect local accounts with an authenticator app code and single-use recovery codes.
----
-{/*
-SPDX-License-Identifier: MPL-2.0
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
-*/}
+# Two-factor authentication
 
-import { Aside } from '@astrojs/starlight/components';
+Protect local accounts with an authenticator app code and single-use recovery codes.
 
 A local account can require a second factor at sign-in: a six-digit code
 from an authenticator app (any app that supports standard TOTP, such as
@@ -6559,11 +6440,9 @@ resort. It resets every account and returns the panel to first-user setup.
   two-factor authentication, or with one of its existing tokens. An SSO session
   of a linked local account cannot create them.
 
-<Aside type="caution">
 The authenticator secret is stored in the panel database, like password
 hashes and the session signing key. Panel database backups therefore contain
 it. Protect backups as you would the database.
-</Aside>
 
 Two-factor sign-ins appear in the activity log as `auth.login` and
 `auth.login_failed` entries with a `factor` property. Turning it on or off and
@@ -6576,13 +6455,9 @@ Codes and secrets are never written to the log.
 
 # Source: docs/carbon-panel/src/content/docs/index.mdx
 
----
-title: Documentation
-description: Set up Carbon Panel, configure your installation, and find help.
-tableOfContents: false
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+# Documentation
+
+Set up Carbon Panel, configure your installation, and find help.
 
 
 ---
@@ -6591,12 +6466,10 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 ## Start here
 
-<CardGrid>
-  <LinkCard title="Understand Carbon Panel" description="What the panel does and how it fits your Minecraft setup." href="/introduction/" />
-  <LinkCard title="Install with Docker Compose" description="Requirements, the Compose file, data paths, and first startup." href="/getting-started/docker-compose/" />
-  <LinkCard title="Configure your installation" description="Configuration files, environment variables, and available settings." href="/configuration/" />
-  <LinkCard title="Create your first server" description="Choose a loader, start the server, and connect to it." href="/guides/server-setup/" />
-</CardGrid>
+  - Understand Carbon Panel: What the panel does and how it fits your Minecraft setup.
+  - Install with Docker Compose: Requirements, the Compose file, data paths, and first startup.
+  - Configure your installation: Configuration files, environment variables, and available settings.
+  - Create your first server: Choose a loader, start the server, and connect to it.
 
 Other installation methods include [prebuilt binaries](/getting-started/prebuilt-binaries/), [Proxmox](/getting-started/proxmox/), and [building from source](/getting-started/build-from-source/).
 
@@ -6607,13 +6480,11 @@ Other installation methods include [prebuilt binaries](/getting-started/prebuilt
 
 ## Run and change your servers
 
-<CardGrid>
-  <LinkCard title="Build a modpack" description="Create, import and edit a pack, then export or deploy it." href="/guides/modpack-studio/" />
-  <LinkCard title="Install datapacks on a server" description="Browse Modrinth, upload an archive, and manage the world's datapacks folder." href="/guides/server-datapacks/" />
-  <LinkCard title="Stage updates" description="Prepare config, mod, datapack and module changes and apply them in one window." href="/guides/staged-updates/" />
-  <LinkCard title="Sleep and wake" description="Freeze or stop idle servers and wake them when a player joins." href="/guides/sleep-and-wake/" />
-  <LinkCard title="Route players by hostname" description="Give every server its own hostname on one port with the built-in proxy." href="/guides/proxy-routing/" />
-</CardGrid>
+  - Build a modpack: Create, import and edit a pack, then export or deploy it.
+  - Install datapacks on a server: Browse Modrinth, upload an archive, and manage the world's datapacks folder.
+  - Stage updates: Prepare config, mod, datapack and module changes and apply them in one window.
+  - Sleep and wake: Freeze or stop idle servers and wake them when a player joins.
+  - Route players by hostname: Give every server its own hostname on one port with the built-in proxy.
 
 
 ---
@@ -6622,33 +6493,20 @@ Other installation methods include [prebuilt binaries](/getting-started/prebuilt
 
 ## Keep it running
 
-<CardGrid>
-  <LinkCard title="Back up your servers" description="Create backups, set retention, and understand the restore workflow." href="/guides/backups/" />
-  <LinkCard title="Set up single sign-on" description="Connect an identity provider. Start with Keycloak or choose a provider in the sidebar." href="/guides/oidc/keycloak/" />
-  <LinkCard title="Explore the API" description="Browse the API schema generated from the same application snapshot as these docs." href="/api/" />
-  <LinkCard title="Troubleshoot a problem" description="Diagnose startup, networking and server issues." href="/troubleshooting/" />
-  <LinkCard title="Check the docs version" description="See exactly which application commit this documentation describes." href="/versions/" />
-</CardGrid>
+  - Back up your servers: Create backups, set retention, and understand the restore workflow.
+  - Set up single sign-on: Connect an identity provider. Start with Keycloak or choose a provider in the sidebar.
+  - Explore the API: Browse the API schema generated from the same application snapshot as these docs.
+  - Troubleshoot a problem: Diagnose startup, networking and server issues.
+  - Check the docs version: See exactly which application commit this documentation describes.
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/introduction.md
 
----
-title: Introduction
-description: What Carbon Panel is and what it does.
----
-<!--
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
--->
+# Introduction
 
+What Carbon Panel is and what it does.
 
 Carbon Panel is a self-hosted control plane for Minecraft servers. It runs each
 server in its own Docker container and gives you one web interface for creating
@@ -6712,20 +6570,9 @@ single sign-on, API tokens and an audit log. See
 
 # Source: docs/carbon-panel/src/content/docs/troubleshooting.md
 
----
-title: Troubleshooting
-description: Common issues and how to report bugs.
----
-<!--
-SPDX-License-Identifier: MIT AND MPL-2.0
-This file includes DiscoPanel material under the MIT License,
-Copyright (c) 2025 Nicholas W. Heyer. The MIT license text is in LICENSE
-and still applies to that inherited material.
-Maintainer changes are licensed under the Mozilla Public License, v. 2.0.
-If a copy of the MPL was not distributed with this file, You can obtain
-one at https://mozilla.org/MPL/2.0/.
--->
+# Troubleshooting
 
+Common issues and how to report bugs.
 
 Start with the [FAQ](/faq/). This page covers the failures that have a known
 cause and the details to collect before opening an issue.
@@ -6937,12 +6784,9 @@ For quicker help, ask in the [Discord](https://discord.gg/6Z9yKTbsrP).
 
 # Source: docs/carbon-panel/src/content/docs/versions.mdx
 
----
-title: Documentation version
-description: The application snapshot used to build this documentation.
----
-{/* SPDX-License-Identifier: MPL-2.0 */}
-import contract from '../../../../website-source.json';
+# Documentation version
+
+The application snapshot used to build this documentation.
 
 
 ---
@@ -6952,13 +6796,13 @@ import contract from '../../../../website-source.json';
 ## Current documentation
 
 The website publishes exactly two channels from `docs/website-source.json`:
-**{contract.channels.stable.display}** (the verified
-`{contract.channels.stable.version}` release at `/docs/`) and
-**{contract.channels.nightly.display}** (the rolling, qualified revision at
+**current** (the verified
+`current` release at `/docs/`) and
+**current** (the rolling, qualified revision at
 `/docs/nightly/`). The public selector uses those two channel names only.
 
 Every page shows the exact application commit behind it. The `Pinned to <short>`
-text links to `{contract.repository}/commit/<FULL_SHA>`, never to a generic
+text links to `current/commit/<FULL_SHA>`, never to a generic
 versions index. The same generated index drives the selector, route validation,
 search scoping, canonical URLs and sitemap.
 
@@ -7000,3 +6844,93 @@ Publication is gated separately: no tag, registry, Pages or release write happen
 from this source change alone. The fail-closed drift checks reject an extra
 channel, a legacy snapshot, a missing or stale digest/revision, a mismatched
 marker or a broken switcher link before a package is produced.
+
+
+---
+
+# Source: carbon-desktop/README.md
+
+Carbon Desktop
+  A native Minecraft Java launcher in development for Windows, Linux, and macOS.
+  Organize local instances, review what each version needs, and prepare its game files and Java runtime from one desktop workspace.
+
+    [Quick start](#quick-start) ·
+    [Features](#what-you-can-do) ·
+    [Project status](#project-status) ·
+    [MPL 2.0](LICENSE)
+
+*A disposable library in the GPUI edition. The selected instance shows its Minecraft version, Java requirement, and next setup action.*
+
+
+---
+
+# Source: carbon-desktop/README.md — What you can do
+
+## What you can do
+
+- **Organize your instances.** Create, edit, and clone vanilla profiles. Search the local library, set memory and starting window size, and open an instance’s private game folder.
+- **Review and prepare an installation.** Review the download size first, then fetch the version’s game files directly from Mojang and install a matching Eclipse Temurin JDK in Carbon’s application storage. Follow progress, cancel, or verify prepared files offline.
+- **Import a local modpack.** Review a Modrinth `.mrpack` before creating its own instance. Carbon copies the reviewed overrides and records any loader or dependencies still required.
+- **Use a desktop workspace.** The library and selected instance sit side by side in wide windows. At narrow widths, Back to library and Escape return to the instance list. The GPUI edition has native file pickers, keyboard navigation, and System, Light, and Dark appearance settings.
+
+    Search and select an instance.
+    Review setup in the selected instance.
+
+
+---
+
+# Source: carbon-desktop/README.md — Native GPUI edition
+
+### Native GPUI edition
+
+Use a stable Rust toolchain. On Windows, install the MSVC C++ build tools and Windows SDK. On Windows x64, a JDK with `javac` enables the optional protected Java sample. On Linux, use a graphical session with Vulkan support and install the C toolchain, `pkg-config`, and OpenSSL, fontconfig, FreeType, XCB, and XKB development libraries.
+
+On macOS, install Xcode with its Metal compiler and CMake. The [CI guide](docs/ci.md) lists the native prerequisites and toolchain versions for each target.
+
+From this repository, run:
+
+```sh
+cargo run --locked -p carbon-desktop-gpui -- --comparison-review
+```
+
+The comparison flag opens a temporary library with sample profiles. Run without the flag to keep changes in your normal Carbon Desktop library.
+
+Select an instance, then choose **Review install** to inspect its download plan. **Install instance** prepares the reviewed files and the required JDK. **Verify game files** checks the result offline.
+
+
+---
+
+# Source: carbon-desktop/README.md — Svelte/Tauri edition
+
+### Svelte/Tauri edition
+
+The secondary interface uses the same Rust core and maintains its own local library. Install Bun and the system dependencies for Tauri. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
+
+```sh
+bun install --frozen-lockfile
+bun run tauri dev
+```
+
+
+---
+
+# Source: carbon-desktop/README.md — Project status
+
+## Project status
+
+Carbon Desktop is a development preview. Vanilla setup and offline verification are available. The Play action leads to setup and account requirements. Protected Minecraft launch, authenticated multiplayer, and full mod-loader installation are still in development. Microsoft sign-in requires an approved application registration.
+
+The project targets x64 and ARM64 on all three operating systems. The current managed JDKs and private game installations support Windows x64 and Linux x64. macOS and ARM64 are build targets while their runtime setup and gameplay are in development. See the [CI matrix](docs/ci.md) and [runtime qualification](docs/runtime.md).
+
+On macOS, GPUI's File and View menus and native accessibility adapter are still pending. The Svelte/Tauri edition also needs native macOS instance editors, confirmations, and notices. Interactive macOS qualification remains open for both editions.
+
+The [GPUI application](crates/gpui-launcher) is the primary desktop frontend. The [Svelte interface](src) and [Tauri shell](src-tauri) remain available for comparison. Shared Rust code owns [profiles](crates/profiles), [Java runtime preparation](crates/runtime), [vanilla installation](crates/vanilla), and [pack import](crates/pack).
+
+
+---
+
+# Source: carbon-desktop/README.md — License
+
+## License
+
+Carbon Desktop source is available under the [Mozilla Public License 2.0](LICENSE). Bundled and inherited material retains its own license and notices. See the [third-party notices](third_party) and [inherited design assets](design-system/inherited).

@@ -24,6 +24,13 @@ jobs:
           path: carbonpanel
           fetch-depth: 1
 
+      - uses: actions/checkout@v7
+        with:
+          repository: carbon-mine/carbon-desktop
+          path: carbon-desktop-public
+          fetch-depth: 1
+        continue-on-error: true
+
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -42,12 +49,17 @@ jobs:
       - name: Syntax check
         run: |
           node --check src/index.js
+          node --check src/ask.js
+          node --check src/answer-clean.js
           node --check src/jira.js
           node --check src/knowledge.js
+          node --check src/retrieval.js
           node --check src/discord-gateway-do.js
           node --check src/search.js
           node --check src/commands.js
           node --check src/usage-do.js
+          node --check scripts/knowledge-lib.mjs
+          node --check scripts/build-knowledge.mjs
 
       - name: Validate Worker bundle
         run: npx wrangler deploy --dry-run --outdir dist
