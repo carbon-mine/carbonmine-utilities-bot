@@ -7,7 +7,7 @@
   "scripts": {
     "build:knowledge": "node scripts/build-knowledge.mjs",
     "register": "node scripts/register-commands.mjs",
-    "test": "node --test test/auth.test.js test/reply-context.test.js test/knowledge.test.js test/jira.test.js test/usage.test.js test/releases.test.js test/ask.test.js test/search.test.js",
+    "test": "node --test test/auth.test.js test/reply-context.test.js test/knowledge.test.js test/jira.test.js test/usage.test.js test/releases.test.js test/ask.test.js test/search.test.js test/answer-clean.test.js test/build-knowledge.test.js test/eval.test.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },

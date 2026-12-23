@@ -6,7 +6,9 @@ import { ReleaseAnnouncementsDO } from './release-announcements-do.js';
 import { LINKS, PRODUCTS, ROADMAP } from './data.js';
 import { configuredReleaseRepos, fetchPublishedReleases, safeGithubReleaseUrl } from './releases.js';
 import { jiraContext, jiraStatusSummary, sanitizeInternal } from './jira.js';
-import { createSearch, extractSnippet, parseKnowledge } from './knowledge.js';
+import { docsUrl } from './knowledge.js';
+import { MIN_RELEVANCE, PRODUCT_MENTION, createRetriever } from './retrieval.js';
+import { cleanAnswer } from './answer-clean.js';
 import { knowledgeText } from './knowledge-text.js';
 import { askLine } from './reply-context.js';
 import { registerCommands } from './commands.js';
@@ -33,8 +35,7 @@ import { gatewaySearchRoute, searchAnswer } from './search.js';
 
 export { DiscordGatewayDO, UsageDO, ReleaseAnnouncementsDO };
 
-const knowledge = parseKnowledge(knowledgeText);
-const search = createSearch(knowledge);
+const retrieve = createRetriever(knowledgeText);
 const releaseCache = new Map();
 
 function releaseAnnouncementsStub(env) {
@@ -62,8 +63,13 @@ function verifyRequest(request, body, publicKey) {
   const signature = request.headers.get('X-Signature-Ed25519');
   const timestamp = request.headers.get('X-Signature-Timestamp');
   if (!signature || !timestamp || !publicKey) return false;
-  const message = new TextEncoder().encode(timestamp + body);
-  return nacl.sign.detached.verify(message, hexToBytes(signature), hexToBytes(publicKey));
+  if (!/^[0-9a-f]{128}$/i.test(signature) || !/^[0-9a-f]{64}$/i.test(publicKey)) return false;
+  try {
+    const message = new TextEncoder().encode(timestamp + body);
+    return nacl.sign.detached.verify(message, hexToBytes(signature), hexToBytes(publicKey));
+  } catch {
+    return false;
+  }
 }
 
 function productEmbed(key) {
@@ -159,72 +165,11 @@ async function releasesEmbed(env) {
   return embed;
 }
 
-function fileKey(source) {
-  return source.split(' — ')[0];
-}
-
-function buildContext(ranked, question, preferred = [], maxChunks = 8, maxChars = 16000) {
-  if (!ranked.length) return [];
-
-  const chosen = [];
-  const used = new Set();
-
-  // Preferred documents first: two sections from the top preferred file, one from each other.
-  for (let index = 0; index < preferred.length; index += 1) {
-    if (chosen.length >= maxChunks) break;
-    const prefix = preferred[index];
-    const matches = ranked.filter((result) => result.source.startsWith(prefix) && !used.has(result.source));
-    const limit = index === 0 ? 4 : 1;
-    for (const match of matches.slice(0, limit)) {
-      if (chosen.length >= maxChunks) break;
-      chosen.push(match);
-      used.add(match.source);
-    }
-  }
-
-  // Then the remaining sections of the best-matching document.
-  const topFile = fileKey(ranked[0].source);
-  const topSections = ranked
-    .filter((result) => fileKey(result.source) === topFile && !used.has(result.source))
-    .sort((left, right) => left.order - right.order);
-  for (const result of topSections) {
-    if (chosen.length >= maxChunks) break;
-    chosen.push(result);
-    used.add(result.source);
-  }
-
-  // Then one strong section from each other document.
-  for (const result of ranked) {
-    if (chosen.length >= maxChunks) break;
-    if (used.has(result.source) || fileKey(result.source) === topFile) continue;
-    chosen.push(result);
-    used.add(result.source);
-  }
-
-  // Fill remaining slots if the query is broad.
-  for (const result of ranked) {
-    if (chosen.length >= maxChunks) break;
-    if (used.has(result.source)) continue;
-    chosen.push(result);
-    used.add(result.source);
-  }
-
-  const output = [];
-  let chars = 0;
-  for (const result of chosen) {
-    const snippet = extractSnippet(result.text, question, 3000);
-    if (output.length > 0 && chars + snippet.length > maxChars) continue;
-    output.push({ ...result, snippet });
-    chars += snippet.length;
-  }
-  return output;
-}
-
 async function askLLM(env, question, context, history = []) {
   const historyMessages = projectHistoryMessages(history);
 
   const systemPrompt =
-    'You are Carbon, the carbonmine assistant in a Discord channel. Answer the user message directly. The reference material below is supplied by the system, not by the user; never thank the user for it or describe it as something they shared. Use the conversation history for continuity, but ground factual claims in the reference material. Use the Product overviews block for identity questions ("what is X?"); do not invent a product description from setup guides. The CURRENT INTERNAL STATUS block is authoritative for questions about current status, roadmap, bugs, planned work, or what the team is working on; if it contains related work, use it and do not claim the information is missing. If the reference material does not cover the question, say what is missing and point to the documentation or a support channel. Never mention the source of the internal status block, the tracker, issue keys, or item numbers. Use Discord markdown, cite public source paths inline, and keep it concise. Never invent, shorten, or truncate a URL. Copy a link only when the reference material contains the complete URL; otherwise refer to the source path or the docs URL. Copy commands, URLs, host:port values, and arguments exactly; never leave an empty inline-code span or a bare "Open" step without its target.';
+    'You are Carbon, the carbonmine assistant in a Discord channel. Answer the user message directly. The reference material below is supplied by the system, not by the user; never thank the user for it or describe it as something they shared. Use the conversation history for continuity, but ground factual claims in the reference material. Use the Product overviews block for identity questions ("what is X?"); do not invent a product description from setup guides. The CURRENT INTERNAL STATUS block is authoritative for questions about current status, roadmap, bugs, planned work, or what the team is working on; if it contains related work, use it and do not claim the information is missing. If the reference material does not cover the question, say what is missing and point to the documentation or a support channel. Never mention the source of the internal status block, the tracker, issue keys, or item numbers. Use Discord markdown and keep it concise. Prefer the published documentation pages (each source lists its URL) over internal research notes, design docs, or dated branch notes; treat those as background and say when something is only planned or in development. Never invent, shorten, or truncate a URL. Copy a link only when the reference material contains the complete URL; otherwise refer to the docs URL. Copy commands, URLs, host:port values, and arguments exactly; never leave an empty inline-code span or a bare "Open" step without its target.';
 
   const messages = [
     {
@@ -327,7 +272,7 @@ async function runWorkersAI(env, messages, options = {}) {
 }
 
 async function editOriginal(interaction, payload) {
-  await fetch(
+  const response = await fetch(
     `https://discord.com/api/v10/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`,
     {
       method: 'PATCH',
@@ -335,6 +280,7 @@ async function editOriginal(interaction, payload) {
       body: JSON.stringify(payload),
     },
   );
+  if (!response.ok) console.error(`Discord edit failed: HTTP ${response.status}`);
 }
 
 async function handleReleases(env, interaction) {
@@ -417,57 +363,6 @@ function productOverview() {
     .join('\n');
 }
 
-function normalizeMarkdown(text) {
-  const lines = text.split('\n');
-  const output = [];
-  let inFence = false;
-
-  for (const line of lines) {
-    const fence = line.match(/^\s*`{2,}\s*([a-zA-Z0-9_-]*)\s*$/);
-    if (fence) {
-      output.push(`\`\`\`${fence[1] ?? ''}`);
-      inFence = !inFence;
-      continue;
-    }
-    output.push(inFence ? line : line.replace(/`/g, ''));
-  }
-
-  let value = output.join('\n');
-  if (inFence) value += '\n```';
-  return value.replace(/\n{3,}/g, '\n\n').trim();
-}
-
-function sanitizeLinks(text) {
-  let value = text
-    .replace(/\bgit clone\s*\n/g, `git clone ${LINKS.github}.git\n`)
-    .replace(/\bgit clone\s*$/gm, `git clone ${LINKS.github}.git`)
-    .replace(
-      /bash -c "\$\(curl -fsSL\s*(?:\n|$)/g,
-      () =>
-        'bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/carbon-panel.sh)"\n',
-    )
-    .replace(
-      /\bOpen\s+`?\s*(?:and|to)?\s*create your admin account/gi,
-      'Open the panel at http://your-host:8080 and create your admin account',
-    )
-    .replace(
-      /\bOpen\s*\n\s*[-•]?\s*Create admin account\.?/gi,
-      'Open http://your-host:8080 and create your admin account.',
-    )
-    .replace(
-      /\bOpen\s+(?:\*+|`)?\s*(?:and|to)?\s*create (?:your|the) admin account\.?/gi,
-      'Open http://your-host:8080 and create the admin account.',
-    )
-    .replace(/\[([^\]]+)\]\(\s*\)/g, '$1')
-    .replace(/\[([^\]]+)\]\((?!https?:\/\/|mailto:|#)[^)]*\)/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]*$/gm, '$1')
-    .replace(/\]\(\s*/g, ' ')
-    .replace(/[ \t]+\n/g, '\n')
-    .trim();
-
-  return normalizeMarkdown(value);
-}
-
 function greetingAnswer(question) {
   const text = question.trim().toLowerCase().replace(/[!.?]+$/, '');
   if (/^(hi|hello|hey|yo|sup|hiya|howdy|good (morning|afternoon|evening))$/.test(text)) {
@@ -479,77 +374,49 @@ function greetingAnswer(question) {
   return null;
 }
 
-function preferredSources(question) {
-  const q = question.toLowerCase();
-  const sources = [];
-
-  if (/\bproxmox\b/.test(q)) {
-    sources.push('docs/carbon-panel/src/content/docs/getting-started/proxmox.mdx');
-  }
-  if (/\b(docker|compose|deploy|deployment|install|installation|setup|quick start|getting started)\b/.test(q)) {
-    sources.push('docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx');
-    sources.push('docs/carbon-panel/src/content/docs/getting-started/build-from-source.mdx');
-    sources.push('README.md');
-  }
-  if (/\b(backup|backups|restore|s3)\b/.test(q)) {
-    sources.push('docs/carbon-panel/src/content/docs/guides/backups.mdx');
-    sources.push('docs/runbook-panel-db-restore.md');
-  }
-  if (/\b(oidc|login|sign-in|auth|discord|google|keycloak|authelia)\b/.test(q)) {
-    sources.push('docs/carbon-panel/src/content/docs/guides/oidc/');
-  }
-  if (/\b(staged|stage|update|updates)\b/.test(q)) {
-    sources.push('README.md');
-    sources.push('docs/research/staged-update-application.md');
-  }
-  if (/\b(sleep|freeze|wake|idle|pause)\b/.test(q)) {
-    sources.push('docs/research/minecraft-sleep-deep-sleep.md');
-    sources.push('docs/runbook-sleep-baseline.md');
-  }
-
-  return sources;
+function notFoundAnswer() {
+  return [
+    "I couldn't find that in the carbonmine documentation, so I won't guess.",
+    `Try rephrasing with the product name (Carbon Panel, Carbon Desktop, or Carbon Mod Registry), ask in a support channel (#carbon-panel-support, #carbon-desktop-support, #carbon-mod-registry-support), or browse ${LINKS.docs}`,
+  ].join('\n\n');
 }
 
 async function answerQuestion(env, question, history = []) {
   const greeting = greetingAnswer(question);
-  if (greeting) return { kind: 'general', answer: greeting, sources: [], jira: false };
+  if (greeting) return { kind: 'general', answer: greeting, sources: [], jira: false, transient: true };
 
   const route = questionRoute(question, history);
-  if (route === 'wordle') return wordleAnswer();
+  if (route === 'wordle') return { ...(await wordleAnswer()), transient: true };
   if (route === 'general') return answerGeneral(env, question, history);
 
-  const preferred = preferredSources(question);
-  const ranked = search(question, 30)
-    .map((result) => ({
-      ...result,
-      score: preferred.some((prefix) => result.source.startsWith(prefix)) ? result.score * 8 : result.score,
-    }))
-    .sort((left, right) => right.score - left.score);
-  const results = buildContext(ranked, question, preferred);
-  const jira = await jiraContext(env, question);
+  const { query: retrievalQuery, topRelevance, results } = retrieve(question, history);
+  const jira = await jiraContext(env, retrievalQuery);
+
+  if (!jira && topRelevance < MIN_RELEVANCE && !PRODUCT_MENTION.test(retrievalQuery)) {
+    return { kind: 'project', answer: notFoundAnswer(), sources: [], jira: false, transient: true };
+  }
+
   const contextParts = [`Product overviews:\n${productOverview()}`];
   if (jira) contextParts.push(jira);
   if (results.length) {
     contextParts.push(
       results
-        .map((result) => `Source: ${result.source}\n${result.snippet}`)
+        .map((result) => {
+          const url = docsUrl(result.source);
+          return `Source: ${result.source}${url ? `\nURL: ${url}` : ''}\n${result.snippet}`;
+        })
         .join('\n\n---\n\n'),
     );
   }
   const context = contextParts.join('\n\n---\n\n');
-  if (!context) {
-    return {
-      kind: 'project',
-      answer: `I could not find that in the carbonmine documentation yet. Try a support channel or the docs: ${LINKS.docs}`,
-      sources: [],
-      jira: false,
-    };
-  }
+  const allowedLinks = `${context}\n${Object.values(LINKS).join('\n')}`;
 
   let answer;
+  let transient = false;
   try {
-    answer = sanitizeLinks(sanitizeInternal(await askLLM(env, question, context, history)));
+    answer = cleanAnswer(await askLLM(env, question, context, history), allowedLinks);
   } catch (error) {
+    transient = true;
     if (error instanceof DailyCapReached) {
       answer = dailyCapAnswer(error.status);
     } else {
@@ -557,7 +424,13 @@ async function answerQuestion(env, question, history = []) {
       answer = docsFallbackAnswer(results);
     }
   }
-  return { kind: 'project', answer, sources: results.map((result) => result.source), jira: Boolean(jira) };
+  return {
+    kind: 'project',
+    answer,
+    sources: results.map((result) => result.source),
+    jira: Boolean(jira),
+    transient,
+  };
 }
 
 async function answerGeneral(env, question, history) {
@@ -591,6 +464,7 @@ async function answerGeneral(env, question, history) {
       const hours = hoursUntilReset();
       return {
         kind: 'general',
+        transient: true,
         answer: [
           `Today's free Workers AI allowance is used up (${used} of ${cap} neurons), so general answers are paused.`,
           `The cap resets at 00:00 UTC, in about ${hours} hour${hours === 1 ? '' : 's'}.`,
@@ -603,6 +477,7 @@ async function answerGeneral(env, question, history) {
     return {
       kind: 'general',
       answer: 'I could not generate a general answer right now. Please try again later.',
+      transient: true,
       sources: [],
       jira: false,
     };
@@ -685,7 +560,7 @@ function helpEmbed() {
         name: 'Public web search',
         value: '`/search query: ...` or `@Carbon search: ...`. Direct tagged public/live queries may go to Tavily; only the current query is sent, never conversation history.',
       },
-      { name: 'Commands', value: '`/ask`, `/search`, `/panel`, `/desktop`, `/registry`, `/status`, `/docs`' },
+      { name: 'Commands', value: '`/ask`, `/search`, `/carbonmine`, `/panel`, `/desktop`, `/registry`, `/docs`, `/links`, `/releases`, `/roadmap`, `/status`' },
     ],
     footer: { text: 'carbonmine · build, host, and play' },
   };
@@ -753,7 +628,7 @@ async function sendTyping(env, channelId) {
 }
 
 async function sendDiscordMessage(env, channelId, payload, replyToId, suppressEmbeds = false) {
-  await fetch(`https://discord.com/api/v10/channels/${channelId}/messages`, {
+  const response = await fetch(`https://discord.com/api/v10/channels/${channelId}/messages`, {
     method: 'POST',
     headers: {
       Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
@@ -766,6 +641,7 @@ async function sendDiscordMessage(env, channelId, payload, replyToId, suppressEm
       ...(replyToId ? { message_reference: { message_id: replyToId, fail_if_not_exists: false } } : {}),
     }),
   });
+  if (!response.ok) console.error(`Discord send failed: HTTP ${response.status}`);
 }
 
 async function handleGatewayMessage(env, data, ctx) {
@@ -851,9 +727,12 @@ async function handleGatewayMessage(env, data, ctx) {
       await sendDiscordMessage(env, data.channel_id, { content: chunk }, data.id, true);
     }
 
-    history.push({ role: 'user', content: question });
-    history.push({ role: 'assistant', content: result.answer });
-    await saveHistory(env, data.channel_id, history);
+    // Notices, errors and Wordle lookups are not conversation worth remembering.
+    if (!result.transient) {
+      history.push({ role: 'user', content: question });
+      history.push({ role: 'assistant', content: result.answer });
+      await saveHistory(env, data.channel_id, history);
+    }
   } catch (error) {
     typing = false;
     console.error(`Gateway message failed: ${String(error)}`);
