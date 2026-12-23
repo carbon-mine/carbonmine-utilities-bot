@@ -18,8 +18,8 @@ const FOLLOW_UP_HISTORY = [
 ];
 
 const CASES = [
-  ['What is Carbon Desktop?', 'carbon-desktop'],
-  ['How do I install Carbon Desktop?', 'carbon-desktop'],
+  ['What is Carbon Desktop?', 'overview.md — Carbon Desktop'],
+  ['How do I install Carbon Desktop?', 'Carbon Desktop'],
   ['What is Carbon Mod Registry?', 'overview.md — Carbon Mod Registry'],
   ['How do I publish a modpack to the registry?', 'registry'],
   ['What is carbonmine?', 'overview.md — carbonmine'],
