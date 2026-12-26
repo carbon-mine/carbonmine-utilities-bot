@@ -1201,7 +1201,7 @@ server:
   port: "8080"
   host: "0.0.0.0"
   read_timeout: 15
-  write_timeout: 15
+  write_timeout: 15 # does not limit CreateBackup and RestoreBackup of the backup service
   idle_timeout: 60
   user_agent: "CarbonPanel/1.0 (github.com/carbon-mine/carbonpanel)"
   # Trust X-Forwarded-Host for the WebSocket origin check only behind a proxy you control.
@@ -3387,10 +3387,13 @@ documentation fixes are welcome.
 
 ## Build and verify
 
-Run the narrowest check while iterating, then the checks for every area you
-changed before opening a pull request.
+Run the narrowest check while iterating. Before opening a pull request, run
+`make verify` from the repository root, in Bash (Git Bash on Windows). It runs
+the Go and console static checks and tests, and the protobuf and `knowledge/`
+lint. `make verify-fast` leaves out the tests.
 [CONTRIBUTING.md](https://github.com/carbon-mine/carbonpanel/blob/main/CONTRIBUTING.md#checks-to-run)
-lists them by area, including the Go and console lint that CI runs.
+says what to fetch first, including in a fork clone, and lists by area what else
+to run.
 
 Build the embedded console before producing a binary:
 
@@ -4026,6 +4029,54 @@ The panel normally detects this mapping at startup. It refuses a missing, read-o
 Set individual settings under `environment`. To use a config file, create `config.yaml` beside `compose.yaml` and add `./config.yaml:/app/config.yaml:ro` under the panel service's existing `volumes`. Environment variables take precedence.
 
 Local sign-in is enabled by default. To enable self-registration, set `CARBONPANEL_AUTH_LOCAL_ALLOW_REGISTRATION=true` in the service's environment. See [Configuration](/configuration/) for the file format and [OIDC administrator linking](/guides/oidc/admin-linking/) before adding single sign-on to an existing installation.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Container health check
+
+## Container health check
+
+The image has no shell or `wget`. To let Docker report the panel's health, add this to the `carbon-panel` service. The command reads the same configuration as the panel, so it follows a changed port.
+
+```yaml
+healthcheck:
+  test: ["CMD", "/app/carbon-panel", "-healthcheck"]
+  interval: 30s
+  timeout: 5s
+  start_period: 30s
+```
+
+This checks that the process is serving. It does not check Docker or your Minecraft servers.
+
+The check is a separate process and does not see the flags the panel was started with. If your service passes `-config`, pass the same value to the check. Otherwise the check looks for `config.yaml` in the default locations, and can report a healthy panel on another port as unhealthy.
+
+```yaml
+command: ["./carbon-panel", "-config", "/etc/panel/custom.yaml"]
+healthcheck:
+  test: ["CMD", "/app/carbon-panel", "-config", "/etc/panel/custom.yaml", "-healthcheck"]
+  interval: 30s
+  timeout: 5s
+  start_period: 30s
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Replace a check that uses `wget` or a shell
+
+### Replace a check that uses `wget` or a shell
+
+Images up to 2.2.1 were built on Alpine. A health check that calls `wget`, or any `CMD-SHELL` check, fails as soon as you upgrade to a later image, and Docker marks a working panel as unhealthy. Change the check in the same edit as the image version:
+
+```yaml
+# Before
+test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+# After
+test: ["CMD", "/app/carbon-panel", "-healthcheck"]
+```
+
+`-healthcheck` does not exist in 2.2.1 and earlier. If you roll back, restore the old check too.
 
 
 ---
@@ -6844,93 +6895,3 @@ Publication is gated separately: no tag, registry, Pages or release write happen
 from this source change alone. The fail-closed drift checks reject an extra
 channel, a legacy snapshot, a missing or stale digest/revision, a mismatched
 marker or a broken switcher link before a package is produced.
-
-
----
-
-# Source: carbon-desktop/README.md
-
-Carbon Desktop
-  A native Minecraft Java launcher in development for Windows, Linux, and macOS.
-  Organize local instances, review what each version needs, and prepare its game files and Java runtime from one desktop workspace.
-
-    [Quick start](#quick-start) ·
-    [Features](#what-you-can-do) ·
-    [Project status](#project-status) ·
-    [MPL 2.0](LICENSE)
-
-*A disposable library in the GPUI edition. The selected instance shows its Minecraft version, Java requirement, and next setup action.*
-
-
----
-
-# Source: carbon-desktop/README.md — What you can do
-
-## What you can do
-
-- **Organize your instances.** Create, edit, and clone vanilla profiles. Search the local library, set memory and starting window size, and open an instance’s private game folder.
-- **Review and prepare an installation.** Review the download size first, then fetch the version’s game files directly from Mojang and install a matching Eclipse Temurin JDK in Carbon’s application storage. Follow progress, cancel, or verify prepared files offline.
-- **Import a local modpack.** Review a Modrinth `.mrpack` before creating its own instance. Carbon copies the reviewed overrides and records any loader or dependencies still required.
-- **Use a desktop workspace.** The library and selected instance sit side by side in wide windows. At narrow widths, Back to library and Escape return to the instance list. The GPUI edition has native file pickers, keyboard navigation, and System, Light, and Dark appearance settings.
-
-    Search and select an instance.
-    Review setup in the selected instance.
-
-
----
-
-# Source: carbon-desktop/README.md — Native GPUI edition
-
-### Native GPUI edition
-
-Use a stable Rust toolchain. On Windows, install the MSVC C++ build tools and Windows SDK. On Windows x64, a JDK with `javac` enables the optional protected Java sample. On Linux, use a graphical session with Vulkan support and install the C toolchain, `pkg-config`, and OpenSSL, fontconfig, FreeType, XCB, and XKB development libraries.
-
-On macOS, install Xcode with its Metal compiler and CMake. The [CI guide](docs/ci.md) lists the native prerequisites and toolchain versions for each target.
-
-From this repository, run:
-
-```sh
-cargo run --locked -p carbon-desktop-gpui -- --comparison-review
-```
-
-The comparison flag opens a temporary library with sample profiles. Run without the flag to keep changes in your normal Carbon Desktop library.
-
-Select an instance, then choose **Review install** to inspect its download plan. **Install instance** prepares the reviewed files and the required JDK. **Verify game files** checks the result offline.
-
-
----
-
-# Source: carbon-desktop/README.md — Svelte/Tauri edition
-
-### Svelte/Tauri edition
-
-The secondary interface uses the same Rust core and maintains its own local library. Install Bun and the system dependencies for Tauri. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-
-```sh
-bun install --frozen-lockfile
-bun run tauri dev
-```
-
-
----
-
-# Source: carbon-desktop/README.md — Project status
-
-## Project status
-
-Carbon Desktop is a development preview. Vanilla setup and offline verification are available. The Play action leads to setup and account requirements. Protected Minecraft launch, authenticated multiplayer, and full mod-loader installation are still in development. Microsoft sign-in requires an approved application registration.
-
-The project targets x64 and ARM64 on all three operating systems. The current managed JDKs and private game installations support Windows x64 and Linux x64. macOS and ARM64 are build targets while their runtime setup and gameplay are in development. See the [CI matrix](docs/ci.md) and [runtime qualification](docs/runtime.md).
-
-On macOS, GPUI's File and View menus and native accessibility adapter are still pending. The Svelte/Tauri edition also needs native macOS instance editors, confirmations, and notices. Interactive macOS qualification remains open for both editions.
-
-The [GPUI application](crates/gpui-launcher) is the primary desktop frontend. The [Svelte interface](src) and [Tauri shell](src-tauri) remain available for comparison. Shared Rust code owns [profiles](crates/profiles), [Java runtime preparation](crates/runtime), [vanilla installation](crates/vanilla), and [pack import](crates/pack).
-
-
----
-
-# Source: carbon-desktop/README.md — License
-
-## License
-
-Carbon Desktop source is available under the [Mozilla Public License 2.0](LICENSE). Bundled and inherited material retains its own license and notices. See the [third-party notices](third_party) and [inherited design assets](design-system/inherited).
