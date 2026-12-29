@@ -313,9 +313,9 @@ has an exact version with a publicly pullable GHCR digest. The guide includes
 client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 264 declared RPCs across 28 proto services and
-254 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 85 excluded operations
+controller has 283 declared RPCs across 28 proto services and
+273 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 104 excluded operations
 and their equivalents where available.
 
 Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
@@ -1201,7 +1201,7 @@ server:
   port: "8080"
   host: "0.0.0.0"
   read_timeout: 15
-  write_timeout: 15
+  write_timeout: 15 # does not limit CreateBackup and RestoreBackup of the backup service
   idle_timeout: 60
   user_agent: "CarbonPanel/1.0 (github.com/carbon-mine/carbonpanel)"
   # Trust X-Forwarded-Host for the WebSocket origin check only behind a proxy you control.
@@ -1256,6 +1256,11 @@ docker:
   # tag-based version selection keeps working while this stays false.
   require_pinned_digests: false
 
+
+---
+
+# Source: config.example.yaml — storage
+
 # Storage configuration
 storage:
   data_dir: "./data"
@@ -1271,6 +1276,14 @@ storage:
   # or exceed this many MiB. 0 disables. Not an xfs/project or volume quota,
   # and not the writable-layer cap above.
   world_quota_mb: 0
+  # How many of the snapshots that modpack update tasks take before an update
+  # each server keeps, counting from the newest. 0 is read as 5, so the count
+  # limit cannot be turned off. A negative value stops the panel at startup.
+  max_snapshots: 5
+  # Also remove those snapshots once they are older than this many days,
+  # except each server's newest. 0 sets no age limit. A negative value stops
+  # the panel at startup.
+  snapshot_retention_days: 0
   # S3-compatible offsite backup upload. Credentials can also come
   # from env: CARBONPANEL_STORAGE_S3_ACCESS_KEY / CARBONPANEL_STORAGE_S3_SECRET_KEY.
   s3:
@@ -1283,11 +1296,6 @@ storage:
     secret_key: ""
     force_path_style: false  # needed for MinIO / path-style endpoints
     delete_local_copy: false  # remove local archive after successful upload
-
-
----
-
-# Source: config.example.yaml — auth
 
 # Authentication configuration
 auth:
@@ -3315,16 +3323,17 @@ Add the override to your existing list of environment values. In bridge mode, al
 | `docker.sync_interval`, `docker.labels` | The state-sync interval is in seconds. Supply labels as a key-value map in YAML or a JSON object in the environment variable. |
 | `docker.reconcile_purge_orphans`, `docker.require_pinned_digests` | Enable orphan removal only if you want this installation to delete its untracked containers at startup. Enable digest enforcement if every Minecraft image should be pinned. |
 | `storage.container_writable_mb`, `storage.world_quota_mb` | The first limits the writable container layer. The second blocks server start or creation at the measured world size threshold. Values are in MiB. Set either value to `0` to disable its limit. World files remain on their bind mount. |
+| `storage.max_snapshots`, `storage.snapshot_retention_days` | These limit the snapshots that modpack update tasks take before an update. The first is how many each server keeps, counting from the newest. The default is `5`, and `0` is read as `5`, so the count limit cannot be turned off. The second is an age in days: an older snapshot is removed unless it is the server's newest. Its default, `0`, sets no age limit. A snapshot is removed when either limit excludes it. The limits are applied to a server after each new snapshot, and to all servers when the panel starts and about once a day after that. The panel does not start if either value is negative. |
 | `storage.s3` | Set an endpoint for a compatible service such as MinIO and enable `force_path_style` if the service requires it. An empty endpoint uses AWS. Supply credentials through `CARBONPANEL_STORAGE_S3_ACCESS_KEY` and `CARBONPANEL_STORAGE_S3_SECRET_KEY`. Enable `delete_local_copy` only if you want successful uploads to remove local backups. |
-| `auth.session_timeout`, `upload.session_ttl` | Session timeout is in seconds. Upload session TTL is in minutes. Upload sizes are in bytes. |
-| `security.allow_private_archive_egress` | Enable only for a trusted LAN archive host and a destination on a configured node. Loopback and link-local targets stay blocked. |
-| `provider_egress_proxy_url` | Routes Modrinth, Hangar and CurseForge requests handled by the provider clients through an explicit proxy. See the [provider proxy decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0043-egress-policy-enforcement.md#addendum--explicit-proxy-egress-oss-493) for its scope. |
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults (part 2)
 
+| `auth.session_timeout`, `upload.session_ttl` | Session timeout is in seconds. Upload session TTL is in minutes. Upload sizes are in bytes. |
+| `security.allow_private_archive_egress` | Enable only for a trusted LAN archive host and a destination on a configured node. Loopback and link-local targets stay blocked. |
+| `provider_egress_proxy_url` | Routes Modrinth, Hangar and CurseForge requests handled by the provider clients through an explicit proxy. See the [provider proxy decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0043-egress-policy-enforcement.md#addendum--explicit-proxy-egress-oss-493) for its scope. |
 | `minecraft.reset_global` | Listed Minecraft defaults apply when the global settings are created. Set this only if you intend to replace existing global defaults. |
 
 For world renderer settings, see the [renderer configuration boundary](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0015-world-viewing-renderer-proxy.md). Keep the renderer on the node or loopback and publish the panel URL.
@@ -3387,10 +3396,13 @@ documentation fixes are welcome.
 
 ## Build and verify
 
-Run the narrowest check while iterating, then the checks for every area you
-changed before opening a pull request.
+Run the narrowest check while iterating. Before opening a pull request, run
+`make verify` from the repository root, in Bash (Git Bash on Windows). It runs
+the Go and console static checks and tests, and the protobuf and `knowledge/`
+lint. `make verify-fast` leaves out the tests.
 [CONTRIBUTING.md](https://github.com/carbon-mine/carbonpanel/blob/main/CONTRIBUTING.md#checks-to-run)
-lists them by area, including the Go and console lint that CI runs.
+says what to fetch first, including in a fork clone, and lists by area what else
+to run.
 
 Build the embedded console before producing a binary:
 
@@ -4030,6 +4042,54 @@ Local sign-in is enabled by default. To enable self-registration, set `CARBONPAN
 
 ---
 
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Container health check
+
+## Container health check
+
+The image has no shell or `wget`. To let Docker report the panel's health, add this to the `carbon-panel` service. The command reads the same configuration as the panel, so it follows a changed port.
+
+```yaml
+healthcheck:
+  test: ["CMD", "/app/carbon-panel", "-healthcheck"]
+  interval: 30s
+  timeout: 5s
+  start_period: 30s
+```
+
+This checks that the process is serving. It does not check Docker or your Minecraft servers.
+
+The check is a separate process and does not see the flags the panel was started with. If your service passes `-config`, pass the same value to the check. Otherwise the check looks for `config.yaml` in the default locations, and can report a healthy panel on another port as unhealthy.
+
+```yaml
+command: ["./carbon-panel", "-config", "/etc/panel/custom.yaml"]
+healthcheck:
+  test: ["CMD", "/app/carbon-panel", "-config", "/etc/panel/custom.yaml", "-healthcheck"]
+  interval: 30s
+  timeout: 5s
+  start_period: 30s
+```
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Replace a check that uses `wget` or a shell
+
+### Replace a check that uses `wget` or a shell
+
+Images up to 2.2.1 were built on Alpine. A health check that calls `wget`, or any `CMD-SHELL` check, fails as soon as you upgrade to a later image, and Docker marks a working panel as unhealthy. Change the check in the same edit as the image version:
+
+```yaml
+# Before
+test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+# After
+test: ["CMD", "/app/carbon-panel", "-healthcheck"]
+```
+
+`-healthcheck` does not exist in 2.2.1 and earlier. If you roll back, restore the old check too.
+
+
+---
+
 # Source: docs/carbon-panel/src/content/docs/getting-started/docker-compose.mdx — Stopping, upgrades and rollback
 
 ## Stopping, upgrades and rollback
@@ -4423,6 +4483,8 @@ For a running server, the task reports **verified quiesced** when it confirms bo
 
 Retention is scoped to the task's backup name, so multiple backup tasks for the same server (e.g. an hourly world backup and a weekly full backup) never prune each other's archives.
 
+One run removes at most 100 old backups, oldest first. When more are due, for example after Max Backups is lowered by more than 100, the following runs remove the rest.
+
 
 ---
 
@@ -4479,9 +4541,9 @@ The gateway's OCI package has its own version and release workflow.
 [Distribution decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 264 declared RPCs across 28 proto services and
-254 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 85 excluded operations
+controller has 283 declared RPCs across 28 proto services and
+273 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 104 excluded operations
 and their equivalents where available.
 
 Use `get_server` for per-server status and cached CPU, memory, disk, TPS and
@@ -6844,93 +6906,3 @@ Publication is gated separately: no tag, registry, Pages or release write happen
 from this source change alone. The fail-closed drift checks reject an extra
 channel, a legacy snapshot, a missing or stale digest/revision, a mismatched
 marker or a broken switcher link before a package is produced.
-
-
----
-
-# Source: carbon-desktop/README.md
-
-Carbon Desktop
-  A native Minecraft Java launcher in development for Windows, Linux, and macOS.
-  Organize local instances, review what each version needs, and prepare its game files and Java runtime from one desktop workspace.
-
-    [Quick start](#quick-start) ·
-    [Features](#what-you-can-do) ·
-    [Project status](#project-status) ·
-    [MPL 2.0](LICENSE)
-
-*A disposable library in the GPUI edition. The selected instance shows its Minecraft version, Java requirement, and next setup action.*
-
-
----
-
-# Source: carbon-desktop/README.md — What you can do
-
-## What you can do
-
-- **Organize your instances.** Create, edit, and clone vanilla profiles. Search the local library, set memory and starting window size, and open an instance’s private game folder.
-- **Review and prepare an installation.** Review the download size first, then fetch the version’s game files directly from Mojang and install a matching Eclipse Temurin JDK in Carbon’s application storage. Follow progress, cancel, or verify prepared files offline.
-- **Import a local modpack.** Review a Modrinth `.mrpack` before creating its own instance. Carbon copies the reviewed overrides and records any loader or dependencies still required.
-- **Use a desktop workspace.** The library and selected instance sit side by side in wide windows. At narrow widths, Back to library and Escape return to the instance list. The GPUI edition has native file pickers, keyboard navigation, and System, Light, and Dark appearance settings.
-
-    Search and select an instance.
-    Review setup in the selected instance.
-
-
----
-
-# Source: carbon-desktop/README.md — Native GPUI edition
-
-### Native GPUI edition
-
-Use a stable Rust toolchain. On Windows, install the MSVC C++ build tools and Windows SDK. On Windows x64, a JDK with `javac` enables the optional protected Java sample. On Linux, use a graphical session with Vulkan support and install the C toolchain, `pkg-config`, and OpenSSL, fontconfig, FreeType, XCB, and XKB development libraries.
-
-On macOS, install Xcode with its Metal compiler and CMake. The [CI guide](docs/ci.md) lists the native prerequisites and toolchain versions for each target.
-
-From this repository, run:
-
-```sh
-cargo run --locked -p carbon-desktop-gpui -- --comparison-review
-```
-
-The comparison flag opens a temporary library with sample profiles. Run without the flag to keep changes in your normal Carbon Desktop library.
-
-Select an instance, then choose **Review install** to inspect its download plan. **Install instance** prepares the reviewed files and the required JDK. **Verify game files** checks the result offline.
-
-
----
-
-# Source: carbon-desktop/README.md — Svelte/Tauri edition
-
-### Svelte/Tauri edition
-
-The secondary interface uses the same Rust core and maintains its own local library. Install Bun and the system dependencies for Tauri. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-
-```sh
-bun install --frozen-lockfile
-bun run tauri dev
-```
-
-
----
-
-# Source: carbon-desktop/README.md — Project status
-
-## Project status
-
-Carbon Desktop is a development preview. Vanilla setup and offline verification are available. The Play action leads to setup and account requirements. Protected Minecraft launch, authenticated multiplayer, and full mod-loader installation are still in development. Microsoft sign-in requires an approved application registration.
-
-The project targets x64 and ARM64 on all three operating systems. The current managed JDKs and private game installations support Windows x64 and Linux x64. macOS and ARM64 are build targets while their runtime setup and gameplay are in development. See the [CI matrix](docs/ci.md) and [runtime qualification](docs/runtime.md).
-
-On macOS, GPUI's File and View menus and native accessibility adapter are still pending. The Svelte/Tauri edition also needs native macOS instance editors, confirmations, and notices. Interactive macOS qualification remains open for both editions.
-
-The [GPUI application](crates/gpui-launcher) is the primary desktop frontend. The [Svelte interface](src) and [Tauri shell](src-tauri) remain available for comparison. Shared Rust code owns [profiles](crates/profiles), [Java runtime preparation](crates/runtime), [vanilla installation](crates/vanilla), and [pack import](crates/pack).
-
-
----
-
-# Source: carbon-desktop/README.md — License
-
-## License
-
-Carbon Desktop source is available under the [Mozilla Public License 2.0](LICENSE). Bundled and inherited material retains its own license and notices. See the [third-party notices](third_party) and [inherited design assets](design-system/inherited).
