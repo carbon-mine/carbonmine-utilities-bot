@@ -313,9 +313,9 @@ has an exact version with a publicly pullable GHCR digest. The guide includes
 client configuration and build compatibility. [MCP server guide](docs/carbon-panel/src/content/docs/guides/mcp-server.mdx)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 283 declared RPCs across 28 proto services and
-273 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 104 excluded operations
+controller has 284 declared RPCs across 28 proto services and
+274 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 105 excluded operations
 and their equivalents where available.
 
 Tool availability depends on the build behind `CARBONPANEL_URL` and the grants
@@ -333,7 +333,7 @@ Copy this into your assistant once the public package is available.
 Connect my assistant to an authentication-enabled Carbon Panel using the
 official Carbon Panel MCP image.
 
-1. Look up io.github.athNdev/carbon-panel in the official MCP Registry. Pin its
+1. Look up io.github.carbon-mine/carbon-panel in the official MCP Registry. Pin its
    exact version and GHCR sha256 digest. Stop if the listing or anonymous pull
    is unavailable. Follow the guide's Docker setup for my operating system
    (Windows, macOS or Linux).
@@ -2665,6 +2665,35 @@ lock** (or `-operations resolve`) if the lock still needs releasing.
 
 ---
 
+# Source: docs/runbook-server-operations.md — Verify a remote shared storage mount
+
+## Verify a remote shared storage mount
+
+Before upgrading a controller that uses remote shared storage, create a
+plain-text file named `.carbonpanel-shared-storage` at the source of each
+shared export. Put the immutable Panel node IDs for that export on separate
+lines. Use the ID values from the authenticated node inventory. If several
+nodes use an export, keep all of their IDs in the file.
+
+Set the controller storage root explicitly for a shared export, even if it
+uses the same path on the node and the controller. Create the file on the
+verified remote export and confirm the controller can read it through that
+root. A local folder left behind when a mount is absent must never receive
+an identity file.
+Keep the file readable by the controller and writable only by administrators
+who manage the export. The panel reads at most 64 KiB and expects a regular
+file. Local storage and nodes that use the dedicated remote storage worker
+do not require this file. For a read-only controller mount, create the file
+on the writable source export and confirm it is readable on the controller.
+
+If Panel reports that it cannot verify the mount, restore the correct export,
+then recheck the node ID and file permissions before retrying. Do not create
+a replacement server world or copy the identity file into the fallback
+directory. Schedule remounts with shared-storage operations paused.
+
+
+---
+
 # Source: docs/runbook-server-operations.md — When a server stays locked
 
 ## When a server stays locked
@@ -3324,13 +3353,13 @@ Add the override to your existing list of environment values. In bridge mode, al
 | `docker.reconcile_purge_orphans`, `docker.require_pinned_digests` | Enable orphan removal only if you want this installation to delete its untracked containers at startup. Enable digest enforcement if every Minecraft image should be pinned. |
 | `storage.container_writable_mb`, `storage.world_quota_mb` | The first limits the writable container layer. The second blocks server start or creation at the measured world size threshold. Values are in MiB. Set either value to `0` to disable its limit. World files remain on their bind mount. |
 | `storage.max_snapshots`, `storage.snapshot_retention_days` | These limit the snapshots that modpack update tasks take before an update. The first is how many each server keeps, counting from the newest. The default is `5`, and `0` is read as `5`, so the count limit cannot be turned off. The second is an age in days: an older snapshot is removed unless it is the server's newest. Its default, `0`, sets no age limit. A snapshot is removed when either limit excludes it. The limits are applied to a server after each new snapshot, and to all servers when the panel starts and about once a day after that. The panel does not start if either value is negative. |
-| `storage.s3` | Set an endpoint for a compatible service such as MinIO and enable `force_path_style` if the service requires it. An empty endpoint uses AWS. Supply credentials through `CARBONPANEL_STORAGE_S3_ACCESS_KEY` and `CARBONPANEL_STORAGE_S3_SECRET_KEY`. Enable `delete_local_copy` only if you want successful uploads to remove local backups. |
 
 
 ---
 
 # Source: docs/carbon-panel/src/content/docs/configuration.mdx — Settings to review before changing defaults (part 2)
 
+| `storage.s3` | Set an endpoint for a compatible service such as MinIO and enable `force_path_style` if the service requires it. An empty endpoint uses AWS. Supply credentials through `CARBONPANEL_STORAGE_S3_ACCESS_KEY` and `CARBONPANEL_STORAGE_S3_SECRET_KEY`. With `delete_local_copy` enabled, a local backup is removed only after the upload and its catalog update succeed. Retention keeps the newest complete offsite copy when a newer backup is local-only. |
 | `auth.session_timeout`, `upload.session_ttl` | Session timeout is in seconds. Upload session TTL is in minutes. Upload sizes are in bytes. |
 | `security.allow_private_archive_egress` | Enable only for a trusted LAN archive host and a destination on a configured node. Loopback and link-local targets stay blocked. |
 | `provider_egress_proxy_url` | Routes Modrinth, Hangar and CurseForge requests handled by the provider clients through an explicit proxy. See the [provider proxy decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0043-egress-policy-enforcement.md#addendum--explicit-proxy-egress-oss-493) for its scope. |
@@ -4463,7 +4492,7 @@ world, world_nether, world_the_end, server.properties, config
 
 Paths that don't exist yet (for example, a dimension that hasn't generated) are skipped and noted in the task output rather than failing the backup.
 
-For a running server, the task reports **verified quiesced** when it confirms both save pause and flush, or **crash-consistent** when it cannot. It reports failures to resume saving. Turn off **Require Server Online** to back up an offline server.
+For a running server, the task reports **verified quiesced** when it confirms both save pause and flush, or **crash-consistent** when it cannot. It reports failures to resume saving. A server that is starting, unhealthy, paused or marked as failed is archived without a flush and reported as **crash-consistent**, unless `stop_for_backup` stopped it first. **Verified stopped** means that the server was down for the backup. Without `stop_for_backup`, the task goes by the status that the panel has recorded and does not ask Docker, so a server recorded as stopped can be reported as **verified stopped** while its container is still running. With `stop_for_backup` set in the task configuration, a running, starting or unhealthy server is stopped first and reported as **verified stopped**; one that is paused, or marked as failed while Docker still tries to start it, is left alone. Turn off **Require Server Online** to back up an offline server.
 
 
 ---
@@ -4479,11 +4508,17 @@ For a running server, the task reports **verified quiesced** when it confirms bo
 | **Compress Archive** | Compresses archive contents. Disable for faster backups that use more disk. |
 | **Retention (days)** | Backups older than this are deleted after each run. `0` = keep forever. |
 | **Min Backups** | Age-based expiry never reduces the backup count below this. The most recent backup is always kept. |
-| **Max Backups** | Hard cap on the number of backups, oldest deleted first. `0` = unlimited. Takes precedence over Min Backups. |
+| **Max Backups** | Target number of backups, with the oldest eligible backups deleted first. `0` = unlimited. Takes precedence over Min Backups. |
 
-Retention is scoped to the task's backup name, so multiple backup tasks for the same server (e.g. an hourly world backup and a weekly full backup) never prune each other's archives.
+Retention is scoped to the task's backup name, so multiple backup tasks for the same server (e.g. an hourly world backup and a weekly full backup) never prune each other's archives. The target can be exceeded because retention preserves locked backups, the newest complete backup, and the newest complete offsite copy. If the panel cannot read the protected offsite object's metadata or its recorded size differs, it reports a warning and keeps the older offsite copies.
 
 One run removes at most 100 old backups, oldest first. When more are due, for example after Max Backups is lowered by more than 100, the following runs remove the rest.
+
+If a deletion is interrupted, the backup shows **deleting** in the Backups tab. Use **Retry delete** after access is restored. While deletion is pending, the entry cannot be locked or restored and does not count as a retained copy.
+
+If offsite storage accepts an upload and saving its catalog entry fails, the run keeps the local archive and reports the object key. A later backup can add the offsite copy to the existing entry after verifying its size and checksum. Verification requires read access to the original configured storage and gives up to three candidates 15 seconds per backup run. A large archive or slow storage can leave recovery pending. The reported key remains available for investigation even if normal retention later removes its backup entry.
+
+If two older catalog entries reference the same archive, Carbon Panel refuses to delete it. Create and verify a new backup before reconciling the duplicate entries against the retained archive and a copy of the panel database.
 
 
 ---
@@ -4495,8 +4530,10 @@ One run removes at most 100 old backups, oldest first. When more are due, for ex
 Backups are written as `.zip` files to Carbon Panel's backup directory, grouped per server:
 
 ```
-<backup_dir>/<server_folder>/<backup_name>_<timestamp>.zip
+<backup_dir>/<server_folder>/<backup_name>_<timestamp>_<backup_id>.zip
 ```
+
+Long backup names are shortened in archive filenames. Retention still recognizes the task's older filenames.
 
 The backup directory is set by `storage.backup_dir` in `config.yaml` (default `./backups`), or the `CARBONPANEL_STORAGE_BACKUP_DIR` environment variable. If you run Carbon Panel in Docker, make sure it's mounted as a volume so backups survive container recreation:
 
@@ -4534,16 +4571,16 @@ Connect an AI assistant to a self-hosted Carbon Panel with a pinned MCP image an
 **Public installation pending:**
 The public registry listing and an anonymous GHCR pull must both be available
 before you can use the official setup template below. Check the exact registry
-name `io.github.athNdev/carbon-panel`.
+name `io.github.carbon-mine/carbon-panel`.
 
 Carbon Panel includes a read-first Model Context Protocol (MCP) stdio gateway.
 The gateway's OCI package has its own version and release workflow.
 [Distribution decision](https://github.com/carbon-mine/carbonpanel/blob/main/docs/adr/0034-mcp-server-distribution.md)
 
 The gateway mounts the generated **218-tool combined catalogue**. The
-controller has 283 declared RPCs across 28 proto services and
-273 mounted/reachable RPCs across 27 services. The strict gate verifies the
-207 supported operations. The audit matrix documents 104 excluded operations
+controller has 284 declared RPCs across 28 proto services and
+274 mounted/reachable RPCs across 27 services. The strict gate verifies the
+207 supported operations. The audit matrix documents 105 excluded operations
 and their equivalents where available.
 
 Use `get_server` for per-server status and cached CPU, memory, disk, TPS and
@@ -4581,7 +4618,7 @@ upgrade procedure with backups.
 Look up the exact registry name and version, copy the OCI package identifier
 with its `sha256` digest, and confirm you can pull that digest anonymously.
 The manifest in the source tree carries a placeholder digest for the
-publication workflow. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.athNdev%2Fcarbon-panel)
+publication workflow. [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.carbon-mine%2Fcarbon-panel)
 
 
 ---
@@ -6781,6 +6818,56 @@ with packwiz sync or an export. See
 Bake needs the server's node storage to be reachable. A remote node with
 unreachable storage returns `503` instead of writing a partial pack. Restore the
 node's storage, then deploy again.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Modpack Auto-Update tasks
+
+## Modpack Auto-Update tasks
+
+The Modpack Auto-Update tasks of a server share one Git clone of the pack, kept
+in `.carbon-panel_modpack_git` in the server's data folder. A task compares the
+commit of that clone with the newest commit of its branch or tag. This sets
+three limits.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — Two tasks deliver the pack at every run
+
+### Two tasks deliver the pack at every run
+
+Two tasks that follow branches or tags at different commits each find the
+clone at the other's commit, so each of their runs delivers its pack again.
+Tasks that copy change the live pack back and forth. Tasks that stage add an
+item to the open batch at each run. The clone also keeps fetching from the
+repository it was first made from, so the **Git Repository URL** of the other
+task is not used. Use one Modpack Auto-Update task for each server.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — A second task on the same branch copies nothing
+
+### A second task on the same branch copies nothing
+
+Two tasks that copy from the same branch, each with its own **Repository
+Subfolder**, do not both deliver. The task that runs first after a commit moves
+the clone to it and copies its subfolder. The other then finds the clone up to
+date and copies nothing until the next commit, when the same happens again. Put
+what a server needs in one subfolder and use one task.
+
+
+---
+
+# Source: docs/carbon-panel/src/content/docs/troubleshooting.md — A changed Repository Subfolder has no effect
+
+### A changed Repository Subfolder has no effect
+
+A task that has delivered a commit reports "up to date" for it, also after its
+**Repository Subfolder** is changed. The new subfolder is copied or staged when
+the branch or tag moves to another commit.
 
 
 ---
